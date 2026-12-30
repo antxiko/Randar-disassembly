@@ -1,0 +1,292 @@
+なまえを いれてください	Escribe tu nombre	Enter your name
+なまえを いれおわったら	Cuando hayas terminado,	When you have finished,
+リターンキーを おしてください	pulsa RETURN	press RETURN
+じゅんびちゅうです	Preparando	Getting ready
+を KILLして いいですか? (Y/N)	¿Seguro que quieres borrarlo? (Y/N)	Are you sure you want to KILL it? (Y/N)
+このディスクには セーブ できません	En este disco no se puede guardar	This disk cannot be saved to
+データディスクを いれて リターンキーを	Mete el disco de datos y pulsa	Insert the data disk and press
+おして ください。	RETURN	RETURN
+メインプログラムの はいったディスクを	Mete el disco del programa	Insert the disk with the main program
+いれて リターンキーを おして ください。	y pulsa RETURN	and press RETURN
+レベル:	Nivel:	Level:
+ちから:	Fuerza:	Strength:
+すばやさ:	Rapidez:	Speed:
+こうげき:	Ataque:	Attack:
+しゅび:	Defensa:	Defence:
+なにもない	Nada	Nothing
+どうのつるぎ	Espada de cobre	Copper sword
+ほのおのつるぎ	Espada de fuego	Flame sword
+クリスタルソード	Espada de cristal	Crystal sword
+エクスカリバー	Excalibur	Excalibur
+ぬののふく	Ropa de tela	Cloth clothes
+くさりかたびら	Cota de malla	Chain mail
+プレートメイル	Armadura de placas	Plate mail
+ドラゴンアーマー	Armadura de dragón	Dragon armour
+きのたて	Escudo de madera	Wooden shield
+はがねのたて	Escudo de acero	Steel shield
+サファイヤシールド	Escudo de zafiro	Sapphire shield
+ハイパーシールド	Hiperescudo	Hyper shield
+やどやにはいる まちからでる	Ir a la posada / Salir del pueblo	Go to the inn / Leave town
+はなしをする きろくする	Hablar / Guardar	Talk / Save
+かいものをする	Comprar	Shop
+いらっしゃいませ。 / ひとばん 6GLですが おとまりになりますか?	Bienvenido. / Una noche son 6 GL. ¿Se queda?	Welcome. / One night is 6 GL. Will you stay?
+また おたちよりください。	Vuelva cuando quiera.	Please come again.
+もうしわけありませんが おかねがたりないようです。 / また おたちよりください。	Lo siento mucho, pero no le llega el dinero. / Vuelva cuando quiera.	I am very sorry, but you do not have enough money. / Please come again.
+では ごゆっくりおやすみください。	Que descanse.	Have a good rest.
+おはよう ございます。 / では おきをつけて いってらっしゃいませ。	Buenos días. / Tenga cuidado en el camino.	Good morning. / Take care on your way.
+まほうおばば ノボリ	La bruja / Nobori	Old witch / Nobori
+アンクじい クニオハラ	El abuelo Anku / Kuniohara	Old Anku / Kuniohara
+ゴリサン コマンドにもどる	Gorisan / Volver a las órdenes	Gorisan / Back to the commands
+*まほうおばば / わしは 5つのまほうを しっているが / しんのゆうしゃは 8つのまほうを つかいこなせる / そうじゃ。	*La bruja / Yo sé cinco hechizos, pero dicen / que el verdadero héroe / domina ocho.	*Old witch / I know five spells, but they say / a true hero / masters eight.
+*アンクじい / このくには ネスティ・ルバという まおうが / のっとって しまったのじゃ。 / はやく まおうを たおしておくれ。	*El abuelo Anku / Un rey demonio llamado Nesty Ruba / se ha apoderado de este país. / Véncelo cuanto antes.	*Old Anku / A demon king called Nesty Ruba / has taken over this land. / Defeat him soon.
+*ゴリサン / どうくつには うかつに はいらないほうが いいぜ。	*Gorisan / Más vale no meterse en las cuevas / a la ligera.	*Gorisan / You had better not go / into the caves carelessly.
+*ノボリ / このくには 3つのまち 3つのどうくつ 1つのしろが / あるんだ。	*Nobori / En este país hay tres pueblos, / tres cuevas y un castillo.	*Nobori / This land has three towns, / three caves and one castle.
+*クニオハラ / まほうのたまを もっていると MPが / へらなくなるんだって。	*Kuniohara / Dicen que con el orbe mágico / los MP dejan de bajar.	*Kuniohara / They say that with the magic orb / your MP stop going down.
+*みせのしゅじん / ここは なんでも うっている みせだ。 / うっているものを みるかい?	*El tendero / En esta tienda hay de todo. / ¿Quieres ver lo que vendo?	*Shopkeeper / This shop sells everything. / Want to see what I have?
+かいたくなったら またきなよ。	Vuelve cuando quieras comprar.	Come back when you want to buy.
+なにを かうんだい?	¿Qué te llevas?	What will you buy?
+おきゃくさん おかねがたりないよ。	Señor, no le llega el dinero.	Sir, you do not have enough money.
+おきゃくさんは これいじょう もてないようです。	Señor, no puede llevar nada más.	Sir, you cannot carry any more.
+エクスカリバーを すてるだなんて もったいないよ。	Sería una pena tirar la Excalibur.	What a waste to throw away Excalibur.
+だね。 / どうも ありがとう。	, ¿verdad? / Muchas gracias.	, right? / Thank you very much.
+まだ なにか かうかね?	¿Algo más?	Anything else?
+*MSX2 / データディスクを いれて スペースキーを / おしてください。	*MSX2 / Mete el disco de datos y pulsa / la barra espaciadora.	*MSX2 / Insert the data disk and press / the space bar.
+きろくを ちゅうし します。	No se guarda.	Saving cancelled.
+きろくを かいし します。	Empiezo a guardar.	Starting to save.
+きろくは おわりました。	Ya está guardado.	Your game has been saved.
+さんが つぎの レベルになるには	, para llegar al nivel siguiente	, to reach the next level
+の けいけんが ひつようです。	puntos de experiencia te faltan.	experience points are needed.
+さんは これいじょう レベルは / あがりません。	ya no puede subir / de nivel.	cannot go up / any more levels.
+この ディスクには きろく できません。 / データディスクを いれて スペースキーを / おしてください。	En este disco no se puede guardar. / Mete el disco de datos y pulsa / la barra espaciadora.	This disk cannot be saved to. / Insert the data disk and press / the space bar.
+メインプログラムの はいった ディスクを / いれて スペースキーを おしてください。	Mete el disco del programa / y pulsa la barra espaciadora.	Insert the disk with the main program / and press the space bar.
+はい	Sí	Yes
+いいえ	No	No
+どうのつるぎ 10	Espada de cobre 10	Copper sword 10
+ほのおのつるぎ 80	Espada de fuego 80	Flame sword 80
+きのたて 8	Escudo de madera 8	Wooden shield 8
+はがねのたて 50	Escudo de acero 50	Steel shield 50
+ぬののふく 8	Ropa de tela 8	Cloth clothes 8
+やくそう 10	Hierba 10	Herb 10
+まきもの 35	Pergamino 35	Scroll 35
+やくそう	Hierba	Herb
+まきもの	Pergamino	Scroll
+いらっしゃいませ。 / ひとばん 20GLですが おとまりになりますか?	Bienvenido. / Una noche son 20 GL. ¿Se queda?	Welcome. / One night is 20 GL. Will you stay?
+もうしわけありませんが おかねがたりないようです。	Lo siento mucho, pero no le llega el dinero.	I am very sorry, but you do not have enough money.
+ラスアム マポイ	Rasum / Mapoi	Rasum / Mapoi
+ちょうろう カストロ	El anciano / Castro	The elder / Castro
+じょうほうや コマンドにもどる	El informador / Volver a las órdenes	The informer / Back to the commands
+*ラスアム / しろに はいるには おうけの もんしょうが / いるって うわさだぜ。	*Rasum / Corre el rumor de que para entrar / en el castillo hace falta el emblema real.	*Rasum / Rumour has it that you need / the royal crest to enter the castle.
+*ちょうろう / さいきん ジェイソンという おとこが / むらびとたちを おそっているのじゃ。	*El anciano / Un hombre llamado Jason / lleva un tiempo atacando a la gente.	*The elder / Lately a man called Jason / has been attacking the villagers.
+どうだ? ジェイソンを やっつけてくれんかね?	¿Qué me dices? ¿Acabarías con Jason?	What do you say? Will you deal with Jason?
+ジェイソンは みぎうえの どうくつにいる。 / くれぐれも きをつけてな。	Jason está en la cueva de arriba a la derecha. / Ten mucho cuidado.	Jason is in the cave at the upper right. / Do be careful.
+きみに たのんだのが まちがいだったよ。	Me equivoqué al pedírtelo a ti.	It was a mistake to ask you.
+*ちょうろう / きみには たいへん おせわになったね。 / ゆっくり やすんでいきなさい。	*El anciano / Te debemos mucho. / Descansa cuanto quieras.	*The elder / We owe you a great deal. / Rest as long as you like.
+HPが かいふくしてゆく。	Vas recuperando los HP.	Your HP are being restored.
+*ちょうろう / おお! それは おうけのもんしょうではないか! / ジェイソンを やっつけてくれたんだね。	*El anciano / ¡Oh! ¿No es ese el emblema real? / Has acabado con Jason.	*The elder / Oh! Is that not the royal crest? / You have beaten Jason.
+おれいに わがやのかほうの けんを さしあげよう。	En agradecimiento te doy la espada de mi familia.	In thanks I give you my family's treasured sword.
+*じょうほうや / おわかいの ひみつのじょうほうが あるんじゃが / 30GLで きかないかい?	*El informador / Joven, tengo una información secreta. / ¿La quieres por 30 GL?	*The informer / Young one, I have secret information. / Will you hear it for 30 GL?
+ききたくなったら またきなされ。	Vuelve cuando quieras oírla.	Come back when you want to hear it.
+おわかいの おかねがたりないようじゃ。 / また でなおして きなされ。	Joven, no te llega el dinero. / Vuelve más tarde.	Young one, you do not have enough money. / Come back later.
+まほうのかがみは うつったものの しんのすがたを / うつしだすことが できるそうじゃ。	Dicen que el espejo mágico muestra / la verdadera forma de lo que refleja.	They say the magic mirror shows / the true form of whatever it reflects.
+ちじょうさいきょうの けんが このまちの / どこかに あるそうじゃ。	Dicen que la espada más fuerte del mundo / está en algún sitio de este pueblo.	They say the strongest sword on earth / is somewhere in this town.
+おうけのもんしょうは なにものかが しろから / ぬすみだしたそうじゃ。	Dicen que alguien robó / el emblema real del castillo.	They say somebody stole / the royal crest from the castle.
+しろには しんにゅうしゃを まどわす わなが / たくさん あるそうじゃ。	Dicen que en el castillo hay muchas trampas / para confundir a los intrusos.	They say the castle has many traps / to mislead intruders.
+*マポイ / ちじょうさいきょうのけんは くらやみで / ものすごい ひかりを はなつそうだ。	*Mapoi / Dicen que la espada más fuerte del mundo / brilla muchísimo en la oscuridad.	*Mapoi / They say the strongest sword on earth / shines brightly in the dark.
+*カストロ / ネスティ・ルバは おそろしい じゅもんを / しっているんだって。	*Castro / Dicen que Nesty Ruba sabe / un hechizo terrible.	*Castro / They say Nesty Ruba knows / a terrible spell.
+よそものには うれないね。	A los forasteros no se lo vendo.	I cannot sell that to a stranger.
+クリスタルソード 620	Espada de cristal 620	Crystal sword 620
+サファイヤシールド 400	Escudo de zafiro 400	Sapphire shield 400
+くさりかたびら 40	Cota de malla 40	Chain mail 40
+プレートメイル 700	Armadura de placas 700	Plate mail 700
+こうすい 60	Perfume 60	Perfume 60
+ワイン 400	Vino 400	Wine 400
+ハイパーシールド 2500	Hiperescudo 2500	Hyper shield 2500
+こうすい	Perfume	Perfume
+ワイン	Vino	Wine
+やどやにはいる じいんにいく	Ir a la posada / Ir al templo	Go to the inn / Go to the temple
+はなしをする まちからでる	Hablar / Salir del pueblo	Talk / Leave town
+かいものをする きろくする	Comprar / Guardar	Shop / Save
+いらっしゃいませ。 / ひとばん 40GLですが おとまりになりますか?	Bienvenido. / Una noche son 40 GL. ¿Se queda?	Welcome. / One night is 40 GL. Will you stay?
+チャキリン ロッサム	Chakirin / Rossam	Chakirin / Rossam
+タンジじい そんちょう	El viejo Tanji / El jefe del pueblo	Old Tanji / The village headman
+ゴンジ コマンドにもどる	Gonji / Volver a las órdenes	Gonji / Back to the commands
+*チャキリン / きみは となりのしまからきたのかい? / もう だれもこれないと おもっていたよ。	*Chakirin / ¿Vienes de la isla de al lado? / Creía que ya no podía llegar nadie.	*Chakirin / Did you come from the next island? / I thought nobody could get here any more.
+*タンジじい / きみは 5つのもんしょうを しっているかい? / あの しろにはいるには 5つのもんしょうがないと / だめだよ。	*El viejo Tanji / ¿Conoces los cinco emblemas? / Sin los cinco emblemas no se puede / entrar en el castillo.	*Old Tanji / Do you know of the five crests? / Without the five crests / you cannot enter the castle.
+*ゴンジ / このまちの じいんで じぶんのかげと / たたかってかつと ほうせきがもらえるんだ。 / きみも いってみなよ。	*Gonji / En el templo de este pueblo luchas / con tu propia sombra y, si ganas, te dan una joya. / Prueba tú también.	*Gonji / At this town's temple you fight / your own shadow, and if you win you get a jewel. / Go and try it.
+*ロッサム / かみのかがみは あくのちからを ふうじこめる / ことが できるんだって。 / ぼくの おやじが そういってたなあ。	*Rossam / Dicen que el espejo divino / puede encerrar el poder del mal. / Me lo contaba mi padre.	*Rossam / They say the divine mirror / can seal away the power of evil. / My father used to say so.
+*そんちょう / きみには なにもしてやれないが ゆっくりしていって / ください。	*El jefe del pueblo / No puedo hacer nada por ti, / pero quédate cuanto quieras.	*The village headman / There is nothing I can do for you, / but do take your time here.
+ドラゴンアーマー 4000	Armadura de dragón 4000	Dragon armour 4000
+*そうりょ / ここは じいんだ。 / おまえも ほうせきめあてか?	*El monje / Esto es un templo. / ¿Tú también vienes por las joyas?	*The monk / This is a temple. / Are you after the jewels too?
+それなら たちさるがよい。 / きさまに つきあっている ひまなどない!	Entonces, vete. / ¡No tengo tiempo que perder contigo!	Then you had better leave. / I have no time to waste on you!
+その こころ わすれるでないぞ。	No olvides ese espíritu.	Do not forget that spirit.
+は	(partícula: el sujeto)	(particle: the subject)
+の	(partícula: de)	(particle: of)
+のかげと / たたかうゆうきが あるか?	¿tienes valor para luchar con la sombra de ese nivel?	do you have the courage to fight the shadow of that level?
+なんと! もう きがかわったのか。 / なさけないのう。	¿Cómo? ¿Ya has cambiado de idea? / Qué vergüenza.	What? Have you changed your mind already? / How shameful.
+よし! それでは いくぞ!!	¡Bien! ¡Pues vamos allá!	Good! Then let us begin!
+よくやった! おまえには みどころがある。 / やくそくだ ほうせきを やろう。	¡Bien hecho! Tienes madera. / Lo prometido: toma la joya.	Well done! You have promise. / As agreed, here is the jewel.
+だが まだまだけいけんが たりぬ。 / もっと つよくなってこい。	Pero aún te falta mucha experiencia. / Vuelve cuando seas más fuerte.	But you still lack experience. / Come back stronger.
+よいか	Escucha,	Listen,
+よ。 / このほうせきは じつは ふるくからつたわる / このくにの もんしょうなのじゃ。	. / Estas joyas son en realidad los emblemas / de este país, que vienen de antiguo.	. / These jewels are in truth the crests / of this land, handed down from of old.
+この 4つのもんしょうを しろにある だいざに / のせるのじゃ。 / きっと みちが ひらけるじゃろう。	Pon estos cuatro emblemas / en los pedestales del castillo. / Seguro que se abre el camino.	Place these four crests / on the pedestals in the castle. / The way will surely open.
+まだまだだな。 / けいけんをつんで でなおしてこい!	Todavía no. / ¡Gana experiencia y vuelve!	Not yet. / Gain experience and come back!
+よ おまえにしてやれることは すべて / やったつもりだ。 / さあ ゆくがよい。	, ya no puedo hacer / nada más por ti. / Anda, ve.	, I have done / all I can for you. / Now go.
+のかげ	La sombra de	The shadow of
+どうぐ	Objetos	Items
+が あらわれた!	¡ha aparecido!	has appeared!
+は めを さました!	¡se ha despertado!	has woken up!
+は ねむっている。	está durmiendo.	is asleep.
+ここでは にげられない。	Aquí no se puede huir.	You cannot run away here.
+の きずが かいふくした!	ha curado sus heridas.	has recovered from the wounds.
+を ねむらせた!	¡se ha dormido!	has been put to sleep!
+の じゅもんを ふうじこめた!	¡se ha quedado sin hechizos!	has had its spells sealed!
+の こうげきりょくが あがった!	¡tiene más fuerza de ataque!	has gained attack power!
+は やくそうを つかった!	¡usa una hierba!	has used a herb!
+は まきものを てんに なげた!	¡lanza el pergamino al cielo!	has thrown the scroll to the heavens!
+は まほうのたまを つかった!	¡usa el orbe mágico!	has used the magic orb!
+は かみのかがみを のぞきこんだ!	¡se asoma al espejo divino!	has looked into the divine mirror!
+が うつっている。	se refleja.	is reflected.
+は おうけのもんしょうを てんに ささげた!	¡alza el emblema real al cielo!	has raised the royal crest to the heavens!
+しかし なにも おこらなかった。	Pero no ha pasado nada.	But nothing happened.
+は こうすいを ふりかけた!	¡se echa perfume!	has put on the perfume!
+は ワインを のんだ!	¡se bebe el vino!	has drunk the wine!
+の MPが かいふくした!	¡ha recuperado los MP!	has recovered MP!
+の こうげき!	¡ataca!	attacks!
+ミス!	¡Falla!	Miss!
+は ダメージを うけない!	¡no recibe daño!	takes no damage!
+に	(partícula: a)	(particle: to)
+のダメージ!	de daño!	points of damage!
+を たおした!	¡vencido!	has been defeated!
+MPが たりない!	¡No hay MP bastantes!	Not enough MP!
+を となえた!	¡es el hechizo que lanza!	is the spell cast!
+しかし じゅもんは ふうじこめられている!	¡Pero sus hechizos están sellados!	But the spells are sealed!
+しかし じゅもんは きかなかった!	¡Pero el hechizo no ha hecho efecto!	But the spell had no effect!
+あなたは どうぐを もっていません。	No tienes ningún objeto.	You have no items.
+は まけました。	ha perdido.	has lost.
+は ねむって しまった!	¡se ha quedado dormido!	has fallen asleep!
+ボザム	Bozam	Bozam
+ゲロム	Gerom	Gerom
+パラムリア	Paramuria	Paramuria
+サルスト	Sarusuto	Sarusuto
+レリング	Rering	Rering
+ボザリアム	Bozariam	Bozariam
+ゲロリアム	Geroriam	Geroriam
+タキオミリア	Takiomiria	Takiomiria
+まほうのたま	Orbe mágico	Magic orb
+もんしょう	Emblema	Crest
+かみのかがみ	Espejo divino	Divine mirror
+レベル9	nivel 9	level 9
+レベル17	nivel 17	level 17
+レベル21	nivel 21	level 21
+レベル25	nivel 25	level 25
+こうすいの ききめが きれた。	Se ha pasado el efecto del perfume.	The perfume has worn off.
+は まだ じゅもんを おぼえていません。	aún no ha aprendido ningún hechizo.	has not learnt any spells yet.
+しかし なにも おこらなかった!	¡Pero no ha pasado nada!	But nothing happened!
+の かおが うつっている。	su cara se refleja.	sees his own face.
+の まわりに ものすごい においが	Alrededor de él flota	Around him an amazing
+ただよっている。	un olor tremendo.	smell is floating.
+は あしもとを しらべた。	mira al suelo.	searches the ground.
+しかし なにも みつからなかった。	Pero no encuentra nada.	But nothing was found.
+メインプログラムの はいった ディスクを	Mete el disco del programa,	Insert the disk with the main program
+いれて スペースキーを おしてください。	y pulsa la barra espaciadora.	and press the space bar.
+は にげだした!	¡huye!	ran away!
+しかし まわりこまれた!	¡Pero le han cerrado el paso!	But the way was blocked!
+ポイント の けいけんちを かくとく!	puntos de experiencia ganados.	experience points gained!
+ゴールドを てにいれた!	monedas ganadas.	gold obtained!
+の レベルが あがりました。	ha subido de nivel.	has gone up a level.
+MAXHPが	El MAXHP ha	MAXHP has
+あがった!	subido!	gone up!
+MAXMPが	El MAXMP ha	MAXMP has
+ちからが	La fuerza ha	Strength has
+すばやさが	La rapidez ha	Speed has
+じゅもんを 1つ おぼえた!	¡Ha aprendido un hechizo!	One spell learnt!
+は にげだした!!	¡se ha escapado!	has escaped!
+は しにました。	ha muerto.	has died.
+GLが くだけちった!	GL desaparecen.	GL were shattered!
+ファイヤー	Fire	Fire
+ドレイン	Drain	Drain
+グリーンスライム	Limo verde	Green slime
+レッドスライム	Limo rojo	Red slime
+ブラッドボール	Bola de sangre	Blood ball
+ドクキノコ	Seta venenosa	Poison mushroom
+キラービー	Abeja asesina	Killer bee
+ブラッドウイング	Ala de sangre	Blood wing
+キングコブラ	Cobra real	King cobra
+ロックフェイス	Cara de roca	Rock face
+ドラゴンハウス	Casa del dragón	Dragon house
+マッドスライム	Limo loco	Mad slime
+マタンゴ	Matango	Matango
+タイガーフイッシュ	Pez tigre	Tiger fish
+デビルパイソン	Pitón del diablo	Devil python
+ビッグホース	Caballo grande	Big horse
+アイアンマスク	Máscara de hierro	Iron mask
+レッドスコルピオン	Escorpión rojo	Red scorpion
+メタルシャーク	Tiburón metálico	Metal shark
+ドラゴンパピー	Cachorro de dragón	Dragon puppy
+シャークリザード	Lagarto tiburón	Shark lizard
+オーク	Orco	Orc
+は たからばこを あけた。	abre el cofre.	opened the treasure chest.
+なんと! まほうのたまを みつけた!	¡Vaya! ¡El orbe mágico!	Well! The magic orb!
+しかし なかは からっぽだった!	¡Pero está vacío!	But it was empty!
+バクテリアン	Bacterian	Bacterian
+リトルイーグル	Aguilucho	Little eagle
+スプラッター	Spratter	Spratter
+マッドフェイス	Cara loca	Mad face
+ゴールドを てにいれた。	monedas encontradas.	gold obtained.
+ジェイソンの あしもとに おうけのもんしょうが	A los pies de Jason había	At Jason's feet there was
+おちていた。	un emblema real.	a royal crest.
+ジェイソン	Jason	Jason
+ケーブスライム	Limo de las cuevas	Cave slime
+プルトー	Plutón	Pluto
+マーム	Mam	Marm
+ブルーキラー	Asesino azul	Blue killer
+まっくらやみだ!!	¡Todo está oscuro!	It is pitch dark!
+エクスカリバーから ひかりが はっせられ	De la Excalibur sale luz	Light shines from Excalibur
+あかるくなってゆく。	y todo se va aclarando.	and everything grows bright.
+いきどまりだ。	No hay salida.	It is a dead end.
+は おうけのもんしょうを あなに はめた。	encaja el emblema real en el agujero.	fitted the royal crest into the hole.
+ちいさなあなが あいている。	Hay un agujerito.	There is a small hole.
+の こうげきりょくが	Su fuerza de ataque	Its attack power
+バクテリウム	Bacterium	Bacterium
+ゴースト	Fantasma	Ghost
+スモールドラゴン	Dragón pequeño	Small dragon
+ケーブシャーク	Tiburón de las cuevas	Cave shark
+ゾンビ	Zombi	Zombie
+かみのかがみを	El espejo divino, hacia	The divine mirror is turned
+に むけた!	!	on it!
+の すがたが うつっている。	su figura se refleja.	is reflected in it.
+あお	azul	blue
+みどり	verde	green
+あか	rojo	red
+きいろ	amarillo	yellow
+なんと! かみのかがみを みつけた!	¡Vaya! ¡El espejo divino!	Well! The divine mirror!
+のもんしょうを だいに のせた。	: pone el emblema en el pedestal.	crest is placed on the pedestal.
+よく ここまでこれたな。 ほめてやろう。 / だが きさまのいのちも ここまでだ! / このわたしが きさまのからだを ひきさいてくれるわ!	Has llegado muy lejos. Te felicito. / Pero tu vida acaba aquí. / ¡Yo mismo te haré pedazos!	You have done well to get this far. I praise you. / But your life ends here! / I myself will tear your body apart!
+かみのかがみから せいなるひかりが はっせられて	Del espejo divino sale una luz sagrada	A holy light shines from the divine mirror
+じゃあくな ちからを ふうじこめてゆく。	que va encerrando el poder maligno.	and seals away the evil power.
+は しんのすがたを あらわした!	¡ha mostrado su verdadera forma!	has shown its true form!
+ここでは にげられない!	¡Aquí no se puede huir!	You cannot run away here!
+タキオミリアの こうかが なくなった!	¡Se ha perdido el efecto de Takiomiria!	The effect of Takiomiria is gone!
+イビルドライブ	Evil drive	Evil drive
+さつじんき	Asesino	Murderer
+オークジャイアント	Orco gigante	Orc giant
+ライブキメラ	Life chimera	Life chimera
+ダークマーム	Dark marm	Dark marm
+ポルターガイスト	Poltergeist	Poltergeist
+ネスティ・ルバ	Nesty Ruba	Nesty Ruba
+ランダー・	Randar	Randar
+は ひとつのぼうけんを おえた。	ha terminado una aventura.	has finished one adventure.
+その こころは じゅうじつかんに みちあふれていた。	Su corazón estaba lleno de satisfacción.	His heart was full of satisfaction.
+の かつやくで マモルスおうこくに / へいわがもどり まちのひとびとも もとのせいかつに / もどっていった。	trajo la paz al reino de Mamorus, / y la gente de los pueblos / volvió a su vida de siempre.	brought peace back to the kingdom of Mamorus, / and the people of the towns / went back to their usual lives.
+おうけのもんしょうは しろにへんかんされ あらたな おうを / むかえた。	El emblema real volvió al castillo, / que recibió a un nuevo rey.	The royal crest was returned to the castle, / which welcomed a new king.
+の ぼうけんは マモルスおうこくの / でんせつとなり えいえんに かたりつがれるだろう。	y su aventura serán leyenda en el reino / de Mamorus y se contarán para siempre.	and his adventure will become a legend / of the kingdom of Mamorus, told for ever.
+CAS:クロス	CAS: volcado	CAS: dump
+モニタ	Monitor	Monitor
+スロット・ダンプ テンソウ	Copia entre ranuras	Slot dump transfer
+アドレス &H	Dirección &H	Address &H
+スロット	Ranura	Slot
+ジャンプ	Saltar	Jump
+/プリンタ	/Impresora	/Printer
+/ カセット	/ Cinta	/ Cassette
+/ スロット	/ Ranura	/ Slot
+テンソウ /	Copiar /	Transfer /

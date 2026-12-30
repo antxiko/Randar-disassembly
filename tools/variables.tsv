@@ -1,0 +1,141 @@
+JUEGO	A	cuentas; el numero al azar; el dato que se lee
+JUEGO	A$	el mensaje que se va a escribir, o el programa al que se va
+JUEGO	A()	el monstruo: 1 HP, 2 ataque, 3 defensa, 4 rapidez, 5 % de huir, 6 % de aguantar, 7 hechizo, 8 dinero, 9 experiencia. Al subir de nivel, lo que sube
+JUEGO	AN$	el numero del fichero elegido
+JUEGO	B	cuentas; lo que se resta a los MP
+JUEGO	B$	una letra o un rotulo
+JUEGO	B$()	los nombres de los siete objetos
+JUEGO	BT	1 en una pelea
+JUEGO	C	cuentas; un color
+JUEGO	D	el danio
+JUEGO	ES	1 si al heroe le han sellado los hechizos
+JUEGO	GX	el ultimo pueblo donde se guardo: alli se aparece al morir
+JUEGO	H1	la mitad de los HP, por si se pierde con la sombra
+JUEGO	H2	la mitad de los MP
+JUEGO	H3	los HP de antes de la sombra
+JUEGO	H4	los MP de antes de la sombra
+JUEGO	HP()	el heroe: 0 nivel, 1 HP, 2 MP, 3 fuerza, 4 rapidez, 5 ataque, 6 defensa, 7 y 8 maximos, 9 dinero, 10 experiencia, 11 espada, 12 armadura, 13 escudo
+JUEGO	I	cuentas
+JUEGO	IH	un cero que no lee nadie
+JUEGO	IJ	1 si ya se ha usado el espejo contra Nesty Ruba
+JUEGO	IV()	la bolsa, diez huecos: 1 hierba, 2 pergamino, 3 perfume, 4 vino, 5 orbe, 6 emblema, 7 espejo
+JUEGO	J	cuentas; el hueco de la bolsa
+JUEGO	K	cuentas; en el pueblo 2, 1 si se lleva el emblema
+JUEGO	KK	la tecla, en numero
+JUEGO	KK$	la tecla
+JUEGO	M	la fila del mapa
+JUEGO	M$	el nombre del monstruo
+JUEGO	MA$	el nombre que hay en cada fichero
+JUEGO	MA()	1 si el fichero es de este jugador
+JUEGO	MM$	el nombre que se teclea
+JUEGO	MO	las joyas ganadas
+JUEGO	MP	la casilla del mapa que se pinta
+JUEGO	N	la columna del mapa
+JUEGO	N$()	los nombres de lo que vende la tienda
+JUEGO	N()	los precios
+JUEGO	NA$	el nombre del jugador
+JUEGO	NA$()	los nombres de las cuatro partidas
+JUEGO	NA()	1 si existe ese fichero
+JUEGO	PH	los HP del principio de la sombra
+JUEGO	Q	la opcion elegida; en una pelea, que monstruo del renglon
+JUEGO	Q$	el numero del fichero
+JUEGO	S	el cursor o el mando; al azar, si se falla
+JUEGO	SE	1 si al monstruo le han sellado los hechizos
+JUEGO	ST	el ataque del heroe en esta pelea
+JUEGO	SW	1 si el monstruo duerme
+JUEGO	TK	1 si el monstruo ya se ha reforzado
+JUEGO	TS	el ataque de la sombra
+JUEGO	UY	1 si dura el perfume
+JUEGO	V	dibujo pequenio (1) o grande (0); en los pueblos no lo lee nadie
+JUEGO	W	cuantos hay en la lista; en el titulo, la opcion
+JUEGO	WS	1 si el heroe duerme
+JUEGO	X	donde se escribe o se pinta: columna
+JUEGO	XG	a donde lleva Rering en esta cueva
+JUEGO	XY	la casilla del heroe: su direccion en el mapa, desde D000
+JUEGO	Y	donde se escribe o se pinta: fila
+JUEGO	YU	los pasos que le quedan al perfume
+JUEGO	Z	no la lee nadie
+EDITOR	AD	donde esta el dibujo en la VRAM
+EDITOR	BC	cuantos bytes copiar
+EDITOR	BF	1 si el fichero no existe
+EDITOR	BR$	las teclas del menu
+EDITOR	DE	a donde copiar
+EDITOR	DM	si el nombre lleva extension; en el de MSX1, cinta o disco
+EDITOR	ER	1 si la cinta no coincide
+EDITOR	FI$	el nombre del fichero
+EDITOR	HL	de donde copiar
+EDITOR	I	la tecla o el numero pedido
+EDITOR	I$	la tecla
+EDITOR	I0$	las teclas de los colores
+EDITOR	J	cuentas; lo que devuelve USR
+EDITOR	J$	las teclas de mover
+EDITOR	J0	cuentas; el principio del trozo
+EDITOR	J1	cuentas; el final del trozo
+EDITOR	J2	cuentas; el destino
+EDITOR	J3	cuentas; un byte
+EDITOR	JB	cuantas letras se meten en el teclado
+EDITOR	JF	donde acaban
+EDITOR	MD	lo que hace el codigo en cada cuadro: 1 editar, 2 animar
+EDITOR	ME$	lo que se mete en el teclado
+EDITOR	RQ	donde estan las variables del codigo: D800
+EDITOR	S	la fila que se borra
+EDITOR	SA	donde empieza la ventana en la VRAM
+EDITOR	SD	la ventana: ultima fila
+EDITOR	SL	la ventana: primera columna
+EDITOR	SN	que sprite se anima (8, todos)
+EDITOR	SO	lo que se corre el ancho del BASIC
+EDITOR	SR	la ventana: ultima columna
+EDITOR	SU	la ventana: primera fila
+EDITOR	SW	la ventana: ancho
+EDITOR	TM	que se hace: guardar, cargar o comparar
+EDITOR	W1	lo que habia en RQ
+EDITOR	W2	el color de las letras
+EDITOR	W3	que tecla de funcion
+EDITOR	W4	donde esta el color en la VRAM
+EDITOR	W5	cuanto vale
+DISASM.BAS	A	cuentas; un byte
+DISASM.BAS	A$	la direccion o la orden; un byte en hexadecimal
+DISASM.BAS	AD	donde estan los bytes de la instruccion
+DISASM.BAS	B	cuentas; un byte
+DISASM.BAS	B$	el codigo que se compara; una tecla
+DISASM.BAS	BD	la direccion que se desensambla
+DISASM.BAS	BD$	la misma, con cuatro cifras
+DISASM.BAS	C	cuentas; una direccion
+DISASM.BAS	C$	la instruccion en texto
+DISASM.BAS	CH$	los bytes como letras
+DISASM.BAS	CS	1 si se graba en cinta
+DISASM.BAS	CZ	1 si aun no se ha abierto la cinta
+DISASM.BAS	E$	el primer byte, si es CB, DD, ED o FD
+DISASM.BAS	F$	CB, si lo lleva detras de DD o FD
+DISASM.BAS	G	donde se lee
+DISASM.BAS	GY	el numero de linea que se graba
+DISASM.BAS	GY$	el mismo, en texto
+DISASM.BAS	I	cuentas
+DISASM.BAS	J	cuentas
+DISASM.BAS	K	cuantos bytes tiene la instruccion
+DISASM.BAS	K9	cuantas letras se han escrito
+DISASM.BAS	MS	la ranura de la memoria
+DISASM.BAS	MS$	la misma, en texto
+DISASM.BAS	OF	lo que se suma a las direcciones escritas: nada
+DISASM.BAS	OJ$	los bytes, para la cinta
+DISASM.BAS	P	1 si va tambien a la impresora
+DISASM.BAS	Q	1 si la cinta lleva ademas los bytes
+DISASM.BAS	QQ	guarda K9
+DISASM.BAS	S2	de que ranura copiar
+DISASM.BAS	S3	a que ranura
+DISASM.BAS	S4	de donde, byte bajo
+DISASM.BAS	S5	de donde, byte alto
+DISASM.BAS	S6	a donde, byte bajo
+DISASM.BAS	S7	a donde, byte alto
+DISASM.BAS	S8	cuantos, byte bajo
+DISASM.BAS	S9	cuantos, byte alto
+DISASM.BAS	SL	la ranura que se mira
+DISASM.BAS	SL$	la misma, en texto
+DISASM.BAS	U	una letra
+DISASM.BAS	U$	el byte alto de un numero
+DISASM.BAS	V	AFFF: el final de la rutina de copia
+DISASM.BAS	V1	la direccion de paso, byte bajo
+DISASM.BAS	V2	la direccion de paso, byte alto
+DISASM.BAS	W	lo que devuelve USR
+DISASM.BAS	Z	un byte
+DISASM.BAS	Z$	el mismo, como letra

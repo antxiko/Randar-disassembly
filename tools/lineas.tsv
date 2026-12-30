@@ -1,0 +1,1454 @@
+AUTOEXEC.BAS	10	10	Lo que arranca el disco: salta al cargador. En el disco de la revista (Disc Station Special 1) aqui habia un menu con el juego y los tres regalos
+RANDAR.BAS	10	20	Firma: 1989, KEMSX, "Randa no bouken"
+RANDAR.BAS	30	30	FBB1 es BASROM: con un 1, CTRL+STOP ya no corta el programa
+RANDAR.BAS	40	60	SCREEN 5 con sprites de 16 x 16; el canal 1 escribe letras en la pantalla grafica
+RANDAR.BAS	70	90	Limpia las cuatro paginas de la VRAM
+RANDAR.BAS	100	110	Carga el motor de musica: se instala en una ranura con memoria y aniade cuatro ordenes al BASIC (_SOUT, _MGSND, _PSGINT y _CLRSD). _PSGINT sin numero busca un chip de FM
+RANDAR.BAS	120	120	_MGSND(7): cambia las letras de la BIOS por las del propio motor
+RANDAR.BAS	130	150	Un momento por si se pulsa el boton: se salta el logotipo
+RANDAR.BAS	160	190	El logotipo: cinco sprites que entran en espiral (SIN.BIN, con su camino en SIN.DAT)
+RANDAR.BAS	200	230	"PRESENTS" aparece poco a poco en amarillo y se queda un rato
+RANDAR.BAS	240	280	Se apaga todo y se borra
+RANDAR.BAS	290	310	Quita los seis sprites
+RANDAR.BAS	320	340	Deja sitio para el mapa desde D000 y dos ficheros abiertos a la vez
+RANDAR.BAS	350	350	El disco en memoria de MSX2 (MEM:), de 1 KB: por ahi se pasan los datos de un programa a otro
+RANDAR.BAS	360	360	Las casillas del mapa, a la pagina 2 de la VRAM
+RANDAR.BAS	370	370	Con ESC apretado: _MGSND(5), sin musica en todo el juego
+RANDAR.BAS	380	380	Con P apretada: _PSGINT(0), la musica sale por el PSG aunque haya chip de FM
+RANDAR.BAS	390	390	A la pantalla de titulo
+TITLE.BAS	10	40	Pantalla de titulo, partidas guardadas y pantalla de juego
+TITLE.BAS	50	120	Mira cuales de los cuatro ficheros RPG1 a RPG4 existen: NA$() se queda el nombre y NA() un 1. Si falta uno, el error lleva a la 120
+TITLE.BAS	130	130	Ya no recoge errores
+TITLE.BAS	140	140	Los colores del titulo
+TITLE.BAS	150	170	Los cinco sprites: 0 el cursor, 1 el triangulo de "sigue", 2 la espada, 3 y 4 el heroe; los tres ultimos, con un color por linea
+TITLE.BAS	180	180	HP() son los catorce numeros del jugador
+TITLE.BAS	190	200	Con la pantalla apagada carga el dibujo
+TITLE.BAS	210	230	"PUSH SPACE KEY" y quien lo presenta: KEMSX, 1989
+TITLE.BAS	240	260	En la pagina 1 dibuja el menu: START, CONTINUE y KILL
+TITLE.BAS	270	310	Al lado, la lista de los cuatro ficheros con el nombre de cada partida
+TITLE.BAS	320	340	Enciende la pantalla y toca la musica 1
+TITLE.BAS	350	360	"PUSH SPACE KEY" late en rojo hasta que se pulsa
+TITLE.BAS	370	400	Guarda lo que hay debajo y pone el menu
+TITLE.BAS	410	450	Elige: W = 1 START, 2 CONTINUE, 3 KILL
+TITLE.BAS	460	470	Con el segundo boton o RETURN, atras
+TITLE.BAS	480	480	A elegir fichero
+TITLE.BAS	490	490	Q = 1, partida nueva; Q = 2, seguir una
+TITLE.BAS	500	540	Pide el nombre
+TITLE.BAS	550	620	Lee el nombre tecla a tecla: hasta ocho, pero solo se ven y se guardan las cinco primeras
+TITLE.BAS	630	650	Quita los espacios del final y apaga el texto
+TITLE.BAS	660	660	Los numeros con los que se empieza: nivel 1, HP 16, MP 5, fuerza 7, rapidez 6, ataque 7, defensa 6 y 20 monedas
+TITLE.BAS	670	670	En la bolsa, una hierba. La casilla de salida es el pueblo 1 (D85E); MP no se usa
+TITLE.BAS	680	710	"Preparando", mientras calla la musica
+TITLE.BAS	720	780	Deja la partida en el disco en memoria
+TITLE.BAS	790	845	Y en el disquete, en el fichero elegido
+TITLE.BAS	850	850	DA0A son las joyas ganadas: ninguna
+TITLE.BAS	860	890	Pone la lista de ficheros
+TITLE.BAS	900	940	Elige fichero con el cursor
+TITLE.BAS	950	980	Segun lo que se venia a hacer: seguir y borrar piden un fichero ocupado, y empezar uno libre
+TITLE.BAS	990	1020	"¿Seguro que KILL?": espera Y o N
+TITLE.BAS	1030	1040	Borra el fichero y su nombre de la lista
+TITLE.BAS	1050	1060	Vuelve al menu
+TITLE.BAS	1070	1110	"Preparando"
+TITLE.BAS	1120	1180	Lee la partida del disquete: nombre, 14 numeros, 10 objetos, pueblo y joyas
+TITLE.BAS	1190	1230	La copia al disco en memoria
+TITLE.BAS	1240	1240	Cierra
+TITLE.BAS	1250	1250	Los monstruos del campo, a la pagina 3
+TITLE.BAS	1260	1270	Los colores del juego
+TITLE.BAS	1280	1290	El marco de la ventana del mapa, con casillas de la pagina 2
+TITLE.BAS	1300	1300	Los marcos de los numeros y de los mensajes
+TITLE.BAS	1310	1330	El nombre, centrado en su marco
+TITLE.BAS	1340	1350	Los once rotulos y sus numeros
+TITLE.BAS	1360	1380	Como se llaman la espada, la armadura y el escudo que se llevan
+TITLE.BAS	1390	1430	La pantalla sube de negro a color
+TITLE.BAS	1440	1450	Una joya dibujada por cada una ganada
+TITLE.BAS	1460	1490	Al pueblo donde se guardo
+TITLE.BAS	1500	1540	No se puede escribir en el disco: pide el de datos y lo intenta otra vez
+TITLE.BAS	1550	1580	Pide el disco del programa
+TITLE.BAS	1590	1610	No se puede leer la partida: pide el disco de datos; con ESC, al titulo
+TITLE.BAS	1620	1660	Pide el disco del programa antes de pasar al pueblo
+TITLE.BAS	1670	1690	La musica se va apagando y se para
+TITLE.BAS	1700	1710	Los colores del titulo, tres numeros por color (rojo, verde y azul)
+TITLE.BAS	1720	1720	Los colores del juego
+TITLE.BAS	1730	1770	Los dibujos de los cinco sprites, 32 bytes cada uno
+TITLE.BAS	1780	1800	El color de cada linea de la espada y de los dos del heroe
+TITLE.BAS	1810	1810	Los numeros de la partida nueva, y la bolsa
+TITLE.BAS	1820	1820	Los rotulos: nivel, HP, MP, fuerza, rapidez, ataque, defensa, HP y MP maximos, dinero (GL) y experiencia (EX)
+TITLE.BAS	1830	1850	Las cuatro espadas, las cuatro armaduras y los cuatro escudos
+LAND.BAS	10	40	El campo: andar por el mapa y pelear
+LAND.BAS	50	90	Recoge la partida del disco en memoria
+LAND.BAS	100	110	Azar nuevo cada vez, ventana vacia y el color 9 a verde oscuro
+LAND.BAS	120	130	Si no se viene de un pueblo ni de una cueva, el campo ya estaba cargado
+LAND.BAS	140	140	N y M son la columna y la fila del mapa: solo sirven para saber en que zona se esta
+LAND.BAS	150	150	Al volver de una pelea, la ventana estaba guardada en la pagina 1
+LAND.BAS	160	170	Los monstruos a la pagina 3 y los marcos de los menus a la 1
+LAND.BAS	180	220	Pinta las 7 x 7 casillas de alrededor, en la pagina 2
+LAND.BAS	230	240	Prepara el marco de la bolsa y ensenia la ventana
+LAND.BAS	250	250	Si se acaba de llegar, la musica 3
+LAND.BAS	260	270	El heroe: dos sprites, y otro con la espada si se lleva alguna
+LAND.BAS	280	290	Con un numero de casilla de 7 en adelante se esta en una entrada
+LAND.BAS	300	370	Que hay en cada entrada: los tres pueblos, las cuevas y el castillo
+LAND.BAS	380	390	Espera un movimiento, o el boton para el menu
+LAND.BAS	400	430	Arriba: mira la casilla, corre la ventana un renglon en la pagina 2, pinta la fila nueva y la ensenia
+LAND.BAS	440	470	Derecha: lo mismo con la columna
+LAND.BAS	480	510	Abajo
+LAND.BAS	520	550	Izquierda
+LAND.BAS	560	570	Por la montania (2) y el agua (4) no se pasa
+LAND.BAS	580	580	Una pelea de cada diez pasos, menos con el perfume puesto
+LAND.BAS	590	590	Guarda la ventana y a pelear
+LAND.BAS	600	610	El perfume dura veinte pasos
+LAND.BAS	620	670	El menu: hechizo, objeto y mirar
+LAND.BAS	680	710	Elige
+LAND.BAS	720	750	Cierra el menu y sigue
+LAND.BAS	760	780	A lo que se haya elegido
+LAND.BAS	790	820	Los hechizos: con nivel 1 no se sabe ninguno
+LAND.BAS	830	850	Abre la lista de los que se saben
+LAND.BAS	860	900	Elige hechizo
+LAND.BAS	910	920	Se deja; en una pelea, vuelve a su menu
+LAND.BAS	930	970	Cierra la lista
+LAND.BAS	980	980	Con el orbe magico en la bolsa todo cuesta la mitad
+LAND.BAS	990	1010	Lo que cuesta, y si no llegan los MP
+LAND.BAS	1020	1030	Lo cobra
+LAND.BAS	1040	1060	Dice el hechizo y parpadea la pantalla; en una pelea, sigue alli
+LAND.BAS	1070	1080	Lo que hace cada uno fuera de las peleas
+LAND.BAS	1090	1090	Los de ataque, nada
+LAND.BAS	1100	1150	Bozam: cura de 10 a 15 HP, sin pasar del maximo
+LAND.BAS	1160	1220	Rering: la ventana se cierra por arriba y por abajo...
+LAND.BAS	1230	1250	...y se aparece junto al ultimo pueblo donde se guardo
+LAND.BAS	1260	1300	Bozariam: cura de 70 a 85 HP
+LAND.BAS	1310	1350	Los objetos: si la bolsa esta vacia, lo dice
+LAND.BAS	1360	1410	Elige objeto
+LAND.BAS	1420	1420	Una pausa, y le toca al enemigo
+LAND.BAS	1430	1440	Se deja
+LAND.BAS	1450	1490	Cierra la lista
+LAND.BAS	1500	1520	Lo que se gasta (1 a 4) sale de la bolsa: corre los demas y su dibujo
+LAND.BAS	1530	1540	Lo que hace cada objeto
+LAND.BAS	1550	1600	Hierba: cura de 9 a 16 HP
+LAND.BAS	1610	1630	Pergamino: en el campo lleva al ultimo pueblo guardado, como Rering; en una pelea no hace nada
+LAND.BAS	1640	1660	Espejo divino: solo se ve la cara de uno
+LAND.BAS	1670	1680	Orbe magico: usarlo no hace nada, sirve llevarlo
+LAND.BAS	1690	1710	Emblema real: no hace nada
+LAND.BAS	1720	1760	Perfume: veinte pasos sin peleas
+LAND.BAS	1770	1810	Vino: llena los MP
+LAND.BAS	1820	1840	Mirar al suelo: en el campo nunca hay nada
+LAND.BAS	1850	1950	Entrar en un sitio: deja la partida en el disco en memoria y la posicion en DA01 y DA02
+LAND.BAS	1960	1960	Los pueblos son solo un programa
+LAND.BAS	1970	1970	Las cuevas y el castillo traen ademas su mapa
+LAND.BAS	1980	2030	Pide el disco del programa
+LAND.BAS	2040	2100	Pinta los hechizos que se saben: uno mas en los niveles 2, 4, 6, 9, 14, 17, 21 y 25
+LAND.BAS	2110	2150	Pinta la bolsa, preparada en la pagina 3
+LAND.BAS	2160	2240	Prepara el marco de la bolsa con los nombres de lo que se lleva
+LAND.BAS	2250	2300	El triangulo de "sigue": espera y sube el texto un renglon
+LAND.BAS	2310	2320	Un respiro entre movimientos del cursor
+LAND.BAS	2330	2340	La musica se va apagando y se para
+LAND.BAS	2350	2360	Los ocho hechizos
+LAND.BAS	2370	2370	El nivel que hay que pasar para saber cada uno
+LAND.BAS	2380	2380	Los MP que cuesta cada uno
+LAND.BAS	2390	2390	Los siete objetos
+LAND.BAS	2400	2460	Empieza una pelea: calla la musica, destellos en los marcos y ventana en negro
+LAND.BAS	2470	2500	La zona: tres franjas de arriba abajo, partidas en dos por la mitad del mapa
+LAND.BAS	2510	2570	Al azar, que monstruo de los de la zona
+LAND.BAS	2580	2580	Zona 3: los cuatro del renglon, por igual
+LAND.BAS	2590	2600	Zona 4: con agua al lado sale siempre el pez tigre
+LAND.BAS	2610	2620	Zonas 5 y 6: los cuatro del renglon, por igual
+LAND.BAS	2630	2640	Los datos del monstruo: X, Y y tamanio del dibujo, nombre y A(1) a A(9): HP, ataque, defensa, rapidez, % de huir, % de aguantar un hechizo, hechizo, dinero y experiencia
+LAND.BAS	2650	2660	Lo pinta: 48 x 26 puntos los pequenios y 48 x 52 los grandes
+LAND.BAS	2670	2690	Musica 6, copia del dibujo en la pagina 2 y "ha aparecido"
+LAND.BAS	2700	2710	Nadie dormido (SW el, WS yo), nadie sellado (SE, ES), ataque normal (ST) y sin refuerzo (TK)
+LAND.BAS	2720	2750	Si el heroe duerme, cada turno despierta una vez de cada tres
+LAND.BAS	2760	2780	El menu de pelea: luchar, hechizo, objeto y huir
+LAND.BAS	2790	2850	Elige
+LAND.BAS	2860	2870	A lo que se haya elegido
+LAND.BAS	2880	2930	Huir: si el heroe es mas rapido falla una de cada cuatro; si no, dos de cada tres. Dormido el enemigo, sale siempre
+LAND.BAS	2940	2950	Lo consigue
+LAND.BAS	2960	2970	"Pero te ha cerrado el paso"
+LAND.BAS	2980	2990	Gerom: de 8 a 19 de danio
+LAND.BAS	3000	3000	Paramuria: lo duerme
+LAND.BAS	3010	3010	Sarusuto: le sella los hechizos
+LAND.BAS	3020	3020	Geroriam: de 41 a 68 de danio
+LAND.BAS	3030	3030	Takiomiria: el ataque de uno por 1,2
+LAND.BAS	3040	3070	Luchar
+LAND.BAS	3080	3090	Falla una de cada veinte si se es mas rapido, y una de cada diez si no
+LAND.BAS	3100	3120	Fallo
+LAND.BAS	3130	3140	El danio: (ataque + rapidez) / 1,5, entre 1,0 a 1,4 al azar, menos la defensa y 1,4 veces la rapidez del otro. Si no llega a 1, de 2 a nivel + 1
+LAND.BAS	3150	3150	Un aniadido al danio segun el nivel que se quedo en comentario
+LAND.BAS	3160	3160	El danio: (ataque + rapidez) / 1,5, entre 1,0 a 1,4 al azar, menos la defensa y 1,4 veces la rapidez del otro. Si no llega a 1, de 2 a nivel + 1
+LAND.BAS	3170	3210	Lo dice y el monstruo parpadea cuatro veces
+LAND.BAS	3220	3220	Le quita los HP
+LAND.BAS	3230	3260	Muerto: dice la experiencia y el dinero, que va entre 1 y 1,4 veces lo apuntado
+LAND.BAS	3270	3300	Los suma; con nivel 30 la experiencia ya no
+LAND.BAS	3310	3340	Si no llega para subir de nivel, espera una tecla y al mapa
+LAND.BAS	3350	3350	Sube de nivel, uno por pelea como mucho
+LAND.BAS	3360	3360	Una musica de subir de nivel (la 9) que se quedo en comentario
+LAND.BAS	3370	3370	Sube de nivel, uno por pelea como mucho
+LAND.BAS	3380	3380	Lee del renglon de su nivel cuanto sube cada cosa
+LAND.BAS	3390	3440	Lo va diciendo
+LAND.BAS	3450	3470	Y si toca hechizo nuevo. La experiencia se queda en 10.283
+LAND.BAS	3480	3500	El ataque y la defensa suben con la fuerza y la rapidez
+LAND.BAS	3510	3520	Repinta los numeros
+LAND.BAS	3530	3590	Un hechizo en la pelea: si esta sellado no sale; los de ataque los aguanta el monstruo segun su A(6)
+LAND.BAS	3600	3640	Turno del monstruo: si duerme, despierta una vez de cada cinco
+LAND.BAS	3650	3650	Si sabe un hechizo, lo usa una vez de cada tres
+LAND.BAS	3660	3690	Puede escaparse, segun su A(5)
+LAND.BAS	3700	3760	Ataca, y falla una vez de cada diez
+LAND.BAS	3770	3790	El danio que hace: (ataque + rapidez) / 0,6, entre 1,0 a 1,4, menos la defensa y 0,8 veces la rapidez del heroe
+LAND.BAS	3800	3840	Lo dice y la pantalla tiembla (SET ADJUST)
+LAND.BAS	3850	3870	Quita los HP
+LAND.BAS	3880	3920	Muerto: se pierde la mitad del dinero y se recuperan los HP, no los MP
+LAND.BAS	3930	3960	Repinta y lo lleva al ultimo pueblo donde se guardo
+LAND.BAS	3970	4010	El monstruo dice su hechizo (con un 8, uno cualquiera)
+LAND.BAS	4020	4050	Sellado no sale; y si no, falla una vez de cada tres
+LAND.BAS	4060	4060	Gerom: de 6 a 13 de danio
+LAND.BAS	4070	4070	Paramuria: el heroe se duerme
+LAND.BAS	4080	4080	Sarusuto: el heroe no puede usar hechizos en esta pelea
+LAND.BAS	4090	4090	Geroriam: de 31 a 55 de danio
+LAND.BAS	4100	4120	Takiomiria: su ataque por 1,5, solo una vez
+LAND.BAS	4130	4130	Fire: de 1 a 80 de danio
+LAND.BAS	4140	4170	Drain: quita de 1 a 50 monedas
+LAND.BAS	4180	4200	Al mapa
+LAND.BAS	4210	4220	Un respiro entre movimientos del cursor
+LAND.BAS	4230	4260	El destello de los hechizos: el fondo entre blanco y rojo
+LAND.BAS	4270	4280	Los hechizos de los monstruos
+LAND.BAS	4290	4290	Zona 1: limo verde y limo rojo
+LAND.BAS	4300	4300	Zona 2: bola de sangre, seta venenosa y abeja asesina
+LAND.BAS	4310	4310	Zona 3: ala de sangre, cobra real, cara de roca y casa del dragon
+LAND.BAS	4320	4320	Zona 4: limo loco, matango y pez tigre
+LAND.BAS	4330	4330	Zona 5: devil poison, big horse, iron mask y escorpion rojo
+LAND.BAS	4340	4340	Zona 6: metal shark, dragon puppy, shark lizard y orco
+LAND.BAS	4350	4370	Lo que sube en cada nivel, del 2 al 30: HP, MP, fuerza, rapidez y si se aprende hechizo
+MATI1.BAS	10	40	El pueblo. Abre la pantalla grafica y prepara los numeros del jugador
+MATI1.BAS	50	90	Recoge la partida del disco en memoria: nombre, numeros, objetos, casilla y ultimo pueblo guardado
+MATI1.BAS	100	100	DA00 dice de donde se viene (1, de un pueblo) y XY es la casilla de este pueblo en el mapa
+MATI1.BAS	110	120	Vacia la ventana, pone el tono de piel en el color 9 y carga los dibujos del pueblo en la pagina 1
+MATI1.BAS	130	150	Empieza la musica 2
+MATI1.BAS	160	170	El dibujo de la calle
+MATI1.BAS	180	200	El menu: posada, hablar, comprar, salir y guardar
+MATI1.BAS	210	270	Mueve el cursor; Q es la opcion
+MATI1.BAS	280	280	A lo que se haya elegido
+MATI1.BAS	290	320	La posada: dice el precio y pregunta
+MATI1.BAS	330	330	"Vuelva cuando quiera"
+MATI1.BAS	340	340	No llega el dinero
+MATI1.BAS	350	350	Cobra y llena HP y MP
+MATI1.BAS	360	400	Noche: apaga la pantalla, repinta los numeros y la enciende
+MATI1.BAS	410	420	"Buenos dias", y cuanto falta para el nivel siguiente
+MATI1.BAS	430	430	Espera una tecla y vuelve al menu
+MATI1.BAS	440	440	Espera una tecla y vuelve a la lista de vecinos
+MATI1.BAS	450	500	Los vecinos con los que se puede hablar
+MATI1.BAS	510	580	Elige vecino
+MATI1.BAS	590	600	A lo que dice cada uno
+MATI1.BAS	610	610	Vuelve al menu
+MATI1.BAS	620	710	Lo que dice cada vecino, con su dibujo
+MATI1.BAS	720	760	La tienda: pregunta si se quiere ver lo que hay
+MATI1.BAS	770	790	La lista con los precios
+MATI1.BAS	800	850	Elige articulo
+MATI1.BAS	860	860	Se deja
+MATI1.BAS	870	880	Mira si llega el dinero
+MATI1.BAS	890	900	Hierbas y demas van a la bolsa: busca un hueco de los diez
+MATI1.BAS	910	910	Con la Excalibur no deja comprar otra espada: "seria una pena tirarla"
+MATI1.BAS	920	930	Cobra
+MATI1.BAS	940	1010	Lo que cambia con cada articulo: la espada suma al ataque; armadura y escudo, a la defensa; lo demas entra en la bolsa
+MATI1.BAS	1020	1020	La defensa: rapidez, mas lo de la armadura, mas lo del escudo
+MATI1.BAS	1030	1060	Repinta ataque, defensa y lo que se lleva puesto
+MATI1.BAS	1070	1080	Repinta el dinero y pregunta si quiere algo mas
+MATI1.BAS	1090	1120	Guardar: abre el marco con los cuatro ficheros
+MATI1.BAS	1130	1190	Lee el nombre de cada fichero; los que se llaman como el jugador salen en amarillo y son los unicos donde deja guardar
+MATI1.BAS	1200	1250	Elige fichero
+MATI1.BAS	1260	1260	Se deja
+MATI1.BAS	1270	1290	Pide el disco de datos
+MATI1.BAS	1300	1300	Se deja: el ultimo pueblo guardado sigue siendo el de antes
+MATI1.BAS	1310	1380	Escribe la partida: nombre, 14 numeros, 10 objetos, este pueblo dos veces y las joyas
+MATI1.BAS	1390	1460	Dice cuanta experiencia falta para el nivel siguiente: la suma de 1,2 por el nivel al cuadrado mas 1, menos la que se lleva. Con nivel 30 ya no sube
+MATI1.BAS	1470	1540	Salir: deja la partida en el disco en memoria
+MATI1.BAS	1550	1570	Apunta la fila y la columna del pueblo y pasa al campo
+MATI1.BAS	1580	1610	El disco no deja escribir: pide el de datos
+MATI1.BAS	1620	1630	Pide el disco del programa
+MATI1.BAS	1640	1680	Escribe A$ letra a letra: "@" es linea nueva y "^" es el final
+MATI1.BAS	1690	1770	Pregunta si o no; Q = 1 si, 2 no
+MATI1.BAS	1780	1810	Sube el texto un renglon; las dos primeras lineas, que esperaban una tecla, no las usa nadie aqui
+MATI1.BAS	1820	1830	Un respiro entre movimientos del cursor
+MATI1.BAS	1840	1850	La musica se va apagando y se para
+MATI1.BAS	1860	1860	Un ruidito con SOUND que no llama nadie
+MATI1.BAS	1870	1900	Los nombres de espadas, armaduras y escudos, con espacios para tapar el anterior
+MATI1.BAS	1910	1910	La lista de la tienda, con precios
+MATI1.BAS	1920	1920	Los nombres sin precio
+MATI1.BAS	1930	1930	Los precios
+MATI1.BAS	1940	1950	Lo que suma cada armadura y cada escudo
+MATI2.BAS	10	40	El pueblo. Abre la pantalla grafica y prepara los numeros del jugador
+MATI2.BAS	50	90	Recoge la partida del disco en memoria: nombre, numeros, objetos, casilla y ultimo pueblo guardado
+MATI2.BAS	100	100	DA00 dice de donde se viene (1, de un pueblo) y XY es la casilla de este pueblo en el mapa
+MATI2.BAS	110	120	Vacia la ventana, pone el tono de piel en el color 9 y carga los dibujos del pueblo en la pagina 1
+MATI2.BAS	130	150	Empieza la musica 2
+MATI2.BAS	160	170	El dibujo de la calle
+MATI2.BAS	180	200	El menu: posada, hablar, comprar, salir y guardar
+MATI2.BAS	210	270	Mueve el cursor; Q es la opcion
+MATI2.BAS	280	280	A lo que se haya elegido
+MATI2.BAS	290	320	La posada: dice el precio y pregunta
+MATI2.BAS	330	340	No llega el dinero
+MATI2.BAS	350	350	Cobra y llena HP y MP
+MATI2.BAS	360	400	Noche: apaga la pantalla, repinta los numeros y la enciende
+MATI2.BAS	410	420	"Buenos dias", y cuanto falta para el nivel siguiente
+MATI2.BAS	430	430	Espera una tecla y vuelve al menu
+MATI2.BAS	440	440	Espera una tecla y vuelve a la lista de vecinos
+MATI2.BAS	450	470	Los vecinos con los que se puede hablar
+MATI2.BAS	480	500	Los vecinos: Rasum, el anciano, el informador, Mapoi y Castro
+MATI2.BAS	510	580	Elige vecino
+MATI2.BAS	590	600	A lo que dice cada uno
+MATI2.BAS	610	610	Vuelve al menu
+MATI2.BAS	620	620	Lo que dice cada vecino, con su dibujo
+MATI2.BAS	630	630	Rasum: "dicen que para entrar en el castillo hace falta el emblema real"
+MATI2.BAS	640	640	Lo que dice cada vecino, con su dibujo
+MATI2.BAS	650	650	El anciano: si ya dio la espada, cura; si se trae el emblema, la da
+MATI2.BAS	660	670	"Un hombre llamado Jason ataca a la gente. ¿Te encargas?"
+MATI2.BAS	680	680	Si: "esta en la cueva de arriba a la derecha"
+MATI2.BAS	690	690	No: "me equivoque al pedirtelo a ti"
+MATI2.BAS	700	720	Con la Excalibur ya dada: "descansa", y sube los HP de uno en uno hasta el maximo
+MATI2.BAS	730	740	Con el emblema: da la Excalibur, que suma 49 al ataque. El emblema no se gasta
+MATI2.BAS	750	760	El informador: un secreto por 30 monedas
+MATI2.BAS	770	780	No se quiere o no llega
+MATI2.BAS	790	790	Cobra y elige uno de cuatro al azar
+MATI2.BAS	800	800	El espejo magico refleja la verdadera forma de lo que se pone delante
+MATI2.BAS	810	810	La mejor espada del mundo esta en algun sitio de este pueblo
+MATI2.BAS	820	820	Alguien robo el emblema real del castillo
+MATI2.BAS	830	830	El castillo esta lleno de trampas
+MATI2.BAS	840	850	Mapoi: "la mejor espada brilla en la oscuridad"
+MATI2.BAS	860	870	Castro: "Nesty Ruba sabe un hechizo terrible"
+MATI2.BAS	880	920	La tienda: pregunta si se quiere ver lo que hay
+MATI2.BAS	930	940	La lista con los precios
+MATI2.BAS	950	950	Si se lleva el emblema, el escudo mejor tiene nombre; si no, sale "? ? ? ? ?"
+MATI2.BAS	960	990	La lista y los precios
+MATI2.BAS	1000	1050	Elige articulo
+MATI2.BAS	1060	1060	Se deja
+MATI2.BAS	1070	1080	Mira si llega el dinero
+MATI2.BAS	1090	1100	Sin el emblema: "a los forasteros no se lo vendo"
+MATI2.BAS	1110	1120	Hierbas y demas van a la bolsa: busca un hueco de los diez
+MATI2.BAS	1130	1130	Con la Excalibur no deja comprar la espada de cristal
+MATI2.BAS	1140	1150	Cobra
+MATI2.BAS	1160	1230	Lo que cambia con cada articulo
+MATI2.BAS	1240	1240	La defensa: rapidez, mas lo de la armadura, mas lo del escudo
+MATI2.BAS	1250	1280	Repinta ataque, defensa y lo que se lleva puesto
+MATI2.BAS	1290	1300	Repinta el dinero y pregunta si quiere algo mas
+MATI2.BAS	1310	1340	Guardar: abre el marco con los cuatro ficheros
+MATI2.BAS	1350	1410	Lee el nombre de cada fichero; los que se llaman como el jugador salen en amarillo y son los unicos donde deja guardar
+MATI2.BAS	1420	1470	Elige fichero
+MATI2.BAS	1480	1480	Se deja
+MATI2.BAS	1490	1510	Pide el disco de datos
+MATI2.BAS	1520	1520	Se deja: el ultimo pueblo guardado sigue siendo el de antes
+MATI2.BAS	1530	1590	Escribe la partida: nombre, 14 numeros, 10 objetos, este pueblo dos veces y las joyas
+MATI2.BAS	1600	1600	Guardado
+MATI2.BAS	1610	1670	Dice cuanta experiencia falta para el nivel siguiente: la suma de 1,2 por el nivel al cuadrado mas 1, menos la que se lleva. Con nivel 30 ya no sube
+MATI2.BAS	1680	1750	Salir: deja la partida en el disco en memoria
+MATI2.BAS	1760	1780	Apunta la fila y la columna del pueblo y pasa al campo
+MATI2.BAS	1790	1820	El disco no deja escribir: pide el de datos
+MATI2.BAS	1830	1840	Pide el disco del programa
+MATI2.BAS	1850	1890	Escribe A$ letra a letra: "@" es linea nueva y "^" es el final
+MATI2.BAS	1900	1980	Pregunta si o no; Q = 1 si, 2 no
+MATI2.BAS	1990	2020	El triangulo de "sigue": espera y sube el texto un renglon
+MATI2.BAS	2030	2040	Un respiro entre movimientos del cursor
+MATI2.BAS	2050	2060	La musica se va apagando y se para
+MATI2.BAS	2070	2100	Los nombres de espadas, armaduras y escudos, con espacios para tapar el anterior
+MATI2.BAS	2110	2110	La lista sin el emblema
+MATI2.BAS	2120	2120	La lista con el emblema
+MATI2.BAS	2130	2140	Los nombres, sin y con el emblema
+MATI2.BAS	2150	2150	Los precios
+MATI2.BAS	2160	2170	Lo que suma cada armadura y cada escudo
+MATI3.BAS	10	40	El pueblo. Abre la pantalla grafica y prepara los numeros del jugador
+MATI3.BAS	50	90	Recoge la partida del disco en memoria: nombre, numeros, objetos, casilla y ultimo pueblo guardado
+MATI3.BAS	100	100	DA00 dice de donde se viene (1, de un pueblo) y XY es la casilla de este pueblo en el mapa
+MATI3.BAS	110	120	Vacia la ventana, pone el tono de piel en el color 9 y carga los dibujos del pueblo en la pagina 1
+MATI3.BAS	130	130	Con las cuatro joyas ganadas ya no hay pelea: no carga nada mas
+MATI3.BAS	140	180	Los marcos de los menus y los cinco dibujos del heroe a la pagina 3, para el templo
+MATI3.BAS	190	210	Empieza la musica 2
+MATI3.BAS	220	230	El dibujo de la calle
+MATI3.BAS	240	260	El menu: aqui hay ademas un templo
+MATI3.BAS	270	330	Mueve el cursor
+MATI3.BAS	340	350	A lo que se haya elegido
+MATI3.BAS	360	390	La posada: dice el precio y pregunta
+MATI3.BAS	400	400	"Vuelva cuando quiera"
+MATI3.BAS	410	410	No llega el dinero
+MATI3.BAS	420	420	Cobra y llena HP y MP
+MATI3.BAS	430	470	Noche: apaga la pantalla, repinta los numeros y la enciende
+MATI3.BAS	480	490	"Buenos dias", y cuanto falta para el nivel siguiente
+MATI3.BAS	500	500	Espera una tecla y vuelve al menu
+MATI3.BAS	510	510	Espera una tecla y vuelve a la lista de vecinos
+MATI3.BAS	520	540	Los vecinos con los que se puede hablar
+MATI3.BAS	550	570	Los vecinos: Chakirin, el viejo Tanji, Gonji, Rossam y el jefe del pueblo
+MATI3.BAS	580	650	Elige vecino
+MATI3.BAS	660	670	A lo que dice cada uno
+MATI3.BAS	680	680	Vuelve al menu
+MATI3.BAS	690	690	Lo que dice cada vecino, con su dibujo
+MATI3.BAS	700	700	Chakirin: "¿vienes de la isla de al lado? Creia que ya no podia llegar nadie"
+MATI3.BAS	710	710	Lo que dice cada vecino, con su dibujo
+MATI3.BAS	720	720	Tanji: "para entrar en el castillo hacen falta los cinco emblemas"
+MATI3.BAS	730	730	Lo que dice cada vecino, con su dibujo
+MATI3.BAS	740	740	Gonji: "en el templo, si vences a tu sombra, te dan una joya"
+MATI3.BAS	750	750	Lo que dice cada vecino, con su dibujo
+MATI3.BAS	760	760	Rossam: "el espejo divino puede encerrar el poder del mal"
+MATI3.BAS	770	770	Lo que dice cada vecino, con su dibujo
+MATI3.BAS	780	780	El jefe: "no puedo hacer nada por ti, pero descansa"
+MATI3.BAS	790	830	La tienda: pregunta si se quiere ver lo que hay
+MATI3.BAS	840	840	La lista con los precios
+MATI3.BAS	850	860	La lista, de cinco articulos
+MATI3.BAS	870	920	Elige articulo
+MATI3.BAS	930	930	Se deja
+MATI3.BAS	940	950	Mira si llega el dinero
+MATI3.BAS	960	970	Hierbas y demas van a la bolsa: busca un hueco de los diez
+MATI3.BAS	980	990	Cobra
+MATI3.BAS	1000	1050	Lo que cambia con cada articulo
+MATI3.BAS	1060	1060	La defensa: rapidez, mas lo de la armadura, mas lo del escudo
+MATI3.BAS	1070	1100	Repinta ataque, defensa y lo que se lleva puesto
+MATI3.BAS	1110	1120	Repinta el dinero y pregunta si quiere algo mas
+MATI3.BAS	1130	1160	Guardar: abre el marco con los cuatro ficheros
+MATI3.BAS	1170	1230	Lee el nombre de cada fichero; los que se llaman como el jugador salen en amarillo y son los unicos donde deja guardar
+MATI3.BAS	1240	1290	Elige fichero
+MATI3.BAS	1300	1300	Se deja
+MATI3.BAS	1310	1330	Pide el disco de datos
+MATI3.BAS	1340	1340	Se deja: el ultimo pueblo guardado sigue siendo el de antes
+MATI3.BAS	1350	1360	Empieza a guardar
+MATI3.BAS	1370	1420	Escribe la partida: nombre, 14 numeros, 10 objetos, este pueblo dos veces y las joyas
+MATI3.BAS	1430	1440	Guardado
+MATI3.BAS	1450	1510	Dice cuanta experiencia falta para el nivel siguiente: la suma de 1,2 por el nivel al cuadrado mas 1, menos la que se lleva. Con nivel 30 ya no sube
+MATI3.BAS	1520	1590	Salir: deja la partida en el disco en memoria
+MATI3.BAS	1600	1620	Apunta la fila y la columna del pueblo y pasa al campo
+MATI3.BAS	1630	1660	El disco no deja escribir: pide el de datos
+MATI3.BAS	1670	1680	Pide el disco del programa
+MATI3.BAS	1690	1730	Escribe A$ letra a letra: "@" es linea nueva y "^" es el final
+MATI3.BAS	1740	1740	Pregunta si o no; Q = 1 si, 2 no
+MATI3.BAS	1750	1750	Pregunta si o no
+MATI3.BAS	1760	1810	Pregunta si o no; Q = 1 si, 2 no
+MATI3.BAS	1820	1850	Sube el texto un renglon; las dos primeras lineas, que esperaban una tecla, no las usa nadie aqui
+MATI3.BAS	1860	1870	Un respiro entre movimientos del cursor
+MATI3.BAS	1880	1890	La musica se va apagando y se para
+MATI3.BAS	1900	1930	Los nombres de espadas, armaduras y escudos, con espacios para tapar el anterior
+MATI3.BAS	1940	1950	La lista de la tienda, con precios y sin ellos
+MATI3.BAS	1960	1970	Lo que suma cada armadura y cada escudo
+MATI3.BAS	1980	1980	Lo que suma cada escudo
+MATI3.BAS	1990	2000	El templo: con las cuatro joyas, el monje se despide
+MATI3.BAS	2010	2020	"¿Tu tambien vienes por las joyas?" La respuesta buena es NO
+MATI3.BAS	2030	2040	Si: "entonces vete, no tengo tiempo para ti"
+MATI3.BAS	2050	2050	No: "no olvides ese espiritu"
+MATI3.BAS	2060	2080	"¿Te atreves con tu sombra de nivel 9 (17, 21 o 25)?"
+MATI3.BAS	2090	2090	"¿Cambias de idea? Que pena"
+MATI3.BAS	2100	2110	"¡Bien! ¡Vamos alla!"
+MATI3.BAS	2120	2120	Vencida: "tienes madera. Toma la joya"
+MATI3.BAS	2130	2140	Una joya mas, y su dibujo
+MATI3.BAS	2150	2170	Los HP y MP vuelven a como estaban antes de la pelea
+MATI3.BAS	2180	2190	"Te falta experiencia. Hazte mas fuerte"
+MATI3.BAS	2200	2210	La cuarta: "estas joyas son los emblemas de este pais. Ponlos en los pedestales del castillo"
+MATI3.BAS	2220	2220	Perdida: "todavia no. Vuelve con mas experiencia"
+MATI3.BAS	2230	2230	"Ya no puedo hacer mas por ti. Ve"
+MATI3.BAS	2240	2260	La pelea con la sombra: se apunta como se estaba, y la mitad por si se pierde
+MATI3.BAS	2270	2330	Prepara el marco de la bolsa
+MATI3.BAS	2340	2360	Los numeros de la sombra: HP, ataque, defensa, rapidez, cuantos hechizos sabe y lo que aguanta
+MATI3.BAS	2370	2400	Destellos, ventana en negro y la sombra: es el heroe
+MATI3.BAS	2410	2430	Musica 6 y "ha aparecido"
+MATI3.BAS	2440	2460	Si el heroe duerme, despierta una vez de cada tres
+MATI3.BAS	2470	2580	El menu de pelea
+MATI3.BAS	2590	2610	De aqui no se huye
+MATI3.BAS	2620	2650	Bozam: cura de 10 a 15 HP
+MATI3.BAS	2660	2680	Bozariam: cura de 70 a 85 HP
+MATI3.BAS	2690	2690	Gerom: de 8 a 19 de danio
+MATI3.BAS	2700	2700	Paramuria: la sombra se duerme, con su dibujo
+MATI3.BAS	2710	2710	Sarusuto: le sella los hechizos
+MATI3.BAS	2720	2720	Geroriam: de 41 a 68 de danio
+MATI3.BAS	2730	2730	Takiomiria: el ataque de uno por 1,2
+MATI3.BAS	2740	2760	Hierba: cura de 9 a 16 HP
+MATI3.BAS	2770	2800	Pergamino y orbe: nada
+MATI3.BAS	2810	2820	El espejo: "se refleja"
+MATI3.BAS	2830	2850	El emblema: nada
+MATI3.BAS	2860	2870	Perfume: nada
+MATI3.BAS	2880	2920	Vino: llena los MP
+MATI3.BAS	2930	2960	Luchar
+MATI3.BAS	2970	2980	Falla una de cada veinte si se es mas rapido, y una de cada diez si no
+MATI3.BAS	2990	3010	Fallo
+MATI3.BAS	3020	3020	El danio, con la misma cuenta que en el campo
+MATI3.BAS	3030	3030	El danio: (ataque + rapidez) / 1,5, entre 1,0 a 1,4 al azar, menos la defensa y 1,4 veces la rapidez del otro. Si no llega a 1, de 2 a nivel + 1
+MATI3.BAS	3050	3060	Lo dice y el monstruo parpadea cuatro veces
+MATI3.BAS	3070	3100	La sombra parpadea cuatro veces
+MATI3.BAS	3110	3110	Lo dice y el monstruo parpadea cuatro veces
+MATI3.BAS	3120	3120	Le quita los HP
+MATI3.BAS	3130	3130	Muerto: dice la experiencia y el dinero, que va entre 1 y 1,4 veces lo apuntado
+MATI3.BAS	3140	3140	Sube de nivel, uno por pelea como mucho
+MATI3.BAS	3150	3150	Vuelve la musica del pueblo, y al premio
+MATI3.BAS	3160	3230	Elige hechizo
+MATI3.BAS	3240	3240	No llegan los MP: vuelve al menu sin perder el turno
+MATI3.BAS	3250	3310	Cobra los MP (la mitad con el orbe) y lo dice
+MATI3.BAS	3320	3320	La sombra se encoge con el destello
+MATI3.BAS	3330	3340	Un hechizo en la pelea: si esta sellado no sale; los de ataque los aguanta el monstruo segun su A(6)
+MATI3.BAS	3350	3350	La sombra aguanta seis, siete, ocho o nueve de cada diez hechizos, segun su nivel
+MATI3.BAS	3360	3380	Un hechizo en la pelea: si esta sellado no sale; los de ataque los aguanta el monstruo segun su A(6)
+MATI3.BAS	3390	3410	La bolsa vacia
+MATI3.BAS	3420	3480	Elige objeto
+MATI3.BAS	3490	3550	Lo gasta y hace lo suyo
+MATI3.BAS	3560	3570	Turno del monstruo: si duerme, despierta una vez de cada cinco
+MATI3.BAS	3580	3580	La sombra despierta una vez de cada cinco
+MATI3.BAS	3590	3590	Turno del monstruo: si duerme, despierta una vez de cada cinco
+MATI3.BAS	3600	3600	Usa un hechizo una vez de cada tres
+MATI3.BAS	3610	3630	Ataca, y falla una vez de cada diez
+MATI3.BAS	3640	3640	Su dibujo atacando
+MATI3.BAS	3650	3670	Ataca, y falla una vez de cada diez
+MATI3.BAS	3680	3690	Pausa y vuelve a su postura
+MATI3.BAS	3700	3700	El danio que hace, con la misma cuenta que en el campo
+MATI3.BAS	3710	3710	El danio que hace: (ataque + rapidez) / 0,6, entre 1,0 a 1,4, menos la defensa y 0,8 veces la rapidez del heroe
+MATI3.BAS	3730	3760	Lo dice y la pantalla tiembla (SET ADJUST)
+MATI3.BAS	3770	3770	La pantalla vuelve a su sitio
+MATI3.BAS	3780	3780	Muerto: se pierde la mitad del dinero y se recuperan los HP, no los MP
+MATI3.BAS	3790	3810	Quita los HP
+MATI3.BAS	3820	3870	Perdida: no se muere, pero se queda con la mitad de los HP y MP que tenia
+MATI3.BAS	3880	3880	El monstruo dice su hechizo (con un 8, uno cualquiera)
+MATI3.BAS	3890	3910	La sombra usa uno de los hechizos que sabe
+MATI3.BAS	3920	3930	Sellado no sale; y si no, falla una vez de cada tres
+MATI3.BAS	3940	3940	Al efecto de cada uno
+MATI3.BAS	3950	3950	Sellado no sale; y si no, falla una vez de cada tres
+MATI3.BAS	3960	3970	Bozam: se cura de 10 a 15
+MATI3.BAS	3980	3990	Bozariam: se cura de 50 a 65
+MATI3.BAS	4000	4000	Gerom: de 6 a 13 de danio
+MATI3.BAS	4010	4010	Paramuria: el heroe se duerme
+MATI3.BAS	4020	4020	Sarusuto: el heroe no puede usar hechizos en esta pelea
+MATI3.BAS	4030	4030	Geroriam: de 31 a 55 de danio
+MATI3.BAS	4040	4040	Takiomiria: su ataque por 1,5
+MATI3.BAS	4050	4110	Pinta los hechizos que se saben
+MATI3.BAS	4120	4160	Pinta la bolsa
+MATI3.BAS	4170	4210	El triangulo de "sigue": espera y sube el texto; aqui nadie lo llama
+MATI3.BAS	4220	4230	Un respiro entre movimientos del cursor
+MATI3.BAS	4240	4270	El destello de los hechizos: el fondo entre blanco y rojo
+MATI3.BAS	4280	4290	Los ocho hechizos
+MATI3.BAS	4300	4300	El nivel que hay que pasar para saber cada uno
+MATI3.BAS	4310	4310	Los MP que cuesta cada uno
+MATI3.BAS	4320	4320	Los siete objetos
+MATI3.BAS	4330	4330	Los siete hechizos de la sombra (no sabe Rering)
+MATI3.BAS	4340	4340	Los rotulos de las cuatro sombras
+MATI3.BAS	4350	4350	Los numeros de las cuatro sombras
+CAVE1.BAS	10	40	La cueva del suroeste (dos plantas): el orbe magico
+CAVE1.BAS	50	90	Recoge la partida del disco en memoria
+CAVE1.BAS	100	100	Cierra el fichero
+CAVE1.BAS	110	110	Si se vuelve de una pelea, la cueva ya estaba cargada
+CAVE1.BAS	120	120	Al volver de una pelea, la ventana estaba guardada en la pagina 1
+CAVE1.BAS	130	130	La entrada; y una pared de D184 que en el fichero viene de otra clase
+CAVE1.BAS	140	140	Ventana vacia
+CAVE1.BAS	145	145	Prepara el marco de la bolsa y ensenia la ventana
+CAVE1.BAS	150	150	Con ESC apretado al entrar, se aparece en la segunda planta al lado del cofre del orbe
+CAVE1.BAS	160	160	Los monstruos de esta cueva a la pagina 3
+CAVE1.BAS	170	200	Pinta las 7 x 7 casillas de alrededor
+CAVE1.BAS	220	220	Prepara el marco de la bolsa y ensenia la ventana
+CAVE1.BAS	230	230	Si se acaba de llegar, su musica: la 4 en las cuevas y la 5 en el castillo
+CAVE1.BAS	240	250	El heroe: dos sprites, y otro con la espada si se lleva alguna
+CAVE1.BAS	260	260	Con un numero de casilla de 7 en adelante se esta en una entrada
+CAVE1.BAS	270	270	De 5 en adelante es una puerta
+CAVE1.BAS	280	290	Espera un movimiento, o el boton para el menu
+CAVE1.BAS	300	310	Arriba: mira la casilla, corre la ventana un renglon en la pagina 2, pinta la fila nueva y la ensenia
+CAVE1.BAS	320	320	La fila nueva por arriba
+CAVE1.BAS	330	330	Arriba: mira la casilla, corre la ventana un renglon en la pagina 2, pinta la fila nueva y la ensenia
+CAVE1.BAS	340	350	Derecha: lo mismo con la columna
+CAVE1.BAS	360	360	La columna nueva por la derecha
+CAVE1.BAS	370	370	Derecha: lo mismo con la columna
+CAVE1.BAS	380	390	Abajo
+CAVE1.BAS	400	400	La fila nueva por abajo
+CAVE1.BAS	410	410	Abajo
+CAVE1.BAS	420	430	Izquierda
+CAVE1.BAS	440	440	La columna nueva por la izquierda
+CAVE1.BAS	450	450	Izquierda
+CAVE1.BAS	460	470	Por las paredes no se pasa
+CAVE1.BAS	480	490	El arco negro (6) baja a la planta siguiente, que esta 625 bytes mas adelante; el verde (5) sube, y el de la entrada saca al campo
+CAVE1.BAS	500	500	La ventana se cierra y se pinta la otra planta
+CAVE1.BAS	510	510	Una pelea de cada diez pasos
+CAVE1.BAS	520	520	Guarda la ventana y a pelear
+CAVE1.BAS	530	580	El menu: hechizo, objeto y mirar
+CAVE1.BAS	590	620	Elige
+CAVE1.BAS	630	660	Cierra el menu y sigue
+CAVE1.BAS	670	690	A lo que se haya elegido
+CAVE1.BAS	700	730	Los hechizos: con nivel 1 no se sabe ninguno
+CAVE1.BAS	740	760	Abre la lista de los que se saben
+CAVE1.BAS	770	810	Elige hechizo
+CAVE1.BAS	820	830	Se deja; en una pelea, vuelve a su menu
+CAVE1.BAS	840	840	Cierra la lista
+CAVE1.BAS	850	860	Cierra la lista de hechizos y pone el heroe
+CAVE1.BAS	870	870	Con el orbe magico en la bolsa todo cuesta la mitad
+CAVE1.BAS	880	880	Lo que cuesta, y si no llegan los MP
+CAVE1.BAS	890	900	No llegan los MP
+CAVE1.BAS	910	910	Lo cobra
+CAVE1.BAS	920	930	Cobra los MP
+CAVE1.BAS	940	960	Dice el hechizo y parpadea la pantalla; en una pelea, sigue alli
+CAVE1.BAS	970	980	Lo que hace cada uno fuera de las peleas
+CAVE1.BAS	990	990	Los de ataque, nada
+CAVE1.BAS	1000	1010	Bozam: cura de 10 a 15 HP, sin pasar del maximo
+CAVE1.BAS	1020	1020	Bozam: aqui cura de 5 a 10 HP, menos que en el campo
+CAVE1.BAS	1030	1040	Bozam: cura de 10 a 15 HP, sin pasar del maximo
+CAVE1.BAS	1050	1070	Rering: la ventana se cierra por arriba y por abajo...
+CAVE1.BAS	1080	1090	Rering lleva a la entrada de la cueva
+CAVE1.BAS	1100	1130	Bozariam: cura de 70 a 85 HP
+CAVE1.BAS	1140	1150	Los objetos: si la bolsa esta vacia, lo dice
+CAVE1.BAS	1160	1160	La bolsa vacia
+CAVE1.BAS	1170	1170	Los objetos: si la bolsa esta vacia, lo dice
+CAVE1.BAS	1180	1230	Elige objeto
+CAVE1.BAS	1240	1240	Una pausa, y le toca al enemigo
+CAVE1.BAS	1250	1260	Se deja
+CAVE1.BAS	1270	1270	Cierra la lista
+CAVE1.BAS	1280	1290	Cierra la lista de objetos
+CAVE1.BAS	1300	1310	Cierra la lista
+CAVE1.BAS	1320	1340	Lo que se gasta (1 a 4) sale de la bolsa: corre los demas y su dibujo
+CAVE1.BAS	1350	1360	Lo que hace cada objeto
+CAVE1.BAS	1370	1410	Hierba: cura de 9 a 16 HP
+CAVE1.BAS	1420	1420	Pergamino: aqui dentro no hace nada, ni en una pelea
+CAVE1.BAS	1430	1430	Pergamino: aqui no hace nada
+CAVE1.BAS	1440	1450	Espejo divino: solo se ve la cara de uno
+CAVE1.BAS	1460	1460	"Se refleja su cara"
+CAVE1.BAS	1470	1480	Orbe magico: usarlo no hace nada, sirve llevarlo
+CAVE1.BAS	1490	1510	Emblema real: no hace nada
+CAVE1.BAS	1520	1520	Perfume: aqui dentro no hace nada
+CAVE1.BAS	1530	1530	Perfume: aqui no hace nada
+CAVE1.BAS	1540	1580	Vino: llena los MP
+CAVE1.BAS	1590	1590	Mirar al suelo: abre el cofre si se esta encima de uno
+CAVE1.BAS	1600	1600	El 4 es un cofre
+CAVE1.BAS	1610	1620	Donde no hay cofre, nada
+CAVE1.BAS	1630	1650	Lo abre: el cofre se vuelve suelo mientras no se salga de la cueva
+CAVE1.BAS	1660	1670	Solo el de D44F, en la segunda planta, tiene algo; y una vez
+CAVE1.BAS	1680	1680	¡El orbe magico!
+CAVE1.BAS	1700	1720	Lo mete en un hueco de la bolsa, o encima de lo ultimo que se gaste
+CAVE1.BAS	1730	1730	Los demas cofres estan vacios
+CAVE1.BAS	1740	1830	Salir: deja la partida en el disco en memoria
+CAVE1.BAS	1840	1840	Si se ha muerto, al pueblo
+CAVE1.BAS	1850	1850	Las cuevas y el castillo traen ademas su mapa
+CAVE1.BAS	1860	1900	Pide el disco del programa
+CAVE1.BAS	1910	1910	Se deja: vuelve a poner el heroe
+CAVE1.BAS	1920	1930	Pinta los hechizos que se saben: uno mas en los niveles 2, 4, 6, 9, 14, 17, 21 y 25
+CAVE1.BAS	1940	1940	Cuantos hechizos se saben
+CAVE1.BAS	1950	1980	Pinta los hechizos que se saben: uno mas en los niveles 2, 4, 6, 9, 14, 17, 21 y 25
+CAVE1.BAS	1990	2030	Pinta la bolsa, preparada en la pagina 3
+CAVE1.BAS	2040	2120	Prepara el marco de la bolsa con los nombres de lo que se lleva
+CAVE1.BAS	2130	2150	El triangulo de "sigue": espera y sube el texto un renglon
+CAVE1.BAS	2160	2160	Respiro y fuera el triangulo
+CAVE1.BAS	2170	2180	El triangulo de "sigue": espera y sube el texto un renglon
+CAVE1.BAS	2190	2200	Un respiro entre movimientos del cursor
+CAVE1.BAS	2210	2220	La musica se va apagando y se para
+CAVE1.BAS	2230	2230	Los datos
+CAVE1.BAS	2240	2240	Los ocho hechizos
+CAVE1.BAS	2250	2250	El nivel que hay que pasar para saber cada uno
+CAVE1.BAS	2260	2260	Los MP que cuesta cada uno
+CAVE1.BAS	2270	2270	Los siete objetos
+CAVE1.BAS	2280	2340	Empieza una pelea: calla la musica, destellos en los marcos y ventana en negro
+CAVE1.BAS	2350	2360	Al azar entre los de la cueva
+CAVE1.BAS	2370	2370	Los cuatro monstruos, por igual
+CAVE1.BAS	2380	2390	Los datos del monstruo: X, Y y tamanio del dibujo, nombre y A(1) a A(9): HP, ataque, defensa, rapidez, % de huir, % de aguantar un hechizo, hechizo, dinero y experiencia
+CAVE1.BAS	2400	2410	Lo pinta: 48 x 26 puntos los pequenios y 48 x 52 los grandes
+CAVE1.BAS	2420	2440	Musica 6, copia del dibujo en la pagina 2 y "ha aparecido"
+CAVE1.BAS	2450	2460	Nadie dormido (SW el, WS yo), nadie sellado (SE, ES), ataque normal (ST) y sin refuerzo (TK)
+CAVE1.BAS	2470	2500	Si el heroe duerme, cada turno despierta una vez de cada tres
+CAVE1.BAS	2510	2530	El menu de pelea: luchar, hechizo, objeto y huir
+CAVE1.BAS	2540	2600	Elige
+CAVE1.BAS	2610	2620	A lo que se haya elegido
+CAVE1.BAS	2630	2660	Huir. Con el enemigo dormido sale siempre
+CAVE1.BAS	2670	2690	Hasta el nivel 7 falla una de cada tres; despues, una de cada cuatro
+CAVE1.BAS	2700	2710	Lo consigue
+CAVE1.BAS	2720	2720	"Pero te ha cerrado el paso"
+CAVE1.BAS	2730	2740	Pausa, y le toca al enemigo
+CAVE1.BAS	2750	2760	Gerom: de 8 a 19 de danio
+CAVE1.BAS	2770	2770	Paramuria: lo duerme
+CAVE1.BAS	2780	2780	Sarusuto: le sella los hechizos
+CAVE1.BAS	2790	2790	Geroriam: de 41 a 68 de danio
+CAVE1.BAS	2800	2800	Takiomiria: el ataque de uno por 1,2
+CAVE1.BAS	2810	2840	Luchar
+CAVE1.BAS	2850	2860	Falla una de cada veinte si se es mas rapido, y una de cada diez si no
+CAVE1.BAS	2870	2890	Fallo
+CAVE1.BAS	2900	2900	El danio, con la misma cuenta que en el campo
+CAVE1.BAS	2910	2910	Un aniadido al danio segun el nivel que se quedo en comentario
+CAVE1.BAS	2920	2920	El danio: (ataque + rapidez) / 1,5, entre 1,0 a 1,4 al azar, menos la defensa y 1,4 veces la rapidez del otro. Si no llega a 1, de 2 a nivel + 1
+CAVE1.BAS	2930	2970	Lo dice y el monstruo parpadea cuatro veces
+CAVE1.BAS	2980	2980	Le quita los HP
+CAVE1.BAS	2990	3020	Muerto: dice la experiencia y el dinero, que va entre 1 y 1,4 veces lo apuntado
+CAVE1.BAS	3030	3040	Los suma; con nivel 30 la experiencia ya no
+CAVE1.BAS	3050	3060	Suma la experiencia, salvo con nivel 30
+CAVE1.BAS	3070	3100	Si no llega para subir de nivel, espera una tecla y al mapa
+CAVE1.BAS	3110	3110	Sube de nivel, uno por pelea como mucho
+CAVE1.BAS	3120	3120	Una musica de subir de nivel (la 9) que se quedo en comentario
+CAVE1.BAS	3130	3130	Sube de nivel, uno por pelea como mucho
+CAVE1.BAS	3140	3150	Lo que sube en este nivel
+CAVE1.BAS	3160	3210	Lo va diciendo
+CAVE1.BAS	3220	3240	Y si toca hechizo nuevo. La experiencia se queda en 10.283
+CAVE1.BAS	3250	3270	El ataque y la defensa suben con la fuerza y la rapidez
+CAVE1.BAS	3280	3290	Repinta los numeros
+CAVE1.BAS	3300	3360	Un hechizo en la pelea: si esta sellado no sale; los de ataque los aguanta el monstruo segun su A(6)
+CAVE1.BAS	3370	3410	Turno del monstruo: si duerme, despierta una vez de cada cinco
+CAVE1.BAS	3420	3420	Si sabe un hechizo, lo usa una vez de cada tres
+CAVE1.BAS	3430	3460	Puede escaparse, segun su A(5)
+CAVE1.BAS	3470	3530	Ataca, y falla una vez de cada diez
+CAVE1.BAS	3540	3540	El danio del monstruo, con la misma cuenta que en el campo
+CAVE1.BAS	3550	3550	El danio que hace: (ataque + rapidez) / 0,6, entre 1,0 a 1,4, menos la defensa y 0,8 veces la rapidez del heroe
+CAVE1.BAS	3560	3600	Lo dice y la pantalla tiembla (SET ADJUST)
+CAVE1.BAS	3610	3630	Quita los HP
+CAVE1.BAS	3640	3680	Muerto: se pierde la mitad del dinero y se recuperan los HP, no los MP
+CAVE1.BAS	3690	3720	Repinta y lo lleva al ultimo pueblo donde se guardo
+CAVE1.BAS	3730	3770	El monstruo dice su hechizo (con un 8, uno cualquiera)
+CAVE1.BAS	3780	3810	Sellado no sale; y si no, falla una vez de cada tres
+CAVE1.BAS	3820	3820	Gerom: de 6 a 13 de danio
+CAVE1.BAS	3830	3830	Paramuria: el heroe se duerme
+CAVE1.BAS	3840	3840	Sarusuto: el heroe no puede usar hechizos en esta pelea
+CAVE1.BAS	3850	3850	Geroriam: de 31 a 55 de danio
+CAVE1.BAS	3860	3860	Takiomiria: su ataque por 1,5, solo una vez
+CAVE1.BAS	3870	3870	Takiomiria: aqui multiplica por 2 el ataque del monstruo
+CAVE1.BAS	3880	3880	Fire: de 1 a 80 de danio
+CAVE1.BAS	3890	3920	Drain: quita de 1 a 50 monedas
+CAVE1.BAS	3930	3950	Al mapa
+CAVE1.BAS	3960	3970	Un respiro entre movimientos del cursor
+CAVE1.BAS	3980	4010	El destello de los hechizos: el fondo entre blanco y rojo
+CAVE1.BAS	4020	4020	Los datos
+CAVE1.BAS	4030	4030	Los hechizos de los monstruos
+CAVE1.BAS	4040	4040	Bacterian, little eagle, spratter y mad face
+CAVE1.BAS	4050	4070	Lo que sube en cada nivel, del 2 al 30: HP, MP, fuerza, rapidez y si se aprende hechizo
+CAVE2.BAS	10	40	La cueva del desierto (tres plantas): Jason y el emblema real
+CAVE2.BAS	50	90	Recoge la partida del disco en memoria
+CAVE2.BAS	100	100	Cierra el fichero
+CAVE2.BAS	110	110	Si se vuelve de una pelea, la cueva ya estaba cargada
+CAVE2.BAS	120	120	Al volver de una pelea, la ventana estaba guardada en la pagina 1
+CAVE2.BAS	130	130	La entrada
+CAVE2.BAS	140	140	Ventana vacia
+CAVE2.BAS	145	145	Prepara el marco de la bolsa y ensenia la ventana
+CAVE2.BAS	150	150	Con ESC apretado al entrar, se aparece en la segunda planta al lado del cofre del orbe
+CAVE2.BAS	160	160	Los monstruos de esta cueva a la pagina 3
+CAVE2.BAS	170	180	Pinta las 7 x 7 casillas de alrededor
+CAVE2.BAS	190	200	Pinta las casillas
+CAVE2.BAS	220	220	Prepara el marco de la bolsa y ensenia la ventana
+CAVE2.BAS	230	230	Si se acaba de llegar, su musica: la 4 en las cuevas y la 5 en el castillo
+CAVE2.BAS	240	250	El heroe: dos sprites, y otro con la espada si se lleva alguna
+CAVE2.BAS	260	260	Con un numero de casilla de 7 en adelante se esta en una entrada
+CAVE2.BAS	270	270	De 5 en adelante es una puerta
+CAVE2.BAS	280	290	Espera un movimiento, o el boton para el menu
+CAVE2.BAS	300	310	Arriba: mira la casilla, corre la ventana un renglon en la pagina 2, pinta la fila nueva y la ensenia
+CAVE2.BAS	320	320	La fila nueva por arriba
+CAVE2.BAS	330	330	Arriba: mira la casilla, corre la ventana un renglon en la pagina 2, pinta la fila nueva y la ensenia
+CAVE2.BAS	340	350	Derecha: lo mismo con la columna
+CAVE2.BAS	360	360	La columna nueva por la derecha
+CAVE2.BAS	370	370	Derecha: lo mismo con la columna
+CAVE2.BAS	380	390	Abajo
+CAVE2.BAS	400	400	La fila nueva por abajo
+CAVE2.BAS	410	410	Abajo
+CAVE2.BAS	420	430	Izquierda
+CAVE2.BAS	440	440	La columna nueva por la izquierda
+CAVE2.BAS	450	450	Izquierda
+CAVE2.BAS	460	470	Por las paredes no se pasa
+CAVE2.BAS	480	490	El arco negro baja a la planta siguiente y el verde sube
+CAVE2.BAS	500	500	El arco negro (6) baja a la planta siguiente, que esta 625 bytes mas adelante; el verde (5) sube, y el de la entrada saca al campo
+CAVE2.BAS	510	540	La ventana se cierra y se pinta la otra planta
+CAVE2.BAS	550	550	Una pelea de cada diez pasos
+CAVE2.BAS	560	560	Guarda la ventana y a pelear
+CAVE2.BAS	570	620	El menu: hechizo, objeto y mirar
+CAVE2.BAS	630	660	Elige
+CAVE2.BAS	670	700	Cierra el menu y sigue
+CAVE2.BAS	710	730	A lo que se haya elegido
+CAVE2.BAS	740	740	Los hechizos: con nivel 1 no se sabe ninguno
+CAVE2.BAS	750	750	Con nivel 1 no se sabe ninguno
+CAVE2.BAS	760	770	Los hechizos: con nivel 1 no se sabe ninguno
+CAVE2.BAS	780	800	Abre la lista de los que se saben
+CAVE2.BAS	810	850	Elige hechizo
+CAVE2.BAS	860	870	Se deja
+CAVE2.BAS	880	880	Se deja; en una pelea, vuelve a su menu
+CAVE2.BAS	890	890	Cierra la lista
+CAVE2.BAS	900	910	Cierra la lista de hechizos
+CAVE2.BAS	920	930	Cierra la lista
+CAVE2.BAS	940	940	Con el orbe magico en la bolsa todo cuesta la mitad
+CAVE2.BAS	950	950	Lo que cuesta, y si no llegan los MP
+CAVE2.BAS	960	970	No llegan los MP
+CAVE2.BAS	980	980	Lo que cuesta, y si no llegan los MP
+CAVE2.BAS	990	990	Lo cobra
+CAVE2.BAS	1000	1010	Cobra los MP
+CAVE2.BAS	1020	1040	Dice el hechizo y parpadea la pantalla; en una pelea, sigue alli
+CAVE2.BAS	1050	1060	Lo que hace cada uno fuera de las peleas
+CAVE2.BAS	1070	1070	Los de ataque, nada
+CAVE2.BAS	1080	1130	Bozam: aqui cura de 5 a 10 HP, menos que en el campo
+CAVE2.BAS	1140	1190	Rering: la ventana se cierra por arriba y por abajo...
+CAVE2.BAS	1200	1200	Rering lleva a la entrada de la cueva
+CAVE2.BAS	1210	1220	Bozariam: cura de 70 a 85 HP
+CAVE2.BAS	1230	1230	El resto, como en Bozam
+CAVE2.BAS	1240	1280	Los objetos: si la bolsa esta vacia, lo dice
+CAVE2.BAS	1290	1340	Elige objeto
+CAVE2.BAS	1350	1350	Una pausa, y le toca al enemigo
+CAVE2.BAS	1360	1380	Se deja
+CAVE2.BAS	1390	1430	Cierra la lista
+CAVE2.BAS	1440	1460	Lo que se gasta (1 a 4) sale de la bolsa: corre los demas y su dibujo
+CAVE2.BAS	1470	1480	Lo que hace cada objeto
+CAVE2.BAS	1490	1540	Hierba: cura de 9 a 16 HP
+CAVE2.BAS	1550	1560	Pergamino: aqui dentro no hace nada, ni en una pelea
+CAVE2.BAS	1570	1590	Espejo divino: solo se ve la cara de uno
+CAVE2.BAS	1600	1600	Orbe magico: usarlo no hace nada, sirve llevarlo
+CAVE2.BAS	1610	1620	Orbe magico: usarlo no hace nada
+CAVE2.BAS	1630	1650	Emblema real: no hace nada
+CAVE2.BAS	1660	1660	Perfume: aqui dentro no hace nada
+CAVE2.BAS	1670	1670	Perfume: aqui no hace nada
+CAVE2.BAS	1680	1720	Vino: llena los MP
+CAVE2.BAS	1730	1740	Mirar al suelo: abre el cofre si se esta encima de uno
+CAVE2.BAS	1750	1760	Donde no hay cofre, nada
+CAVE2.BAS	1770	1790	Lo abre: el cofre se vuelve suelo mientras no se salga de la cueva
+CAVE2.BAS	1800	1820	En el cofre de D0DD esta Jason (Q = 5), salvo que ya se tenga el emblema
+CAVE2.BAS	1830	1840	En los demas cofres hay de 20 a 29 monedas
+CAVE2.BAS	1850	1850	El de Jason, vacio la segunda vez
+CAVE2.BAS	1860	1870	"A los pies de Jason habia un emblema real"
+CAVE2.BAS	1890	1910	Lo mete en un hueco de la bolsa, o encima de lo ultimo que se gaste
+CAVE2.BAS	1920	2010	Salir: deja la partida en el disco en memoria
+CAVE2.BAS	2020	2020	Si se ha muerto, al pueblo
+CAVE2.BAS	2030	2030	Las cuevas y el castillo traen ademas su mapa
+CAVE2.BAS	2040	2080	Pide el disco del programa
+CAVE2.BAS	2090	2090	Se deja: vuelve a poner el heroe
+CAVE2.BAS	2100	2160	Pinta los hechizos que se saben: uno mas en los niveles 2, 4, 6, 9, 14, 17, 21 y 25
+CAVE2.BAS	2170	2210	Pinta la bolsa, preparada en la pagina 3
+CAVE2.BAS	2220	2300	Prepara el marco de la bolsa con los nombres de lo que se lleva
+CAVE2.BAS	2310	2330	El triangulo de "sigue": espera y sube el texto un renglon
+CAVE2.BAS	2340	2340	Respiro y fuera el triangulo
+CAVE2.BAS	2350	2360	El triangulo de "sigue": espera y sube el texto un renglon
+CAVE2.BAS	2370	2380	Un respiro entre movimientos del cursor
+CAVE2.BAS	2390	2400	La musica se va apagando y se para
+CAVE2.BAS	2410	2410	Los datos
+CAVE2.BAS	2420	2420	Los ocho hechizos
+CAVE2.BAS	2430	2430	El nivel que hay que pasar para saber cada uno
+CAVE2.BAS	2440	2440	Los MP que cuesta cada uno
+CAVE2.BAS	2450	2450	Los siete objetos
+CAVE2.BAS	2460	2480	Empieza una pelea: calla la musica, destellos en los marcos y ventana en negro
+CAVE2.BAS	2490	2500	Destellos en los marcos
+CAVE2.BAS	2510	2520	Empieza una pelea: calla la musica, destellos en los marcos y ventana en negro
+CAVE2.BAS	2530	2530	Ventana en negro
+CAVE2.BAS	2540	2540	Si el que espera es Jason, no hay azar
+CAVE2.BAS	2550	2560	Al azar entre los de la cueva
+CAVE2.BAS	2570	2570	Los cuatro monstruos, por igual
+CAVE2.BAS	2580	2590	Los datos del monstruo: X, Y y tamanio del dibujo, nombre y A(1) a A(9): HP, ataque, defensa, rapidez, % de huir, % de aguantar un hechizo, hechizo, dinero y experiencia
+CAVE2.BAS	2600	2610	Lo pinta: 48 x 26 puntos los pequenios y 48 x 52 los grandes
+CAVE2.BAS	2620	2640	Musica 6, copia del dibujo en la pagina 2 y "ha aparecido"
+CAVE2.BAS	2650	2660	Nadie dormido (SW el, WS yo), nadie sellado (SE, ES), ataque normal (ST) y sin refuerzo (TK)
+CAVE2.BAS	2670	2700	Si el heroe duerme, cada turno despierta una vez de cada tres
+CAVE2.BAS	2710	2730	El menu de pelea: luchar, hechizo, objeto y huir
+CAVE2.BAS	2740	2800	Elige
+CAVE2.BAS	2810	2820	A lo que se haya elegido
+CAVE2.BAS	2830	2860	Huir. Con el enemigo dormido sale siempre
+CAVE2.BAS	2870	2890	Hasta el nivel 17 falla una de cada tres; despues, una de cada cuatro
+CAVE2.BAS	2900	2910	Lo consigue
+CAVE2.BAS	2920	2930	"Pero te ha cerrado el paso"
+CAVE2.BAS	2940	2950	Gerom: de 8 a 19 de danio
+CAVE2.BAS	2960	2960	Paramuria: lo duerme
+CAVE2.BAS	2970	2970	Sarusuto: le sella los hechizos
+CAVE2.BAS	2980	2980	Geroriam: de 41 a 68 de danio
+CAVE2.BAS	2990	2990	Takiomiria: el ataque de uno por 1,2
+CAVE2.BAS	3000	3030	Luchar
+CAVE2.BAS	3040	3050	Falla una de cada veinte si se es mas rapido, y una de cada diez si no
+CAVE2.BAS	3060	3080	Fallo
+CAVE2.BAS	3090	3090	El danio, con la misma cuenta que en el campo
+CAVE2.BAS	3100	3100	Un aniadido al danio segun el nivel que se quedo en comentario
+CAVE2.BAS	3110	3110	El danio: (ataque + rapidez) / 1,5, entre 1,0 a 1,4 al azar, menos la defensa y 1,4 veces la rapidez del otro. Si no llega a 1, de 2 a nivel + 1
+CAVE2.BAS	3120	3130	Lo dice y el monstruo parpadea cuatro veces
+CAVE2.BAS	3140	3160	El monstruo parpadea cuatro veces
+CAVE2.BAS	3170	3170	Lo dice y el monstruo parpadea cuatro veces
+CAVE2.BAS	3180	3180	Le quita los HP
+CAVE2.BAS	3190	3220	Muerto: dice la experiencia y el dinero, que va entre 1 y 1,4 veces lo apuntado
+CAVE2.BAS	3230	3240	Los suma; con nivel 30 la experiencia ya no
+CAVE2.BAS	3250	3250	Jason, ademas, deja el emblema
+CAVE2.BAS	3260	3260	Los suma; con nivel 30 la experiencia ya no
+CAVE2.BAS	3270	3270	Suma la experiencia
+CAVE2.BAS	3280	3280	Suma la experiencia, salvo con nivel 30
+CAVE2.BAS	3290	3300	Si no llega para subir de nivel, espera una tecla y al mapa
+CAVE2.BAS	3310	3310	Espera una tecla y al mapa
+CAVE2.BAS	3320	3320	Sube de nivel, uno por pelea como mucho
+CAVE2.BAS	3330	3330	Una musica de subir de nivel (la 9) que se quedo en comentario
+CAVE2.BAS	3340	3340	Sube de nivel, uno por pelea como mucho
+CAVE2.BAS	3350	3350	Lee del renglon de su nivel cuanto sube cada cosa
+CAVE2.BAS	3360	3410	Lo va diciendo
+CAVE2.BAS	3420	3440	Y si toca hechizo nuevo. La experiencia se queda en 10.283
+CAVE2.BAS	3450	3470	El ataque y la defensa suben con la fuerza y la rapidez
+CAVE2.BAS	3480	3500	Repinta los numeros
+CAVE2.BAS	3510	3570	Un hechizo en la pelea: si esta sellado no sale; los de ataque los aguanta el monstruo segun su A(6)
+CAVE2.BAS	3580	3620	Turno del monstruo: si duerme, despierta una vez de cada cinco
+CAVE2.BAS	3630	3630	Si sabe un hechizo, lo usa una vez de cada tres
+CAVE2.BAS	3640	3670	Puede escaparse, segun su A(5)
+CAVE2.BAS	3680	3740	Ataca, y falla una vez de cada diez
+CAVE2.BAS	3750	3750	El danio del monstruo, con la misma cuenta que en el campo
+CAVE2.BAS	3760	3760	El danio que hace: (ataque + rapidez) / 0,6, entre 1,0 a 1,4, menos la defensa y 0,8 veces la rapidez del heroe
+CAVE2.BAS	3770	3800	Lo dice y la pantalla tiembla (SET ADJUST)
+CAVE2.BAS	3810	3820	La pantalla vuelve a su sitio
+CAVE2.BAS	3830	3850	Quita los HP
+CAVE2.BAS	3860	3900	Muerto: se pierde la mitad del dinero y se recuperan los HP, no los MP
+CAVE2.BAS	3910	3940	Repinta y lo lleva al ultimo pueblo donde se guardo
+CAVE2.BAS	3950	3990	El monstruo dice su hechizo (con un 8, uno cualquiera)
+CAVE2.BAS	4000	4030	Sellado no sale; y si no, falla una vez de cada tres
+CAVE2.BAS	4040	4040	Gerom: de 6 a 13 de danio
+CAVE2.BAS	4050	4050	Paramuria: el heroe se duerme
+CAVE2.BAS	4060	4060	Sarusuto: el heroe no puede usar hechizos en esta pelea
+CAVE2.BAS	4070	4070	Geroriam: de 31 a 55 de danio
+CAVE2.BAS	4080	4090	Takiomiria: su ataque por 1,5, solo una vez
+CAVE2.BAS	4100	4100	Takiomiria: por 2 el ataque del monstruo
+CAVE2.BAS	4110	4110	Fire: de 1 a 80 de danio
+CAVE2.BAS	4120	4150	Drain: quita de 1 a 50 monedas
+CAVE2.BAS	4160	4180	Al mapa
+CAVE2.BAS	4190	4200	Un respiro entre movimientos del cursor
+CAVE2.BAS	4210	4240	El destello de los hechizos: el fondo entre blanco y rojo
+CAVE2.BAS	4250	4250	Los datos
+CAVE2.BAS	4260	4260	Los hechizos de los monstruos
+CAVE2.BAS	4270	4270	Cave slime, Pluto, Mam y blue killer
+CAVE2.BAS	4280	4280	Jason: 150 HP y el hechizo Geroriam
+CAVE2.BAS	4290	4310	Lo que sube en cada nivel, del 2 al 30: HP, MP, fuerza, rapidez y si se aprende hechizo
+CAVE3.BAS	10	40	La cueva oscura (cuatro plantas): el paso a la isla del castillo
+CAVE3.BAS	50	90	Recoge la partida del disco en memoria
+CAVE3.BAS	100	110	Si se vuelve de una pelea, la cueva ya estaba cargada
+CAVE3.BAS	120	120	Al volver de una pelea, la ventana estaba guardada en la pagina 1
+CAVE3.BAS	130	130	Ventana vacia
+CAVE3.BAS	135	135	Prepara el marco de la bolsa y ensenia la ventana
+CAVE3.BAS	140	140	Entrando por el oeste: el paso de la pared queda abierto
+CAVE3.BAS	150	150	Entrando por el este: el paso sigue cerrado (en el fichero viene asi); solo cambia el dibujo de la pared de encima
+CAVE3.BAS	160	160	Con la Excalibur se ve
+CAVE3.BAS	170	200	Sin ella: "¡todo esta oscuro!", y devuelve al campo
+CAVE3.BAS	210	220	Con ESC apretado al entrar, se aparece al final del camino: por el este, delante del paso; por el oeste, junto a la otra entrada
+CAVE3.BAS	230	240	Los monstruos y la musica 4
+CAVE3.BAS	250	260	"De la Excalibur sale luz y todo se va aclarando"
+CAVE3.BAS	270	270	Pinta las 7 x 7 casillas de alrededor
+CAVE3.BAS	280	290	Pinta las casillas de alrededor
+CAVE3.BAS	300	300	Pinta las casillas
+CAVE3.BAS	320	320	Ensenia la ventana y borra el mensaje
+CAVE3.BAS	330	340	El heroe: dos sprites, y otro con la espada si se lleva alguna
+CAVE3.BAS	350	350	Con un numero de casilla de 7 en adelante se esta en una entrada
+CAVE3.BAS	360	360	De 5 en adelante es una puerta
+CAVE3.BAS	370	380	Espera un movimiento, o el boton para el menu
+CAVE3.BAS	390	400	Arriba: mira la casilla, corre la ventana un renglon en la pagina 2, pinta la fila nueva y la ensenia
+CAVE3.BAS	410	410	La fila nueva por arriba
+CAVE3.BAS	420	420	Arriba: mira la casilla, corre la ventana un renglon en la pagina 2, pinta la fila nueva y la ensenia
+CAVE3.BAS	430	440	Derecha: lo mismo con la columna
+CAVE3.BAS	450	450	La columna nueva por la derecha
+CAVE3.BAS	460	460	Derecha: lo mismo con la columna
+CAVE3.BAS	470	480	Abajo
+CAVE3.BAS	490	490	La fila nueva por abajo
+CAVE3.BAS	500	500	Abajo
+CAVE3.BAS	510	520	Izquierda
+CAVE3.BAS	530	530	La columna nueva por la izquierda
+CAVE3.BAS	540	540	Izquierda
+CAVE3.BAS	550	560	Por las paredes no se pasa
+CAVE3.BAS	570	570	El arco negro baja a la planta siguiente y el verde sube
+CAVE3.BAS	580	610	Las dos salidas: D04E da al este (columna 28 del mapa) y D05B al oeste (columna 20)
+CAVE3.BAS	620	650	La ventana se cierra y se pinta la otra planta
+CAVE3.BAS	660	660	Una pelea de cada diez pasos
+CAVE3.BAS	670	690	En D05F, con el paso cerrado: "no hay salida"
+CAVE3.BAS	700	700	A pelear
+CAVE3.BAS	710	760	El menu: hechizo, objeto y mirar
+CAVE3.BAS	770	800	Elige
+CAVE3.BAS	810	840	Cierra el menu y sigue
+CAVE3.BAS	850	870	A lo que se haya elegido
+CAVE3.BAS	880	880	Los hechizos: con nivel 1 no se sabe ninguno
+CAVE3.BAS	890	890	Con nivel 1 no se sabe ninguno
+CAVE3.BAS	900	910	Los hechizos: con nivel 1 no se sabe ninguno
+CAVE3.BAS	920	940	Abre la lista de los que se saben
+CAVE3.BAS	950	990	Elige hechizo
+CAVE3.BAS	1000	1010	Se deja
+CAVE3.BAS	1020	1020	Se deja; en una pelea, vuelve a su menu
+CAVE3.BAS	1030	1030	Cierra la lista
+CAVE3.BAS	1040	1050	Cierra la lista de hechizos
+CAVE3.BAS	1060	1070	Cierra la lista
+CAVE3.BAS	1080	1080	Con el orbe magico en la bolsa todo cuesta la mitad
+CAVE3.BAS	1090	1090	FALLO: lee el precio del hechizo elegido pero falta el NEXT, asi que se queda con el primero. En esta cueva todos cuestan 3 MP
+CAVE3.BAS	1100	1110	No llegan los MP
+CAVE3.BAS	1120	1130	Lo cobra
+CAVE3.BAS	1140	1160	Dice el hechizo y parpadea la pantalla; en una pelea, sigue alli
+CAVE3.BAS	1170	1180	Lo que hace cada uno fuera de las peleas
+CAVE3.BAS	1190	1190	Los de ataque, nada
+CAVE3.BAS	1200	1250	Bozam: aqui cura de 5 a 10 HP, menos que en el campo
+CAVE3.BAS	1260	1280	Rering: la ventana se cierra por arriba y por abajo...
+CAVE3.BAS	1290	1310	Rering lleva a la entrada por la que se vino
+CAVE3.BAS	1320	1330	Bozariam: cura de 70 a 85 HP
+CAVE3.BAS	1340	1380	Los objetos: si la bolsa esta vacia, lo dice
+CAVE3.BAS	1390	1440	Elige objeto
+CAVE3.BAS	1450	1450	Una pausa, y le toca al enemigo
+CAVE3.BAS	1460	1480	Se deja
+CAVE3.BAS	1490	1530	Cierra la lista
+CAVE3.BAS	1540	1560	Lo que se gasta (1 a 4) sale de la bolsa: corre los demas y su dibujo
+CAVE3.BAS	1570	1580	Lo que hace cada objeto
+CAVE3.BAS	1590	1640	Hierba: cura de 9 a 16 HP
+CAVE3.BAS	1650	1660	Pergamino: aqui dentro no hace nada, ni en una pelea
+CAVE3.BAS	1670	1690	Espejo divino: solo se ve la cara de uno
+CAVE3.BAS	1700	1700	Orbe magico: usarlo no hace nada, sirve llevarlo
+CAVE3.BAS	1710	1720	Orbe magico: usarlo no hace nada
+CAVE3.BAS	1730	1730	Emblema real: no hace nada
+CAVE3.BAS	1740	1750	El emblema solo vale delante del paso cerrado
+CAVE3.BAS	1760	1840	Lo encaja en el agujero: la pared se abre en tres veces y el paso queda libre
+CAVE3.BAS	1850	1860	Emblema real: no hace nada
+CAVE3.BAS	1870	1870	Perfume: aqui dentro no hace nada
+CAVE3.BAS	1880	1880	Perfume: aqui no hace nada
+CAVE3.BAS	1890	1930	Vino: llena los MP
+CAVE3.BAS	1940	1950	Mirar al suelo: abre el cofre si se esta encima de uno
+CAVE3.BAS	1960	1980	Mirando al suelo alli: "hay un agujerito"
+CAVE3.BAS	1990	2000	Donde no hay cofre, nada
+CAVE3.BAS	2010	2030	Lo abre: el cofre se vuelve suelo mientras no se salga de la cueva
+CAVE3.BAS	2040	2070	Cada cofre, de 100 a 138 monedas
+CAVE3.BAS	2080	2170	Salir: deja la partida en el disco en memoria
+CAVE3.BAS	2180	2180	Si se ha muerto, al pueblo
+CAVE3.BAS	2190	2190	Las cuevas y el castillo traen ademas su mapa
+CAVE3.BAS	2200	2240	Pide el disco del programa
+CAVE3.BAS	2250	2250	Se deja: vuelve a poner el heroe
+CAVE3.BAS	2260	2320	Pinta los hechizos que se saben: uno mas en los niveles 2, 4, 6, 9, 14, 17, 21 y 25
+CAVE3.BAS	2330	2370	Pinta la bolsa, preparada en la pagina 3
+CAVE3.BAS	2380	2460	Prepara el marco de la bolsa con los nombres de lo que se lleva
+CAVE3.BAS	2470	2490	El triangulo de "sigue": espera y sube el texto un renglon
+CAVE3.BAS	2500	2500	Respiro y fuera el triangulo
+CAVE3.BAS	2510	2520	El triangulo de "sigue": espera y sube el texto un renglon
+CAVE3.BAS	2530	2540	Un respiro entre movimientos del cursor
+CAVE3.BAS	2550	2560	La musica se va apagando y se para
+CAVE3.BAS	2570	2570	Los datos
+CAVE3.BAS	2580	2580	Los ocho hechizos
+CAVE3.BAS	2590	2590	El nivel que hay que pasar para saber cada uno
+CAVE3.BAS	2600	2600	Los MP que cuesta cada uno
+CAVE3.BAS	2610	2610	Los siete objetos
+CAVE3.BAS	2620	2640	Empieza una pelea: calla la musica, destellos en los marcos y ventana en negro
+CAVE3.BAS	2650	2650	Destellos en los marcos
+CAVE3.BAS	2660	2670	Destellos y fuera el heroe
+CAVE3.BAS	2680	2680	Empieza una pelea: calla la musica, destellos en los marcos y ventana en negro
+CAVE3.BAS	2690	2700	Al azar entre los de la cueva
+CAVE3.BAS	2710	2710	Los cuatro monstruos, por igual
+CAVE3.BAS	2720	2730	Los datos del monstruo: X, Y y tamanio del dibujo, nombre y A(1) a A(9): HP, ataque, defensa, rapidez, % de huir, % de aguantar un hechizo, hechizo, dinero y experiencia
+CAVE3.BAS	2740	2750	Lo pinta: 48 x 26 puntos los pequenios y 48 x 52 los grandes
+CAVE3.BAS	2760	2760	Musica 6, copia del dibujo en la pagina 2 y "ha aparecido"
+CAVE3.BAS	2770	2770	Copia del dibujo en la pagina 2
+CAVE3.BAS	2780	2780	Musica 6, copia del dibujo en la pagina 2 y "ha aparecido"
+CAVE3.BAS	2790	2800	Nadie dormido (SW el, WS yo), nadie sellado (SE, ES), ataque normal (ST) y sin refuerzo (TK)
+CAVE3.BAS	2810	2840	Si el heroe duerme, cada turno despierta una vez de cada tres
+CAVE3.BAS	2850	2870	El menu de pelea: luchar, hechizo, objeto y huir
+CAVE3.BAS	2880	2940	Elige
+CAVE3.BAS	2950	2960	A lo que se haya elegido
+CAVE3.BAS	2970	3000	Huir. Con el enemigo dormido sale siempre
+CAVE3.BAS	3010	3030	Hasta el nivel 20 falla una de cada tres; despues, una de cada cuatro
+CAVE3.BAS	3040	3050	Lo consigue
+CAVE3.BAS	3060	3060	"Pero te ha cerrado el paso"
+CAVE3.BAS	3070	3080	Pausa, y le toca al enemigo
+CAVE3.BAS	3090	3100	Gerom: de 8 a 19 de danio
+CAVE3.BAS	3110	3110	Paramuria: lo duerme
+CAVE3.BAS	3120	3120	Sarusuto: le sella los hechizos
+CAVE3.BAS	3130	3130	Geroriam: de 41 a 68 de danio
+CAVE3.BAS	3140	3140	Takiomiria: el ataque de uno por 1,2
+CAVE3.BAS	3150	3180	Luchar
+CAVE3.BAS	3190	3200	Falla una de cada veinte si se es mas rapido, y una de cada diez si no
+CAVE3.BAS	3210	3240	Fallo
+CAVE3.BAS	3250	3250	El danio, con la misma cuenta que en el campo
+CAVE3.BAS	3260	3260	Un aniadido al danio segun el nivel que se quedo en comentario
+CAVE3.BAS	3270	3270	El danio: (ataque + rapidez) / 1,5, entre 1,0 a 1,4 al azar, menos la defensa y 1,4 veces la rapidez del otro. Si no llega a 1, de 2 a nivel + 1
+CAVE3.BAS	3280	3320	Lo dice y el monstruo parpadea cuatro veces
+CAVE3.BAS	3330	3330	Le quita los HP
+CAVE3.BAS	3340	3370	Muerto: dice la experiencia y el dinero, que va entre 1 y 1,4 veces lo apuntado
+CAVE3.BAS	3380	3410	Los suma; con nivel 30 la experiencia ya no
+CAVE3.BAS	3420	3430	Si no llega para subir de nivel, espera una tecla y al mapa
+CAVE3.BAS	3440	3440	Espera una tecla y al mapa
+CAVE3.BAS	3450	3450	Sube de nivel, uno por pelea como mucho
+CAVE3.BAS	3460	3460	Una musica de subir de nivel que se quedo sin poner
+CAVE3.BAS	3470	3470	Sube de nivel, uno por pelea como mucho
+CAVE3.BAS	3480	3480	Lee del renglon de su nivel cuanto sube cada cosa
+CAVE3.BAS	3490	3540	Lo va diciendo
+CAVE3.BAS	3550	3570	Y si toca hechizo nuevo. La experiencia se queda en 10.283
+CAVE3.BAS	3580	3600	El ataque y la defensa suben con la fuerza y la rapidez
+CAVE3.BAS	3610	3630	Repinta los numeros
+CAVE3.BAS	3640	3700	Un hechizo en la pelea: si esta sellado no sale; los de ataque los aguanta el monstruo segun su A(6)
+CAVE3.BAS	3710	3750	Turno del monstruo: si duerme, despierta una vez de cada cinco
+CAVE3.BAS	3760	3760	Si sabe un hechizo, lo usa una vez de cada tres
+CAVE3.BAS	3770	3800	Puede escaparse, segun su A(5)
+CAVE3.BAS	3810	3870	Ataca, y falla una vez de cada diez
+CAVE3.BAS	3880	3880	El danio del monstruo, con la misma cuenta que en el campo
+CAVE3.BAS	3890	3890	El danio que hace: (ataque + rapidez) / 0,6, entre 1,0 a 1,4, menos la defensa y 0,8 veces la rapidez del heroe
+CAVE3.BAS	3900	3930	Lo dice y la pantalla tiembla (SET ADJUST)
+CAVE3.BAS	3940	3950	La pantalla vuelve a su sitio
+CAVE3.BAS	3960	3980	Quita los HP
+CAVE3.BAS	3990	4030	Muerto: se pierde la mitad del dinero y se recuperan los HP, no los MP
+CAVE3.BAS	4040	4070	Repinta y lo lleva al ultimo pueblo donde se guardo
+CAVE3.BAS	4080	4120	El monstruo dice su hechizo (con un 8, uno cualquiera)
+CAVE3.BAS	4130	4130	Sellado no sale; y si no, falla una vez de cada tres
+CAVE3.BAS	4140	4150	Falla una vez de cada tres
+CAVE3.BAS	4160	4160	Sellado no sale; y si no, falla una vez de cada tres
+CAVE3.BAS	4170	4170	Gerom: de 6 a 13 de danio
+CAVE3.BAS	4180	4180	Paramuria: el heroe se duerme
+CAVE3.BAS	4190	4190	Sarusuto: el heroe no puede usar hechizos en esta pelea
+CAVE3.BAS	4200	4200	Geroriam: de 31 a 55 de danio
+CAVE3.BAS	4210	4210	Takiomiria: su ataque por 1,5, solo una vez
+CAVE3.BAS	4220	4230	"Le ha subido el ataque"
+CAVE3.BAS	4240	4240	Takiomiria: su ataque por 1,5, solo una vez
+CAVE3.BAS	4250	4250	Fire: de 1 a 80 de danio
+CAVE3.BAS	4260	4290	Drain: quita de 1 a 50 monedas
+CAVE3.BAS	4300	4320	Al mapa
+CAVE3.BAS	4330	4340	Un respiro entre movimientos del cursor
+CAVE3.BAS	4350	4380	El destello de los hechizos: el fondo entre blanco y rojo
+CAVE3.BAS	4390	4390	Los datos
+CAVE3.BAS	4400	4400	Los hechizos de los monstruos
+CAVE3.BAS	4410	4420	Bacterium, ghost, small dragon, cave shark y zombie
+CAVE3.BAS	4430	4450	Lo que sube en cada nivel, del 2 al 30: HP, MP, fuerza, rapidez y si se aprende hechizo
+CASTLE.BAS	10	10	El castillo
+CASTLE.BAS	20	40	El castillo (cuatro plantas): el espejo divino y Nesty Ruba
+CASTLE.BAS	50	90	Recoge la partida del disco en memoria
+CASTLE.BAS	100	110	Si se vuelve de una pelea, la cueva ya estaba cargada
+CASTLE.BAS	120	120	Al volver de una pelea, la ventana estaba guardada en la pagina 1
+CASTLE.BAS	130	135	Ventana vacia, y los monstruos del castillo a la pagina 3
+CASTLE.BAS	140	140	La escalera de la entrada
+CASTLE.BAS	150	150	Con ESC apretado al entrar, se aparece en la cuarta planta, a un paso de la escalera del final
+CASTLE.BAS	160	160	Prepara el marco de la bolsa y ensenia la ventana
+CASTLE.BAS	170	180	Pinta las 7 x 7 casillas de alrededor
+CASTLE.BAS	190	200	Pinta las casillas
+CASTLE.BAS	220	220	Prepara el marco de la bolsa y ensenia la ventana
+CASTLE.BAS	230	230	Si se acaba de llegar, su musica: la 4 en las cuevas y la 5 en el castillo
+CASTLE.BAS	240	250	El heroe: dos sprites, y otro con la espada si se lleva alguna
+CASTLE.BAS	260	260	Con un numero de casilla de 7 en adelante se esta en una entrada
+CASTLE.BAS	270	270	En una escalera
+CASTLE.BAS	280	290	Espera un movimiento, o el boton para el menu
+CASTLE.BAS	300	310	Arriba: mira la casilla, corre la ventana un renglon en la pagina 2, pinta la fila nueva y la ensenia
+CASTLE.BAS	320	320	La fila nueva por arriba
+CASTLE.BAS	330	330	Arriba: mira la casilla, corre la ventana un renglon en la pagina 2, pinta la fila nueva y la ensenia
+CASTLE.BAS	340	350	Derecha: lo mismo con la columna
+CASTLE.BAS	360	360	La columna nueva por la derecha
+CASTLE.BAS	370	370	Derecha: lo mismo con la columna
+CASTLE.BAS	380	390	Abajo
+CASTLE.BAS	400	400	La fila nueva por abajo
+CASTLE.BAS	410	410	Abajo
+CASTLE.BAS	420	430	Izquierda
+CASTLE.BAS	440	440	La columna nueva por la izquierda
+CASTLE.BAS	450	450	Izquierda
+CASTLE.BAS	460	460	Por las paredes no se pasa
+CASTLE.BAS	470	470	Por paredes, pebeteros y puertas (6 a 13) no se pasa
+CASTLE.BAS	480	480	Subir es sumar 625 (una planta) y bajar, restarlos
+CASTLE.BAS	490	490	Salir al vacio desde una planta alta es caerse fuera del castillo
+CASTLE.BAS	500	500	Al campo, en la casilla del castillo
+CASTLE.BAS	510	550	La ventana se cierra
+CASTLE.BAS	560	560	Si se ha subido la escalera del final, a por Nesty Ruba
+CASTLE.BAS	570	570	Un agujero (0): se cae a la planta de abajo
+CASTLE.BAS	580	580	El 14 es lo de fuera
+CASTLE.BAS	590	610	Trampa de la cuarta planta: al salir del cuarto de la escalera se cierra la puerta detras
+CASTLE.BAS	620	620	Una pelea de cada diez pasos
+CASTLE.BAS	630	630	A pelear
+CASTLE.BAS	640	690	El menu: hechizo, objeto y mirar
+CASTLE.BAS	700	730	Elige
+CASTLE.BAS	740	770	Cierra el menu y sigue
+CASTLE.BAS	780	800	A lo que se haya elegido
+CASTLE.BAS	810	810	Los hechizos: con nivel 1 no se sabe ninguno
+CASTLE.BAS	820	820	Con nivel 1 no se sabe ninguno
+CASTLE.BAS	830	830	Con nivel 1 no se sabe ningun hechizo. Aqui falta el PSET que coloca el texto
+CASTLE.BAS	840	840	Los hechizos: con nivel 1 no se sabe ninguno
+CASTLE.BAS	850	870	Abre la lista de los que se saben
+CASTLE.BAS	880	920	Elige hechizo
+CASTLE.BAS	930	940	Se deja
+CASTLE.BAS	950	950	Se deja; en una pelea, vuelve a su menu
+CASTLE.BAS	960	960	Cierra la lista
+CASTLE.BAS	970	980	Cierra la lista de hechizos
+CASTLE.BAS	990	1000	Cierra la lista
+CASTLE.BAS	1010	1010	Con el orbe magico en la bolsa todo cuesta la mitad
+CASTLE.BAS	1020	1020	Lo que cuesta, y si no llegan los MP
+CASTLE.BAS	1030	1040	No llegan los MP
+CASTLE.BAS	1050	1050	Lo cobra
+CASTLE.BAS	1060	1070	Cobra los MP
+CASTLE.BAS	1080	1100	Dice el hechizo y parpadea la pantalla; en una pelea, sigue alli
+CASTLE.BAS	1110	1120	Lo que hace cada uno fuera de las peleas
+CASTLE.BAS	1130	1130	Los de ataque, nada
+CASTLE.BAS	1140	1150	Bozam: aqui cura de 5 a 10 HP, menos que en el campo
+CASTLE.BAS	1160	1160	Bozam: aqui cura de 5 a 10 HP
+CASTLE.BAS	1170	1190	Bozam: aqui cura de 5 a 10 HP, menos que en el campo
+CASTLE.BAS	1200	1250	Rering: la ventana se cierra por arriba y por abajo...
+CASTLE.BAS	1260	1260	Rering lleva a la entrada de la cueva
+CASTLE.BAS	1270	1280	Bozariam: cura de 70 a 85 HP
+CASTLE.BAS	1290	1290	El resto, como en Bozam
+CASTLE.BAS	1300	1340	Los objetos: si la bolsa esta vacia, lo dice
+CASTLE.BAS	1350	1400	Elige objeto
+CASTLE.BAS	1410	1410	Una pausa, y le toca al enemigo
+CASTLE.BAS	1420	1440	Se deja
+CASTLE.BAS	1450	1490	Cierra la lista
+CASTLE.BAS	1500	1520	Lo que se gasta (1 a 4) sale de la bolsa: corre los demas y su dibujo
+CASTLE.BAS	1530	1540	Lo que hace cada objeto
+CASTLE.BAS	1550	1600	Hierba: cura de 9 a 16 HP
+CASTLE.BAS	1610	1620	Pergamino: aqui dentro no hace nada, ni en una pelea
+CASTLE.BAS	1630	1650	Espejo divino, fuera de la pelea final: solo se ve la cara de uno
+CASTLE.BAS	1660	1660	Contra Nesty Ruba, la primera vez, la escena de la luz
+CASTLE.BAS	1670	1670	Le deja la defensa en 39 y la rapidez en 33, y no se puede repetir (IJ)
+CASTLE.BAS	1680	1680	La segunda vez: "se refleja la figura de Nesty Ruba"
+CASTLE.BAS	1690	1690	Orbe magico: usarlo no hace nada, sirve llevarlo
+CASTLE.BAS	1700	1710	Orbe magico: usarlo no hace nada
+CASTLE.BAS	1720	1730	El emblema real: cuantas joyas se han ganado
+CASTLE.BAS	1740	1740	Delante del pebetero de abajo a la izquierda, con una joya: la azul
+CASTLE.BAS	1750	1750	Abajo a la derecha, con dos: la verde
+CASTLE.BAS	1760	1760	Arriba a la izquierda, con tres: la roja
+CASTLE.BAS	1770	1770	Arriba a la derecha, con las cuatro: la amarilla
+CASTLE.BAS	1780	1790	En otro sitio, nada
+CASTLE.BAS	1800	1810	Perfume: aqui dentro no hace nada
+CASTLE.BAS	1820	1860	Vino: llena los MP
+CASTLE.BAS	1870	1870	Mirar al suelo: abre el cofre si se esta encima de uno
+CASTLE.BAS	1880	1880	El 2 es el cofre
+CASTLE.BAS	1890	1900	Donde no hay cofre, nada
+CASTLE.BAS	1910	1930	Lo abre
+CASTLE.BAS	1940	1940	FALLO: quiere mirar si ya se tiene el espejo, pero el ELSE se quedo sin nada detras, y con espejo o sin el pasa a la 1950
+CASTLE.BAS	1950	1950	"¡Que ven tus ojos! ¡El espejo divino!"
+CASTLE.BAS	1960	1980	Lo mete en un hueco de la bolsa, o encima de lo ultimo que se gaste
+CASTLE.BAS	1990	1990	"Pero estaba vacio": nadie llega a esta linea
+CASTLE.BAS	2000	2020	"Pone el emblema (azul, verde, rojo o amarillo) en el pedestal", y se enciende
+CASTLE.BAS	2030	2030	Con los cuatro encendidos, la puerta de D0A2 se vuelve suelo
+CASTLE.BAS	2040	2060	La puerta se abre, con su ruido
+CASTLE.BAS	2070	2160	Salir: deja la partida en el disco en memoria
+CASTLE.BAS	2170	2170	Con Nesty Ruba muerto, el final
+CASTLE.BAS	2180	2180	Si se ha muerto, al pueblo
+CASTLE.BAS	2190	2190	Las cuevas y el castillo traen ademas su mapa
+CASTLE.BAS	2200	2240	Pide el disco del programa
+CASTLE.BAS	2250	2250	Se deja: vuelve a poner el heroe
+CASTLE.BAS	2260	2320	Pinta los hechizos que se saben: uno mas en los niveles 2, 4, 6, 9, 14, 17, 21 y 25
+CASTLE.BAS	2330	2370	Pinta la bolsa, preparada en la pagina 3
+CASTLE.BAS	2380	2460	Prepara el marco de la bolsa con los nombres de lo que se lleva
+CASTLE.BAS	2470	2490	El triangulo de "sigue": espera y sube el texto un renglon
+CASTLE.BAS	2500	2500	Respiro y fuera el triangulo
+CASTLE.BAS	2510	2520	El triangulo de "sigue": espera y sube el texto un renglon
+CASTLE.BAS	2530	2540	Un respiro entre movimientos del cursor
+CASTLE.BAS	2550	2560	La musica se va apagando y se para
+CASTLE.BAS	2570	2590	Caerse: fuera el heroe, ruido 22 y una pausa
+CASTLE.BAS	2600	2600	Los datos
+CASTLE.BAS	2610	2610	Los ocho hechizos
+CASTLE.BAS	2620	2620	El nivel que hay que pasar para saber cada uno
+CASTLE.BAS	2630	2630	Los MP que cuesta cada uno
+CASTLE.BAS	2640	2640	Los siete objetos
+CASTLE.BAS	2650	2690	El cuarto de Nesty Ruba: suelo por todas partes y la escalera en el centro
+CASTLE.BAS	2700	2710	El heroe
+CASTLE.BAS	2720	2760	Nesty Ruba baja del techo de ocho en ocho puntos: es el dibujo del circulo con la estrella
+CASTLE.BAS	2770	2780	Calla la musica y carga los dos dibujos grandes
+CASTLE.BAS	2790	2800	Su discurso, y a pelear (DA00 = 5: pelea final)
+CASTLE.BAS	2810	2830	Escribe letra a letra, sin esperas
+CASTLE.BAS	2840	2880	Muerto: pantalla en negro, DA00 = 6 y al programa del final
+CASTLE.BAS	2890	2910	"Del espejo sale una luz sagrada que va encerrando el poder maligno"
+CASTLE.BAS	2920	2960	Los azules 4 y 5 suben y bajan diez veces
+CASTLE.BAS	2970	3010	El segundo dibujo entra por lineas, las pares de arriba abajo y las impares de abajo arriba
+CASTLE.BAS	3020	3020	"Ha mostrado su verdadera forma"
+CASTLE.BAS	3030	3030	Sus numeros nuevos: ataque 86, defensa 67 y rapidez 44 (la 1670 aun los baja)
+CASTLE.BAS	3040	3050	Copia del dibujo nuevo para el parpadeo
+CASTLE.BAS	3060	3070	Empieza una pelea
+CASTLE.BAS	3080	3080	Si no es la final, calla la musica
+CASTLE.BAS	3090	3090	Destellos en los marcos
+CASTLE.BAS	3100	3110	Destellos y fuera el heroe
+CASTLE.BAS	3120	3120	Ventana en negro
+CASTLE.BAS	3130	3130	Al azar entre los cinco del castillo
+CASTLE.BAS	3140	3150	Al azar entre los de la cueva
+CASTLE.BAS	3160	3160	Nesty Ruba es el sexto, con dos colores cambiados
+CASTLE.BAS	3170	3180	Lee sus datos
+CASTLE.BAS	3190	3230	Lo pinta: Nesty Ruba mide 64 x 100
+CASTLE.BAS	3240	3250	Musica 8 para Nesty Ruba y 6 para los demas
+CASTLE.BAS	3260	3260	Musica 6, copia del dibujo en la pagina 2 y "ha aparecido"
+CASTLE.BAS	3270	3280	Nadie dormido (SW el, WS yo), nadie sellado (SE, ES), ataque normal (ST) y sin refuerzo (TK)
+CASTLE.BAS	3290	3320	Si el heroe duerme, cada turno despierta una vez de cada tres
+CASTLE.BAS	3330	3350	El menu de pelea: luchar, hechizo, objeto y huir
+CASTLE.BAS	3360	3420	Elige
+CASTLE.BAS	3430	3440	A lo que se haya elegido
+CASTLE.BAS	3450	3450	Huir
+CASTLE.BAS	3460	3460	De Nesty Ruba no se huye
+CASTLE.BAS	3470	3490	Huir. Con el enemigo dormido sale siempre
+CASTLE.BAS	3500	3530	Huir: hasta el nivel 24 falla la mitad de las veces; despues, una de cada cuatro
+CASTLE.BAS	3540	3550	Lo consigue
+CASTLE.BAS	3560	3570	"Pero te ha cerrado el paso"
+CASTLE.BAS	3580	3590	Gerom: de 8 a 19 de danio
+CASTLE.BAS	3600	3600	Paramuria: lo duerme
+CASTLE.BAS	3610	3610	Sarusuto: le sella los hechizos
+CASTLE.BAS	3620	3620	Geroriam: de 41 a 68 de danio
+CASTLE.BAS	3630	3630	Takiomiria: el ataque de uno por 1,2
+CASTLE.BAS	3640	3670	Luchar
+CASTLE.BAS	3680	3690	Falla una de cada veinte si se es mas rapido, y una de cada diez si no
+CASTLE.BAS	3700	3720	Fallo
+CASTLE.BAS	3730	3730	El danio, con la misma cuenta que en el campo
+CASTLE.BAS	3740	3740	El danio: (ataque + rapidez) / 1,5, entre 1,0 a 1,4 al azar, menos la defensa y 1,4 veces la rapidez del otro. Si no llega a 1, de 2 a nivel + 1
+CASTLE.BAS	3750	3760	Lo dice y el monstruo parpadea cuatro veces
+CASTLE.BAS	3770	3770	Nesty Ruba parpadea aparte: es mas grande
+CASTLE.BAS	3780	3810	Su parpadeo
+CASTLE.BAS	3820	3840	El monstruo parpadea cuatro veces
+CASTLE.BAS	3850	3850	Lo dice y el monstruo parpadea cuatro veces
+CASTLE.BAS	3860	3860	Le quita los HP
+CASTLE.BAS	3870	3870	Muerto: dice la experiencia y el dinero, que va entre 1 y 1,4 veces lo apuntado
+CASTLE.BAS	3880	3880	Calla la musica
+CASTLE.BAS	3890	3890	Si era Nesty Ruba, al final
+CASTLE.BAS	3900	3900	Otra vez la musica 5
+CASTLE.BAS	3905	3905	FALLO: entre 10 y 14 sin dividir por 10, como hacen los demas programas. En el castillo se cobra diez veces mas dinero del que dicen los datos
+CASTLE.BAS	3910	3920	Muerto: dice la experiencia y el dinero, que va entre 1 y 1,4 veces lo apuntado
+CASTLE.BAS	3930	3950	Los suma; con nivel 30 la experiencia ya no
+CASTLE.BAS	3960	3960	Suma la experiencia
+CASTLE.BAS	3970	3970	Suma la experiencia, salvo con nivel 30
+CASTLE.BAS	3980	3980	La cuenta de subir de nivel es otra: 1,4 por el nivel al cuadrado mas 4. Aqui hace falta mas experiencia que en el resto del juego
+CASTLE.BAS	3990	3990	Si no llega para subir de nivel, espera una tecla y al mapa
+CASTLE.BAS	4000	4000	Espera una tecla y al mapa
+CASTLE.BAS	4010	4010	Sube de nivel, uno por pelea como mucho
+CASTLE.BAS	4020	4020	Una musica de subir de nivel (la 9) que se quedo en comentario
+CASTLE.BAS	4030	4030	Sube de nivel, uno por pelea como mucho
+CASTLE.BAS	4040	4040	Lee del renglon de su nivel cuanto sube cada cosa
+CASTLE.BAS	4050	4100	Lo va diciendo
+CASTLE.BAS	4110	4130	Y si toca hechizo nuevo. La experiencia se queda en 10.283
+CASTLE.BAS	4140	4160	El ataque y la defensa suben con la fuerza y la rapidez
+CASTLE.BAS	4170	4190	Repinta los numeros
+CASTLE.BAS	4200	4250	Un hechizo en la pelea: si esta sellado no sale; los de ataque los aguanta el monstruo segun su A(6)
+CASTLE.BAS	4260	4260	Pausa
+CASTLE.BAS	4270	4310	Turno del monstruo: si duerme, despierta una vez de cada cinco
+CASTLE.BAS	4320	4320	Si sabe un hechizo, lo usa una vez de cada tres
+CASTLE.BAS	4330	4360	Puede escaparse, segun su A(5)
+CASTLE.BAS	4370	4390	Ataca, y falla una vez de cada diez
+CASTLE.BAS	4400	4400	Nesty Ruba no falla
+CASTLE.BAS	4410	4440	Ataca, y falla una vez de cada diez
+CASTLE.BAS	4450	4450	El danio del monstruo, con la misma cuenta que en el campo
+CASTLE.BAS	4460	4460	El danio que hace: (ataque + rapidez) / 0,6, entre 1,0 a 1,4, menos la defensa y 0,8 veces la rapidez del heroe
+CASTLE.BAS	4470	4500	Lo dice y la pantalla tiembla (SET ADJUST)
+CASTLE.BAS	4510	4520	La pantalla vuelve a su sitio
+CASTLE.BAS	4530	4550	Quita los HP
+CASTLE.BAS	4560	4600	Muerto: se pierde la mitad del dinero y se recuperan los HP, no los MP
+CASTLE.BAS	4610	4630	Repinta y lo lleva al ultimo pueblo donde se guardo
+CASTLE.BAS	4640	4640	Vuelve los dos colores a su sitio y va al pueblo
+CASTLE.BAS	4650	4690	El monstruo dice su hechizo (con un 8, uno cualquiera)
+CASTLE.BAS	4700	4700	Sellado no sale; y si no, falla una vez de cada tres
+CASTLE.BAS	4710	4710	Los hechizos de Nesty Ruba salen siempre; los de los demas fallan uno de cada tres
+CASTLE.BAS	4720	4720	Al efecto de cada uno; el octavo no tiene nombre ni lo usa nadie
+CASTLE.BAS	4730	4730	Sellado no sale; y si no, falla una vez de cada tres
+CASTLE.BAS	4740	4740	Gerom: de 6 a 13 de danio
+CASTLE.BAS	4750	4750	Paramuria: el heroe se duerme
+CASTLE.BAS	4760	4760	Sarusuto: el heroe no puede usar hechizos en esta pelea
+CASTLE.BAS	4770	4770	Geroriam: aqui de 31 a 75 de danio
+CASTLE.BAS	4780	4780	Takiomiria: su ataque por 1,5, solo una vez
+CASTLE.BAS	4790	4800	"Le ha subido el ataque"
+CASTLE.BAS	4810	4810	Takiomiria: su ataque por 1,5, solo una vez
+CASTLE.BAS	4820	4820	Fire: de 1 a 80 de danio
+CASTLE.BAS	4830	4860	Drain: quita de 1 a 50 monedas
+CASTLE.BAS	4870	4870	Evil drive, el de Nesty Ruba: una de cada tres veces se cura
+CASTLE.BAS	4880	4880	La mitad del resto...
+CASTLE.BAS	4890	4890	...le quita al heroe el refuerzo de Takiomiria
+CASTLE.BAS	4900	4900	...y la otra mitad hace de 48 a 72 de danio
+CASTLE.BAS	4910	4920	Se cura de 40 a 64 HP, y puede pasar de sus 800 del principio
+CASTLE.BAS	4930	4950	Al mapa
+CASTLE.BAS	4960	4970	Un respiro entre movimientos del cursor
+CASTLE.BAS	4980	5010	El destello de los hechizos: el fondo entre blanco y rojo
+CASTLE.BAS	5020	5020	Los datos
+CASTLE.BAS	5030	5030	Los hechizos de los monstruos; el noveno es el de Nesty Ruba
+CASTLE.BAS	5040	5040	Asesino, orco gigante y life chimera
+CASTLE.BAS	5050	5050	Dark marm, poltergeist y Nesty Ruba (800 HP)
+CASTLE.BAS	5060	5080	Lo que sube en cada nivel, del 2 al 30: HP, MP, fuerza, rapidez y si se aprende hechizo
+END.BAS	10	100	El final: recoge el nombre del jugador
+END.BAS	110	120	Los colores del dibujo
+END.BAS	130	160	Con la pantalla apagada carga el dibujo, toca la musica 7 y la enciende
+END.BAS	170	200	"La aventura ha terminado, Randar volvio con el corazon lleno y la paz con el a Mamorus"
+END.BAS	210	250	"El emblema real volvio al castillo, que tuvo rey nuevo, y la aventura se contara para siempre"
+END.BAS	260	280	Borra los textos y prepara los creditos
+END.BAS	290	340	Noventa renglones: cada uno sube diez puntos, de dos en dos, por la pagina 1
+END.BAS	350	380	El renglon siguiente; si empieza por un numero, es su color
+END.BAS	390	390	Otro
+END.BAS	400	400	Se queda aqui: hay que apagar el ordenador
+END.BAS	410	460	Escribe letra a letra: "@" es linea nueva y "^" es el final
+END.BAS	470	480	Subir el texto un renglon: aqui no lo usa nadie
+END.BAS	490	500	Los colores del dibujo
+END.BAS	510	560	El reparto: los monstruos, en ingles
+END.BAS	570	570	...y Nesty Ruba
+END.BAS	580	600	La gente de los tres pueblos
+END.BAS	610	640	Quien hizo que: diseno y guion, KEMSX; programa, K. Hira; monstruos, D. Wakamiya; musica, Y. Simogouchi; y los agradecimientos
+END.BAS	650	650	Presentado por KEMSX, y fin
+SPEM1.BAS	10	15	Editor de sprites de MSX1. Reserva sitio y carga su codigo maquina (SPEM1.OBJ) en D000
+SPEM1.BAS	20	20	Comprueba que esta el codigo; si no, se escribe a si mismo la orden de cargarlo
+SPEM1.BAS	30	40	Las cinco rutinas del codigo (USR1 a USR4) y donde estan sus variables (RQ)
+SPEM1.BAS	50	60	Coloca las tablas de la VRAM en SCREEN 1, con sprites de 16 x 16
+SPEM1.BAS	70	70	Copia los 256 dibujos del juego de letras a donde van los sprites
+SPEM1.BAS	100	140	La pantalla: numeros, lupa y tablas
+SPEM1.BAS	150	160	STOP y los errores de disco
+SPEM1.BAS	170	170	Las teclas del menu
+SPEM1.BAS	200	230	El menu, de diez ordenes
+SPEM1.BAS	290	320	Espera una tecla y va a su orden
+SPEM1.BAS	350	350	Borra el trozo del menu y vuelve
+SPEM1.BAS	400	410	5: sprites al doble, y separa sus sitios
+SPEM1.BAS	420	420	CLS: borra el dibujo que se esta editando
+SPEM1.BAS	450	460	1: que dibujo se edita
+SPEM1.BAS	500	510	2: que dibujos se ven en la tabla, con los cursores
+SPEM1.BAS	550	570	3: pone un dibujo y un color a uno de los ocho sprites
+SPEM1.BAS	580	591	Lo ensenia en su color, con los numeros y las teclas 1 a F
+SPEM1.BAS	640	640	Lee una cifra
+SPEM1.BAS	650	660	4: los sprites en movimiento; se pueden guardar en MOVING.TAB
+SPEM1.BAS	670	700	La lista de dibujos por los que pasa cada sprite, y a que velocidad
+SPEM1.BAS	710	740	Edita la lista en la pantalla y la guarda en las variables del codigo
+SPEM1.BAS	800	840	6: cinta o disco, guardar, cargar o comparar, y el directorio
+SPEM1.BAS	850	890	Guarda los dibujos en un .SPR y lo demas en un .ATR
+SPEM1.BAS	900	970	Carga o compara
+SPEM1.BAS	980	980	Mira si el fichero ya existe
+SPEM1.BAS	990	990	Pregunta si o no
+SPEM1.BAS	1000	1000	Borra el trozo del menu
+SPEM1.BAS	1050	1050	Prepara lo que va al .ATR: posiciones de los sprites y sus listas
+SPEM1.BAS	1060	1060	Lo repone al cargar
+SPEM1.BAS	1100	1100	Llama a una rutina de copia: le deja BC, DE y HL en sus variables
+SPEM1.BAS	1200	1210	8: mover, invertir o dar la vuelta al dibujo
+SPEM1.BAS	1220	1280	Mueve el dibujo un punto en cada direccion
+SPEM1.BAS	1300	1300	Lo pone en negativo
+SPEM1.BAS	1320	1340	Le da la vuelta de lado y de arriba abajo
+SPEM1.BAS	1400	1460	9: guarda y repone dibujos en la memoria
+SPEM1.BAS	2000	2050	7: copia un trozo de la tabla a otro sitio
+SPEM1.BAS	10000	10000	Marca con "=" el sprite que se edita
+SPEM1.BAS	61000	61000	Mete letras en la cola del teclado, como si se tecleasen
+SPEM1.BAS	62000	62000	STOP: quita el gancho del codigo
+SPEM1.BAS	62500	62510	Errores de disco
+SPEM1.BAS	64000	64060	Una ventana de texto: cambia el ancho y el alto que cree tener el BASIC
+SPEM2.BAS	5	5	Editor de sprites para MSX2, con un color por linea
+SPEM2.BAS	10	15	Reserva sitio y carga su codigo maquina (SPEM2.OBJ) en D000
+SPEM2.BAS	20	20	Comprueba que esta el codigo; si no, se escribe a si mismo la orden de cargarlo
+SPEM2.BAS	30	40	Las cinco rutinas del codigo (USR1 a USR4) y donde estan sus variables (RQ)
+SPEM2.BAS	50	60	Coloca las tablas de la VRAM como en el modo de los sprites de MSX2
+SPEM2.BAS	70	80	Copia las letras a las tres partes de la pantalla y da color a todo
+SPEM2.BAS	90	95	Los dieciseis colores
+SPEM2.BAS	100	100	La pantalla y las teclas de funcion, que cambian los colores
+SPEM2.BAS	110	140	La pantalla: numeros, lupa y tablas
+SPEM2.BAS	150	160	STOP y los errores de disco
+SPEM2.BAS	170	170	Las teclas del menu
+SPEM2.BAS	200	210	El menu, de diez ordenes
+SPEM2.BAS	220	230	El menu
+SPEM2.BAS	290	310	Espera una tecla y va a su orden
+SPEM2.BAS	320	320	A su orden
+SPEM2.BAS	350	350	Borra el trozo del menu y vuelve
+SPEM2.BAS	400	420	5: sprites al doble; y borrar el dibujo que se edita
+SPEM2.BAS	450	460	1: que dibujo se edita
+SPEM2.BAS	500	510	2: que dibujos se ven en la tabla, con los cursores
+SPEM2.BAS	550	550	3: pone un dibujo y un color a uno de los ocho sprites
+SPEM2.BAS	560	580	3: pone un dibujo a un sprite y edita en la pantalla sus dieciseis colores de linea
+SPEM2.BAS	582	600	Guarda los colores
+SPEM2.BAS	610	620	Las teclas 1 a F, sobre la lupa
+SPEM2.BAS	640	640	Lee una cifra
+SPEM2.BAS	650	660	4: los sprites en movimiento; se pueden guardar en MOVING.TAB
+SPEM2.BAS	670	700	La lista de dibujos por los que pasa cada sprite, y a que velocidad
+SPEM2.BAS	710	740	Edita la lista en la pantalla y la guarda en las variables del codigo
+SPEM2.BAS	800	840	6: guardar, cargar, comparar o directorio
+SPEM2.BAS	850	890	Guarda los dibujos en un .SPR y lo demas en un .ATR
+SPEM2.BAS	900	970	Carga o compara
+SPEM2.BAS	980	980	Mira si el fichero ya existe
+SPEM2.BAS	990	990	Pregunta si o no
+SPEM2.BAS	1000	1000	Borra el trozo del menu
+SPEM2.BAS	1050	1070	Lo que va al .ATR: posiciones, listas, colores de linea y paleta
+SPEM2.BAS	1100	1100	Llama a una rutina de copia: le deja BC, DE y HL en sus variables
+SPEM2.BAS	1200	1210	8: mover, invertir o dar la vuelta al dibujo
+SPEM2.BAS	1220	1280	Mueve el dibujo un punto en cada direccion
+SPEM2.BAS	1300	1300	Lo pone en negativo
+SPEM2.BAS	1320	1340	Le da la vuelta de lado y de arriba abajo
+SPEM2.BAS	1400	1460	9: guarda y repone dibujos en la memoria
+SPEM2.BAS	1500	1520	P, que no sale en el menu: carga un .SE, con dibujos, colores de linea y paleta juntos
+SPEM2.BAS	1600	1620	M, que tampoco sale: lo guarda
+SPEM2.BAS	2000	2050	7: copia un trozo de la tabla a otro sitio
+SPEM2.BAS	10000	10000	Marca con "=" el sprite que se edita
+SPEM2.BAS	50000	50090	F1 a F10: subir y bajar rojo, verde y azul, y cambiar de color
+SPEM2.BAS	51000	51100	Cambia un componente del color
+SPEM2.BAS	51500	51900	Cambia el color de las letras
+SPEM2.BAS	52000	52000	La paleta del principio
+SPEM2.BAS	53000	53000	Escribe el color y sus tres numeros
+SPEM2.BAS	61000	61000	Mete letras en la cola del teclado, como si se tecleasen
+SPEM2.BAS	62000	62001	STOP: quita el gancho del codigo
+SPEM2.BAS	62500	62510	Errores de disco
+SPEM2.BAS	64000	64060	Una ventana de texto: cambia el ancho y el alto que cree tener el BASIC
+DISASM.BAS	10	30	"Desensamblador sencillo, version 2.0", del 15 de febrero de 1988, por M. Miyamoto
+DISASM.BAS	40	60	Reserva sitio y mira en que ranura esta la memoria
+DISASM.BAS	70	110	Escribe en AFA0 una rutina que copia memoria de cualquier ranura, y le corrige las direcciones
+DISASM.BAS	120	120	STOP lleva a la salida
+DISASM.BAS	130	160	Las teclas de funcion ensenian las ordenes
+DISASM.BAS	170	230	Pide una direccion o una orden: S copiar de una ranura, G saltar, C y CA a la cinta, M cambiar la memoria, P impresora
+DISASM.BAS	240	250	Abre el fichero de la cinta
+DISASM.BAS	260	300	Un renglon: se trae los bytes de esa direccion
+DISASM.BAS	310	320	Escribe la direccion
+DISASM.BAS	330	380	Mira si empieza por DD, FD, ED o CB
+DISASM.BAS	390	550	Busca el renglon de la tabla de los CB
+DISASM.BAS	560	720	Busca el renglon de la tabla de las instrucciones normales
+DISASM.BAS	730	770	Lee la instruccion de la tabla
+DISASM.BAS	780	840	Monta el texto: la cifra del principio es la palabra (LD, SET, RES, BIT, ADD, INC, ADC, DEC, SBC o CALL)
+DISASM.BAS	850	890	Pone en su sitio los numeros: "jk" son dos bytes y "k", uno
+DISASM.BAS	900	900	Los saltos cortos, con la direccion a la que van
+DISASM.BAS	910	930	Con FD, donde pone X va Y
+DISASM.BAS	940	990	Escribe el renglon, en la impresora tambien si se pidio, y pasa al siguiente
+DISASM.BAS	1000	1000	STOP: calla el teclado y acaba
+DISASM.BAS	1010	1020	Los bytes como letras
+DISASM.BAS	1030	1070	A la cinta, como lineas de BASIC
+DISASM.BAS	1080	1220	Cambiar la memoria, medio byte cada vez
+DISASM.BAS	1230	1390	Las 256 instrucciones normales, de 16 en 16
+DISASM.BAS	1400	1550	Las que van detras de CB
+DISASM.BAS	1560	1580	Las de DD y FD
+DISASM.BAS	1590	1610	Las de ED
+DISASM.BAS	1620	1630	Las de DD CB y FD CB
+DISASM.BAS	1640	1640	Las diez palabras que se abrevian con una cifra
+DISASM.BAS	1650	1710	Copiar un trozo de una ranura a otra
+DISASM.BAS	1720	1720	Llama a la rutina de copia con el origen, el destino y el largo
+DISASM.BAS	1725	1726	De letras a numero de ranura
+DISASM.BAS	1730	1800	La rutina de copia, en codigo maquina: lee con RDSLT, escribe con WRSLT y, para saltar a otra ranura, usa CALSLT
+DISASM.BAS	1810	1870	Pide la direccion, con su ranura
+DISASM.BAS	1880	1900	Saltar a un programa en codigo maquina
+DISASM.BAS	2000	2010	Las ordenes de las teclas de funcion
+DISASM.BAS	2100	2100	Pone una tecla de funcion

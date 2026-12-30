@@ -1,0 +1,61 @@
+# SIN.BIN: el logotipo de KEMSX en espiral
+B 0xA000 ===== EL LOGOTIPO DE KEMSX =====
+B 0xA000 Cinco sprites, uno por letra, que recorren el mismo camino de 146 pasos separados por unos puntos hasta quedar en fila. El camino,
+B 0xA000 los dibujos y las fichas de los sprites van en SIN.DAT, desde 0xD100.
+L 0xA000 intro  Los dibujos a la VRAM
+L 0xA018 paso  Un paso
+L 0xA0AA espera  Una vuelta
+L 0xA0AC espera_dentro  Gasta tiempo
+L 0xA0B7 intro_fin  Al BASIC
+D 0xA0B8 0xA0B9 sobra  Un cero que sobra
+C 0xA000 los cinco dibujos, 32 bytes cada uno
+C 0xA003 la tabla de dibujos de sprites en SCREEN 5
+C 0xA009 LDIRVM
+C 0xA00C 148 pasos
+C 0xA00E 0xD2E4 pasos que quedan
+C 0xA011 el camino: Y y X de cada paso
+C 0xA014 0xD2E5 por donde va el camino
+C 0xA018 0xD2E4 pasos que quedan
+C 0xA01B cuantos quedan
+C 0xA01C se acabo
+C 0xA01F 0xD2E4 pasos que quedan
+C 0xA022 donde se va en el camino
+C 0xA027 el primero, 32 puntos a la izquierda
+C 0xA02A su X
+C 0xA02D 0xD2E5 por donde va el camino
+C 0xA031 el byte siguiente
+C 0xA033 su Y
+C 0xA036 vuelve al principio del paso para el sprite siguiente
+C 0xA037 0xD2E5 por donde va el camino
+C 0xA03B 0xD2E5 por donde va el camino
+C 0xA040 el segundo, 16 a la izquierda
+C 0xA043 su X
+C 0xA046 0xD2E5 por donde va el camino
+C 0xA04C su Y
+C 0xA050 0xD2E5 por donde va el camino
+C 0xA054 0xD2E5 por donde va el camino
+C 0xA059 el tercero, en el sitio
+C 0xA05C 0xD2E5 por donde va el camino
+C 0xA062 su Y
+C 0xA066 0xD2E5 por donde va el camino
+C 0xA06A 0xD2E5 por donde va el camino
+C 0xA06F el cuarto, 16 a la derecha
+C 0xA072 su X
+C 0xA075 0xD2E5 por donde va el camino
+C 0xA07B su Y
+C 0xA07F 0xD2E5 por donde va el camino
+C 0xA083 0xD2E5 por donde va el camino
+C 0xA088 el quinto, 32 a la derecha
+C 0xA08B su X
+C 0xA08E 0xD2E5 por donde va el camino
+C 0xA094 su Y
+C 0xA097 y aqui si se pasa al paso siguiente
+C 0xA098 0xD2E5 por donde va el camino
+C 0xA09C las cinco fichas
+C 0xA09F la tabla de fichas de sprites
+C 0xA0A5 LDIRVM
+C 0xA0A8 ocho vueltas de 175: unos 5 milisegundos
+C 0xA0AC espera_dentro: Gasta tiempo
+C 0xA0AF espera: Una vuelta
+C 0xA0B1 cuantos quedan
+C 0xA0B4 paso: Un paso

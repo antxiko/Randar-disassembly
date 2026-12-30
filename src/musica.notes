@@ -1,0 +1,1427 @@
+# BSRAND.OBJ: las ordenes nuevas, el motor de sonido y las musicas
+B 0x4C25 ===== A LOS CHIPS =====
+B 0x4E2A ===== MSX-MUSIC (puertos 0x7C y 0x7D) =====
+B 0x4F25 ===== DESLIZAR EL TONO =====
+B 0x4FB5 ===== LEER LA PARTITURA =====
+B 0x5270 ===== NOTAS =====
+B 0x5390 ===== ENVOLVENTE Y VIBRATO =====
+B 0x550F ===== PREPARAR LO QUE VA A LOS CHIPS =====
+B 0x5691 ===== TAMBORES DE FM =====
+B 0x5727 ===== PSG =====
+B 0x579A ===== PREPARAR LOS CHIPS =====
+B 0x5867 ===== PARAR, PAUSAR Y TOCAR =====
+B 0x5921 ===== PONER EN MARCHA UN SONIDO =====
+B 0x49E3 ===== QUE CHIP HAY =====
+B 0x58AC ===== FUNDIDO =====
+B 0x4000 ===== EL MOTOR DE SONIDO Y LAS CUATRO ORDENES NUEVAS DEL BASIC =====
+B 0x4000 Va en el fichero desde 0x9800; el instalador lo copia a 0x4000 de una ranura con memoria y apunta en SLTATR (0xFCC9) que esa pagina sabe
+B 0x4000 atender ordenes CALL. Desde ahi, el BASIC le pasa cada _NOMBRE que no conoce.
+B 0x4000 
+B 0x4000 _SOUT(n)          toca el sonido n: 1 a 8 son musicas, 16 a 25 ruidos (el 0 es silencio)
+B 0x4000 _SOUT(n),(canal)  (con el segundo numero) lo toca en una voz
+B 0x4000 _MGSND(n)         0 pausa, 1 sigue, 2 borra el aviso, 3 lo lee en una variable, 4 lo va apagando, 5 lo quita, 6 lo vuelve a poner,
+B 0x4000 7 pone las letras de 0x41B9 y con 8 o mas repone las de la BIOS
+B 0x4000 _PSGINT           busca un chip de FM; _PSGINT(0) se queda con el PSG
+B 0x4000 _CLRSD            calla todo
+L 0x401A orden_call  Busca en la tabla el nombre que el BASIC deja en PROCNM
+L 0x401E orden_call_401E
+L 0x4026 call_nombre  Un nombre
+L 0x402E call_letra  Una letra
+L 0x403B call_igual  Hasta que se acaben sus letras
+L 0x4069 orden_sout  _SOUT(n) o _SOUT(n,voz)
+L 0x4092 orden_sout_4092
+L 0x409A error_sintaxis  "Syntax error" del BASIC
+L 0x40A6 orden_clrsd  _CLRSD
+L 0x40AD orden_psgint  _PSGINT o _PSGINT(n)
+L 0x40CA psgint_busca  Sin numero, busca los chips
+L 0x40CD psgint_mira  Que chip hay
+L 0x40D0 psgint_prepara  Lo deja a punto
+L 0x40DB psgint_prepara_40DB
+L 0x40DE gancho_puesto  Cero si H.TIMI ya es el nuestro
+L 0x40E6 gancho_mira  Uno
+L 0x40EE pon_gancho  Guarda el que hubiera y pone el nuestro
+L 0x4107 quita_gancho  Repone el que hubiera
+L 0x4117 orden_mgsnd  _MGSND(n)
+L 0x4155 mgsnd_fin  Pasa el parentesis
+L 0x4158 mgsnd_apaga  4: se va apagando
+L 0x4166 mgsnd_apaga_4166
+L 0x4168 mgsnd_quita  5: fuera el gancho y a callar
+L 0x4176 mgsnd_quita_4176
+L 0x4179 mgsnd_pon  6: el gancho otra vez
+L 0x4186 mgsnd_pon_4186
+L 0x4189 mgsnd_letras  7: las letras propias
+L 0x41A8 mgsnd_letras_no  8 o mas: las de la BIOS
+L 0x49B1 lee_ritmo  Dos numeros mas: el volumen al que se va y cada cuantos cuadros baja
+L 0x49DB lee_ritmo_no  Con acarreo si falta algo
+L 0x49DD cuadro_vivo  Lo que se ejecuta en cada interrupcion
+L 0x49E3 busca_chips  MSX-AUDIO o, si no, MSX-MUSIC; con acarreo, ninguno
+L 0x49ED busca_music  Un MSX-MUSIC
+L 0x49F6 busca_psg  Solo el PSG
+L 0x49F9 mira_opll  Busca "OPLL" en 401C de cada ranura y luego "APRL" en 4018
+L 0x4A22 mira_fin  Con acarreo si no esta
+L 0x4A24 mira_ranuras  Las cuatro ranuras y sus subranuras
+L 0x4A29 mira_ranura  Una
+L 0x4A35 mira_subranuras  Sus cuatro subranuras
+L 0x4A51 mira_otra  La siguiente
+L 0x4A5A mira_otra_4A5A
+L 0x4A5F compara_letra  Una
+L 0x4A70 compara_fin  Cero si son iguales
+L 0x4A7E mira_audio  ¿Hay BIOS ampliada con MSX-AUDIO?
+L 0x4AA6 audio_ranura  Que ranura hay en ella
+L 0x4AAE audio_ranura2  La primaria
+L 0x4AC1 audio_sub  Y la secundaria
+L 0x4AC9 audio_llama  Aparato 0x0A, funcion 0: deja una lista en la pila
+L 0x4AEA cuadro  Las diez voces y, al final, lo que haya cambiado a los chips
+L 0x4B09 cuadro_4B09
+L 0x4B11 cuadro_sola  Solo la voz 9
+L 0x4B19 cuadro_voces  En pausa, o si suena la voz 9, solo ella
+L 0x4B29 voz  Una voz, si esta en marcha
+L 0x4B46 voz_avanza  Un tiempo mas de la nota
+L 0x4B63 voz_corte  Negativo: tiempos desde el principio
+L 0x4B6A voz_suelta  Suelta la nota
+L 0x4B71 voz_tiempo  Al acabar la nota, la orden siguiente
+L 0x4B7C voz_volumen  Con envolvente o el volumen tal cual
+L 0x4B8C voz_envolvente  Con envolvente
+L 0x4B8F voz_envolvente_4B8F
+L 0x4B96 voz_vibrato  Vibrato, ruido y deslizado
+L 0x4BCF voz_baja  Un punto menos
+L 0x4BDB voz_baja_4BDB
+L 0x4BDE voz_guarda  Guarda sus marcas
+L 0x4BE1 voz_siguiente  La ficha siguiente, 0x26 bytes mas alla
+L 0x4C1C voz_siguiente_4C1C
+L 0x4C20 voz_siguiente_4C20
+L 0x4C25 a_los_chips  Manda solo lo que ha cambiado
+L 0x4C4C a_los_chips_4C4C
+L 0x4C4D audio_canal  Un canal del MSX-AUDIO
+L 0x4C97 audio_canal_4C97
+L 0x4CCD audio_rel  La caida de la portadora
+L 0x4CE2 audio_rel_4CE2
+L 0x4CF0 audio_volumen  El volumen, en el nivel de la portadora
+L 0x4D00 audio_nivel  De 4 bits a los 6 del chip
+L 0x4D12 audio_suma  Con la escala del instrumento
+L 0x4D35 audio_tono  El tono
+L 0x4D59 audio_tecla  Registros 0xB0: tono alto y tecla
+L 0x4D7A audio_pulsa  Y la vuelve a pulsar
+L 0x4D99 audio_sigue  Sin volver a pulsar
+L 0x4D9F audio_otro  El canal siguiente
+L 0x4DB5 audio_hueco  El hueco
+L 0x4DC2 audio_tambores  Suelta los tambores que vuelven a sonar y los pulsa
+L 0x4DE0 audio_vol_tambores  Sus volumenes
+L 0x4DED audio_tambor  Un nivel
+L 0x4E01 audio_nivel1  El del bajo
+L 0x4E0F audio_nivel2  Los otros, en la mitad alta
+L 0x4E11 audio_nivel3  A 6 bits
+L 0x4E19 audio_manda  Al chip
+L 0x4E22 audio_tambor2  El siguiente
+L 0x4E2A music  El instrumento propio, si ha cambiado
+L 0x4E3E music_byte  Un byte
+L 0x4E4E music_canales  Seis canales o nueve
+L 0x4E68 music_canal  Un canal: registro 0x30, instrumento y volumen
+L 0x4E8C music_salta  No ha cambiado el tono alto
+L 0x4E8F music_otro  El canal siguiente
+L 0x4E97 music_nota  Con nota: instrumento, volumen y tono
+L 0x4EB9 music_pulsa  Registro 0x20
+L 0x4EBF music_tono  Registro 0x10: tono, bajo
+L 0x4EDA music_tambores  Registro 0x0E: los tambores
+L 0x4EF3 music_vol_tambores  Sus volumenes
+L 0x4EFF music_tambor  Registros 0x36 a 0x38
+L 0x4F0B music_tambor2  El siguiente
+L 0x4F10 psg  Los once registros del PSG, siempre
+L 0x4F14 psg_registro  Uno, con la BIOS
+L 0x4F20 espera_larga  Una espera algo mas larga; nadie salta aqui
+L 0x4F22 espera_chip  Una espera entre escrituras al chip
+L 0x4F24 espera_corta  Solo la llamada y el `ret`
+L 0x4F25 desliza  Pasa de una nota a otra: de semitono en semitono, o por fracciones
+L 0x4F40 desliza_parte  La nota de partida
+L 0x4F44 desliza_semitonos  La siguiente nota
+L 0x4F52 desliza_arriba  Hacia arriba
+L 0x4F53 desliza_mira  ¿Se sale de la tabla?
+L 0x4F63 desliza_psg  PSG: 120
+L 0x4F68 desliza_tono  Su periodo
+L 0x4F7C desliza_fin  Fuera de la tabla
+L 0x4F7D desliza_calla  Callada
+L 0x4F87 desliza_fraccion  Suma o resta una parte del periodo
+L 0x4F8F desliza_divide  Dividido por dos tantas veces
+L 0x4FA6 desliza_resta  Mas agudo en el PSG
+L 0x4FAB desliza_tope  Sin pasar de cero
+L 0x4FAE desliza_guarda  Lo apunta
+L 0x4FB5 lee  La orden siguiente
+L 0x4FBF lee_byte  Menos de 0x80, nota; de 0x80 a 0xBF, orden; de 0xC0 a 0xDF, tambor; de 0xE0 en adelante, sigue la misma nota
+L 0x5032 o_salta  0x80: sigue en otra direccion
+L 0x5037 o_nada  0x8C: no hace nada mas que saltarse a si misma
+L 0x5039 o_repite  0x81: repite; 0x11, con la cuenta de fuera, y lo demas con la de dentro
+L 0x5047 o_repite2  La cuenta de fuera
+L 0x5050 o_acaba_y  0x86: acaba y deja su numero en 7D00
+L 0x5056 o_acaba  0x82: la voz se para
+L 0x505A o_deja  Sale sin tocar mas esta voz
+L 0x5060 o_vibrato  0x83: vibrato
+L 0x5064 o_envolvente  0x88: envolvente
+L 0x5068 o_portamento  0x84: la nota no salta al tono, se acerca de A en A
+L 0x5077 o_portamento_no  Con 0, ya no
+L 0x507C o_transporta  0x89: sube o baja tantos semitonos
+L 0x5087 o_sin_transporte  0x80: ninguno
+L 0x508C o_escribe  0x8D: un valor en cualquier byte de la ficha
+L 0x5095 o_ruido_paso  0x8E: cuanto cambia el ruido por cuadro
+L 0x5099 o_ruido  0x8F: suma al periodo del ruido; con 0, a cero
+L 0x50A1 o_ruido_pon  De 0 a 31
+L 0x50A5 o_que_suena  0x90: tono, ruido y como
+L 0x50A9 o_volumen  0x8A: sube o baja el volumen
+L 0x50B8 o_volumen_mas  Hasta 15
+L 0x50BF o_volumen_pon  0x87: el volumen tal cual
+L 0x50C3 o_toca  0x8B: toca otro sonido; si le quita esta voz, lo deja
+L 0x50D3 o_avisa  0x91: pone bits en 7D00
+L 0x50D9 o_transporta_tabla  0x9C: transporta segun las vueltas que queden
+L 0x50EC o_baja_volumen  0x93: va bajando el volumen hasta un valor
+L 0x50F9 o_baja_volumen_50F9
+L 0x510D o_baja_marca  Con paso 0, ya no
+L 0x5111 o_desliza  0x94: desliza el tono
+L 0x511C o_desliza_paso  El paso; con 0, no desliza
+L 0x5125 o_desliza_guarda  Lo apunta
+L 0x5129 o_desliza_no  Ya no
+L 0x512D o_si_baja  0x95: salta mientras el volumen no haya llegado
+L 0x5136 o_si_nuevo  0x9E: salta si el sonido no se habia pedido ya
+L 0x513F o_si_fm  0xA1: salta si hay FM
+L 0x5149 o_si_psg  0xA2: salta si no hay FM
+L 0x5153 o_si_audio  0x85: salta si no es MSX-AUDIO
+L 0x515D o_velocidad  0x96: la velocidad
+L 0x5161 o_ligada  0x99: une o separa las notas
+L 0x516B o_canal  0x98, 0x9A y 0x9B: el canal del chip
+L 0x516F o_corte  0x9D: cuando se corta la nota
+L 0x5173 o_funde  0x9F: fundido de varias voces a la vez
+L 0x517A funde_quita  Todas las voces a su volumen, sin fundido
+L 0x5189 funde_quita_5189
+L 0x5190 o_funde_pon  Volumen de llegada, sentido y rapidez
+L 0x51A3 o_funde_pon_51A3
+L 0x51B5 o_funde_pon_51B5
+L 0x51D1 o_funde_pon_51D1
+L 0x51DA o_desafina  0x97: desafina
+L 0x51E1 o_doble  0xA0: la voz suena tambien en otro canal, con su volumen e instrumento
+L 0x51E9 o_doble_pon  Donde estan sus cuatro bytes
+L 0x51F7 o_modo_tambores  0x92: con MSX-MUSIC, pasa de tambores a nueve canales, o vuelve con 6
+L 0x5219 o_modo_tambores_5219
+L 0x522B o_modo_seis  De vuelta a seis canales y tambores
+L 0x523B o_instrumento  0xA3: el instrumento de FM
+L 0x5245 o_instrumento_fin  Sin FM no se toca
+L 0x5246 o_tambor  0xA4: el tambor
+L 0x524A o_solo_fm  0xA5: con FM, se salta la orden siguiente
+L 0x5251 o_salta_una  Un byte mas
+L 0x5253 o_no_salta  Ninguno
+L 0x5255 o_solo_psg  0xA6: sin FM, se salta la siguiente
+L 0x525E o_si_canal  0xA7: salta si la voz esta en ese canal
+L 0x5265 o_si_canal_5265
+L 0x526F o_si_canal_526F
+L 0x5270 nota_misma  0xE0 en adelante: la misma nota, otra vez
+L 0x5276 nota_tambor  0xC0 a 0xDF: un tambor
+L 0x5290 tambor_psg  En el PSG: envolvente, deslizado y ruido
+L 0x5293 tambor_psg_5293
+L 0x5298 tambor_ruido  Su periodo de ruido y que suena
+L 0x52C1 tambor_ruido_52C1
+L 0x52C2 tambor_desliza  Con deslizado
+L 0x52C7 tambor_vibra  Su vibrato
+L 0x52CC nota  Una nota: su periodo y lo que dura
+L 0x52CD nota_pon  La apunta
+L 0x52F3 nota_pon_52F3
+L 0x52F4 nota_pon_52F4
+L 0x52FA nota_pon_52FA
+L 0x5306 nota_larga  Otra duracion
+L 0x5310 nota_tabla  0xE1 en adelante: una de las de la tabla
+L 0x5318 nota_dura  La lee
+L 0x5319 nota_empieza  La cuenta a cero, y la envolvente y el vibrato tambien si no esta ligada
+L 0x5332 nota_nueva  Desde el principio
+L 0x533C nota_guarda  Por donde sigue la partitura
+L 0x5354 periodo  El periodo de la nota A, con su transporte y su desafinado
+L 0x5370 periodo_psg  PSG
+L 0x5373 periodo_lee  De la tabla
+L 0x5382 periodo_desafina  El desafinado, con signo
+L 0x5387 periodo_ruido  La nota, al ruido
+L 0x5390 envolvente  El volumen de este cuadro
+L 0x53AD env_orden  0x81 a 0x84: ordenes
+L 0x53B0 env_paso  Un paso mas
+L 0x53B4 env_suma  Mas el volumen de la voz, sin pasar de cero
+L 0x53BD env_guarda  El volumen de la voz
+L 0x53C1 orden_curva  Ordenes de las envolventes y los vibratos
+L 0x53C6 curva_salta  0x81: al punto que diga el byte siguiente
+L 0x53D0 curva_vuelve  0x82: al principio
+L 0x53DB curva_espera  0x83: se queda hasta que se suelte la nota
+L 0x53EA curva_suelta  Ya soltada: sigue
+L 0x53EE curva_repite  0x84: salta mientras no se suelte
+L 0x53FA vibrato  Lo que se suma al periodo este cuadro
+L 0x5416 vib_paso  Un paso mas
+L 0x5424 vib_suma  Se resta del periodo
+L 0x542D vib_pon  Lo apunta
+L 0x544A vib_pon_544A
+L 0x544F vib_pon_544F
+L 0x5456 portamento  Acerca el periodo que suena (+0x16) al de la nota (+0x1C)
+L 0x547E portamento_mas  PSG, hacia arriba
+L 0x5486 portamento_mas_5486
+L 0x548F portamento_llega  Ya: justo en la nota
+L 0x5496 portamento_menos  Sin pasarse
+L 0x549D portamento_guarda  Lo apunta
+L 0x54A3 portamento_guarda_54A3
+L 0x54A4 portamento_fm  FM: con la misma octava se compara el numero F
+L 0x54B3 portamento_fm_54B3
+L 0x54B6 portamento_fm_54B6
+L 0x54BA portamento_fm_54BA
+L 0x54BF portamento_fm_54BF
+L 0x54C2 portamento_fm_54C2
+L 0x54C6 portamento_octava  De otra octava: suma o resta y, al pasar de 256, cambia de octava
+L 0x54D0 portamento_octava_54D0
+L 0x54E0 portamento_octava_54E0
+L 0x54F1 portamento_octava_54F1
+L 0x54F5 ruido_cambia  El ruido cambia por cuadro
+L 0x5504 ruido_tono  Negativo: sale del propio tono
+L 0x550F calla_chips  Mezclador cerrado y volumenes a cero
+L 0x5556 voz_chip  El tono y el volumen de la voz, al canal que le toca
+L 0x5576 voz_chip_5576
+L 0x5579 voz_chip_5579
+L 0x55B7 voz_chip_55B7
+L 0x55BA doble_primera  La primera
+L 0x55CA doble_segunda  El segundo canal, con su instrumento, octava y desafinado
+L 0x55E1 doble_grave  Una octava mas aguda
+L 0x55EC doble_aguda  Una octava mas grave
+L 0x55F7 doble_fm  En FM se suma a la octava
+L 0x5600 doble_desafina  El desafinado, con signo
+L 0x5608 doble_toca  La segunda
+L 0x5619 canal  Un canal: FM si tiene instrumento, PSG si no
+L 0x563A canal_fm  Tono, tecla, instrumento y volumen
+L 0x564C canal_tecla  La tecla
+L 0x565A canal_instrumento  El instrumento
+L 0x566E canal_music  En MSX-MUSIC, los 15 de la ROM del chip o el propio
+L 0x5677 canal_propio  De 16 en adelante, el propio
+L 0x568A canal_volumen  El volumen va al reves
+L 0x5691 tambores  El tambor de la voz, si suena ruido
+L 0x56AE tambor_ruido_psg  Al ruido del PSG
+L 0x56B4 tambor_fm  Uno de los cinco
+L 0x56C5 tambor_quita  Lo suelta
+L 0x56D4 tambor_pulsa  Suena
+L 0x56E0 tambor_nuevo  Y si es nota nueva, se vuelve a pulsar
+L 0x56F5 tambor_volumen  Su volumen, al reves
+L 0x56FB tambor_donde  El registro y la mitad que le toca
+L 0x5704 tambor_donde2  Los otros
+L 0x570A tambor_mitad  Mitad alta o baja
+L 0x5714 tambor_alta  La mitad alta
+L 0x5727 canal_psg  Un canal del PSG
+L 0x5736 canal_psg_5736
+L 0x5741 psg_tono  Con tono
+L 0x5748 psg_ruido  Con ruido
+L 0x574E psg_sin_ruido  Cierra el ruido de su canal
+L 0x5759 psg_con_ruido  Abre el ruido
+L 0x5767 psg_pon  Mezclador, volumen y periodo del canal
+L 0x5785 psg_periodo  El periodo
+L 0x579A prepara  Apunta que chip hay y lo deja en su sitio
+L 0x57AA prepara_57AA
+L 0x57BA prepara_tono  Registro y valor
+L 0x57CE prepara_op  Los operadores de los tambores del MSX-AUDIO
+L 0x57D0 prepara_reg  Un registro
+L 0x57F4 prepara_music  Los volumenes de los tambores del MSX-MUSIC, a cero
+L 0x57FA prepara_vol  Uno
+L 0x580C prepara_vol_580C
+L 0x5811 prepara_vol_5811
+L 0x581C prepara_vol_581C
+L 0x5822 prepara_vol_5822
+L 0x582F prepara_vol_582F
+L 0x5834 prepara_copia  Y su copia
+L 0x5840 prepara_copia_5840
+L 0x585B prepara_fin  Sin instrumento propio ni nota nueva
+L 0x5867 calla_todo  Las diez voces paradas y los chips callados
+L 0x5873 calla_voz  Una voz
+L 0x5889 calla_voz_5889
+L 0x589C pide  Toca el sonido A sin tocar los registros de quien llama
+L 0x58AC funde  Fundido de B voces desde la 0, con rapidez A, hasta C; con el bit 7, hacia arriba
+L 0x58BC funde_58BC
+L 0x58CB funde_58CB
+L 0x58E8 funde_arriba  Hacia arriba
+L 0x58F0 funde_pon  En marcha; si ya habia otro, desde donde iba
+L 0x58FB funde_pon_58FB
+L 0x58FF funde_pon_58FF
+L 0x5903 sonido_elige  0 pausa, 1 sigue, 2 borra el aviso, y lo demas lo lee
+L 0x5906 pausa_sonido  Pide pausa
+L 0x5908 pausa_pon  La apunta
+L 0x590C sigue_sonido3  Quita la pausa
+L 0x5910 sigue_sonido3_5910
+L 0x591D sigue_sonido3_591D
+L 0x5921 pon_sonido  Reparte las voces del sonido A
+L 0x5934 para_sonido3  Para la voz de un sonido si aun es suya; nadie salta aqui
+L 0x595D para_sonido3_595D
+L 0x5960 pon_reparto  Cuantas voces; con el bit 7, hay dos versiones
+L 0x596F pon_psg  La direccion de la version del PSG
+L 0x5974 pon_cuantas  Con el bit 7 sigue siendo FM: 11 bytes por voz
+L 0x597C pon_voz  En que ficha va
+L 0x59AA pon_nueva  De quien es
+L 0x59AD pon_formato  9 u 11 bytes
+L 0x59B4 pon_corta  Sin instrumento: para el PSG
+L 0x59C1 pon_larga  Con instrumento y tambor
+L 0x59C7 pon_copia  Copia su cabecera
+L 0x59F4 pon_para  Parada
+L 0x59F6 pon_otra  La voz siguiente
+L 0x5BCA apaga_todo  Apaga el sonido a ritmo fijo; nadie salta aqui
+L 0x5BD3 apaga_menos  Lo mismo, hasta el volumen 15; nadie salta aqui
+D 0x4000 0x4004 cabecera  Sin "AB": no es un cartucho
+D 0x4004 0x4006 cabecera_call  Quien atiende las ordenes CALL
+F 0x4004 w1
+D 0x4006 0x4010 cabecera_resto  Ni aparatos ni programa en BASIC
+D 0x4010 0x4015 gancho  Lo que se pone en H.TIMI: `rst 30h` a 0x49DD de esta ranura (el instalador escribe aqui la ranura) y `ret`
+D 0x4015 0x401A gancho_viejo  Los cinco bytes que habia en H.TIMI, para seguir la cadena
+D 0x4048 0x4069 ordenes_call  Las cuatro ordenes: largo, letras y rutina
+D 0x41B6 0x41B9 letras_viejas  Lo que habia en CGPNT
+D 0x41B9 0x49B1 letras  El juego de letras del juego: 255 dibujos de 8 bytes (el ultimo, el 255, no cabe entero)
+F 0x41B9 8
+D 0x4A76 0x4A7E letras_fm  "APRL" y "OPLL": asi se reconoce un MSX-MUSIC
+D 0x4FBE 0x4FBF lee_vuelta  Un `inc de`: a el vuelven las ordenes, porque es la direccion que se deja en la pila
+D 0x4FDC 0x502E ordenes  Las 41 ordenes de las partituras, de la 0x80 a la 0xA8
+F 0x4FDC w8
+D 0x502E 0x5032 ordenes_resto  Dos mas, que apuntan a la tabla de duraciones: ninguna partitura las usa
+F 0x502E w2
+D 0x5722 0x5727 tambores_bits  El bit de cada tambor en el registro 0x0E
+D 0x5794 0x579A psg_bits  Los bits del mezclador: tres para abrir y tres para cerrar
+D 0x59FE 0x5A1A fichas_voz  Donde esta la ficha de cada voz (14, pero solo se usan 10)
+F 0x59FE w7
+D 0x5A1A 0x5ADA notas_fm  Numero F y octava de las 96 notas del FM
+F 0x5A1A w12
+D 0x5ADA 0x5BCA notas_psg  Periodo de las 120 notas del PSG
+F 0x5ADA w12
+D 0x5BDC 0x5BE8 prepara_music_datos  Tonos y volumenes de los tambores del MSX-MUSIC: registro y valor
+D 0x5BE8 0x5BF4 prepara_audio_datos  Los del MSX-AUDIO
+D 0x5BF4 0x5C0C prepara_ops  Los seis operadores de los tambores del MSX-AUDIO: registros 0x30, 0x50, 0x70 y 0x90
+F 0x5BF4 4
+D 0x5C0C 0x5CA4 instrumentos  19 instrumentos de FM de 8 bytes, del 1 en adelante
+F 0x5C0C 8
+D 0x5CA4 0x5CE4 tambores_tabla  Los tambores: 8 del PSG y 8 del FM, 4 bytes cada uno
+F 0x5CA4 4
+D 0x5CE4 0x5CF4 duraciones  Las duraciones de 0xE1 a 0xF0
+D 0x5CF4 0x5D28 sonidos  Los 26 sonidos: el 0, silencio; 1 a 8, musicas; 9 a 15, huecos que apuntan al 16; 16 a 25, ruidos
+F 0x5CF4 w8
+D 0x5D28 0x5D4D vibratos  Donde empiezan los tres vibratos, y sus pasos
+F 0x5D28 w3,37
+D 0x5D4D 0x5D6B envolventes  Donde empieza cada una de las 15 envolventes
+F 0x5D4D w8
+D 0x5D6B 0x5F00 envolventes_datos  Sus volumenes, cuadro a cuadro
+D 0x5F00 0x5F17 son_0  Sonido 0: silencio
+D 0x5F17 0x6074 son_1  Musica 1: el titulo
+D 0x6074 0x6336 son_2  Musica 2: el pueblo
+D 0x6336 0x64F1 son_3  Musica 3: el campo
+D 0x64F1 0x6739 son_4  Musica 4: las cuevas
+D 0x6739 0x6832 son_5  Musica 5: el castillo
+D 0x6832 0x6CF4 son_6  Musica 6: las peleas
+D 0x6CF4 0x6EFD son_7  Musica 7: el final
+D 0x6EFD 0x71D2 son_8  Musica 8: Nesty Ruba
+D 0x71D2 0x7200 son_16  Ruido 16: el golpe al monstruo
+D 0x7200 0x722C son_23  Ruido 23: el golpe al heroe
+D 0x722C 0x7266 son_17  Ruido 17: un hechizo
+D 0x7266 0x7293 son_18  Ruido 18: un cofre o un pebetero
+D 0x7293 0x72D4 son_19  Ruido 19: una puerta
+D 0x72D4 0x72F9 son_20  Ruido 20: un fallo
+D 0x72F9 0x7320 son_21  Ruido 21: huir
+D 0x7320 0x7348 son_22  Ruido 22: caerse
+D 0x7348 0x7370 son_24  Ruido 24: ataca el heroe
+D 0x7370 0x7398 son_25  Ruido 25: ataca el monstruo
+C 0x401A donde va el BASIC en la linea
+C 0x401B la tabla de nombres
+C 0x401E cuantas letras tiene el que toca
+C 0x4021 0: se acabaron
+C 0x4024 con acarreo, el BASIC da "Syntax error"
+C 0x4027 para saltarselo: sus letras y dos bytes de direccion
+C 0x402B PROCNM
+C 0x4030 call_igual: Hasta que se acaben sus letras
+C 0x4038 la ficha siguiente
+C 0x403D call_letra: Una letra
+C 0x4041 su rutina va a la pila, y el `ret` salta a ella
+C 0x406A hace falta el parentesis
+C 0x406C error_sintaxis: "Syntax error" del BASIC
+C 0x406F GETBYT: un numero de 0 a 255
+C 0x4073 0xFCC0 EXPTBL: la ranura de la BIOS
+C 0x4077 CALSLT: a la ROM del BASIC
+C 0x407A el numero del sonido
+C 0x407D hay segundo numero
+C 0x4085 0xFCC0 EXPTBL: la ranura de la BIOS
+C 0x4089 CALSLT: a la ROM del BASIC
+C 0x408D calla la musica
+C 0x4091 pasa el parentesis
+C 0x4094 y toca la nueva
+C 0x409E 0xFCC0 EXPTBL: la ranura de la BIOS
+C 0x40A2 CALSLT: a la ROM del BASIC
+C 0x40A7 calla_todo: Las diez voces paradas y los chips callados
+C 0x40B0 psgint_busca: Sin numero, busca los chips
+C 0x40B2 GETBYT
+C 0x40B7 0xFCC0 EXPTBL: la ranura de la BIOS
+C 0x40BB CALSLT: a la ROM del BASIC
+C 0x40C0 0: solo PSG
+C 0x40C1 psgint_prepara: Lo deja a punto
+C 0x40C3 1: busca los chips
+C 0x40C4 psgint_mira: Que chip hay
+C 0x40C6 otro numero: sin tambores de FM
+C 0x40C8 psgint_mira: Que chip hay
+C 0x40CD busca_chips: MSX-AUDIO o, si no, MSX-MUSIC; con acarreo, ninguno
+C 0x40D0 prepara: Apunta que chip hay y lo deja en su sitio
+C 0x40D3 si ya esta el gancho, no se pone otra vez
+C 0x40D8 pon_gancho: Guarda el que hubiera y pone el nuestro
+C 0x40E1 0xFD9F H.TIMI
+C 0x40E4 cinco bytes
+C 0x40EB gancho_mira: Uno
+C 0x40F1 0xFD9F H.TIMI
+C 0x40FF 0xFD9F H.TIMI
+C 0x4102 sin interrupciones mientras se escribe
+C 0x410D 0xFD9F H.TIMI
+C 0x4114 y calla todo
+C 0x411A error_sintaxis: "Syntax error" del BASIC
+C 0x411E GETBYT
+C 0x4122 0xFCC0 EXPTBL: la ranura de la BIOS
+C 0x4126 CALSLT: a la ROM del BASIC
+C 0x4129 de 0 a 3 van juntos
+C 0x412B mgsnd_apaga: 4: se va apagando
+C 0x412F sonido_elige: 0 pausa, 1 sigue, 2 borra el aviso, y lo demas lo lee
+C 0x4135 el 3 pide una variable
+C 0x4137 mgsnd_fin: Pasa el parentesis
+C 0x413C mgsnd_fin: Pasa el parentesis
+C 0x4141 SUBFLG a cero: se admiten matrices
+C 0x4144 PTRGET: donde esta la variable
+C 0x4148 0xFCC0 EXPTBL: la ranura de la BIOS
+C 0x414C CALSLT: a la ROM del BASIC
+C 0x4150 le deja el aviso del sonido
+C 0x415A mgsnd_quita: 5: fuera el gancho y a callar
+C 0x415C lee a que ritmo
+C 0x4162 funde: Fundido de B voces desde la 0, con rapidez A, hasta C; con el bit 7, hacia arriba
+C 0x416B mgsnd_pon: 6: el gancho otra vez
+C 0x416E gancho_puesto: Cero si H.TIMI ya es el nuestro
+C 0x4173 quita_gancho: Repone el que hubiera
+C 0x417B mgsnd_letras: 7: las letras propias
+C 0x417E gancho_puesto: Cero si H.TIMI ya es el nuestro
+C 0x4183 pon_gancho: Guarda el que hubiera y pone el nuestro
+C 0x418C mgsnd_letras_no: 8 o mas: las de la BIOS
+C 0x418E CGPNT: ranura y direccion de las letras de la BIOS
+C 0x4191 se guarda lo que habia
+C 0x419C las de este motor
+C 0x419F y su ranura
+C 0x41A2 0xF91F CGPNT: las letras de la BIOS
+C 0x41AB 0xF91F CGPNT: las letras de la BIOS
+C 0x49B4 lee_ritmo_no: Con acarreo si falta algo
+C 0x49B7 GETBYT
+C 0x49BB 0xFCC0 EXPTBL: la ranura de la BIOS
+C 0x49BF CALSLT: a la ROM del BASIC
+C 0x49C3 falta el segundo
+C 0x49C5 lee_ritmo_no: Con acarreo si falta algo
+C 0x49C9 GETBYT
+C 0x49CD 0xFCC0 EXPTBL: la ranura de la BIOS
+C 0x49D1 CALSLT: a la ROM del BASIC
+C 0x49D7 siete puntos menos
+C 0x49DD cuadro: Las diez voces y, al final, lo que haya cambiado a los chips
+C 0x49E0 y sigue la cadena que hubiera
+C 0x49E4 mira_audio: ¿Hay BIOS ampliada con MSX-AUDIO?
+C 0x49E7 busca_music: Un MSX-MUSIC
+C 0x49EA con MSX-AUDIO
+C 0x49ED mira_opll: Busca "OPLL" en 401C de cada ranura y luego "APRL" en 4018
+C 0x49F0 busca_psg: Solo el PSG
+C 0x49F3 con MSX-MUSIC
+C 0x49F9 las ocho letras, para el de dentro del ordenador
+C 0x4A02 mira_ranuras: Las cuatro ranuras y sus subranuras
+C 0x4A09 solo las cuatro ultimas, para un cartucho
+C 0x4A12 mira_ranuras: Las cuatro ranuras y sus subranuras
+C 0x4A18 en un cartucho hay que abrirle los puertos
+C 0x4A1D WRSLT
+C 0x4A2B esta ampliada
+C 0x4A33 mira_otra: La siguiente
+C 0x4A35 F000SSPP: ampliada, subranura 0
+C 0x4A3D subranura 1
+C 0x4A44 subranura 2
+C 0x4A4B subranura 3
+C 0x4A56 mira_ranura: Una
+C 0x4A61 RDSLT
+C 0x4A65 +0x00 que suena
+C 0x4A68 compara_fin: Cero si son iguales
+C 0x4A6E compara_letra: Una
+C 0x4A7E 0xFB20 HOKVLD: si hay BIOS ampliada
+C 0x4A84 sin BIOS ampliada, no
+C 0x4A85 0xFD9A H.KEYI
+C 0x4A88 los ganchos, a `ret` mientras tanto
+C 0x4A8E 0xFD9A H.KEYI
+C 0x4A91 0xFD9F H.TIMI
+C 0x4A9A la direccion de la pila
+C 0x4A9C en que ventana cae
+C 0x4AA3 RSLREG
+C 0x4AA7 audio_ranura2: La primaria
+C 0x4AAC audio_ranura: Que ranura hay en ella
+C 0x4AAE la ranura de la ventana
+C 0x4ABA bit 7: ampliada
+C 0x4AC0 la copia del registro de subranuras
+C 0x4AC2 audio_llama: Aparato 0x0A, funcion 0: deja una lista en la pila
+C 0x4AC7 audio_sub: Y la secundaria
+C 0x4AD3 dispositivo MSX-AUDIO
+C 0x4ADB ¿ha escrito algo?
+C 0x4AE0 los ganchos, como estaban
+C 0x4AE1 0xFD9A H.KEYI
+C 0x4AE5 0xFD9F H.TIMI
+C 0x4AE8 con acarreo si no ha escrito nada
+C 0x4AEA avisos del motor
+C 0x4AF0 a los chips lo del cuadro anterior
+C 0x4AF3 ya dentro
+C 0x4AF5 bit 0: todas las voces como repetidas, siguen por donde iban
+C 0x4AF7 cuadro_voces: En pausa, o si suena la voz 9, solo ella
+C 0x4AFA ya no: piden pausa
+C 0x4AFE pon_sonido: Reparte las voces del sonido A
+C 0x4B01 0x7D67 mas avisos de la primera voz
+C 0x4B04 0x26 bytes por ficha
+C 0x4B07 las diez voces
+C 0x4B0B a la ficha siguiente
+C 0x4B0F cuadro_voces: En pausa, o si suena la voz 9, solo ella
+C 0x4B13 0x7EB1 la voz 9, la que calla a las demas
+C 0x4B17 voz: Una voz, si esta en marcha
+C 0x4B1B cuadro_sola: Solo la voz 9
+C 0x4B1D 0x7EB1 la voz 9, la que calla a las demas
+C 0x4B21 cuadro_sola: Solo la voz 9
+C 0x4B23 las nueve primeras
+C 0x4B25 0x7D5B la primera voz
+C 0x4B29 +0x00 que suena
+C 0x4B2D voz_siguiente: La ficha siguiente, 0x26 bytes mas alla
+C 0x4B31 +0x0B avisos de la voz
+C 0x4B34 +0x0C mas avisos
+C 0x4B37 el otro juego de registros: D que suena, E y C marcas
+C 0x4B38 +0x05 lo deprisa que va
+C 0x4B3B velocidad 0: una cuenta por cuadro
+C 0x4B3C voz_avanza: Un tiempo mas de la nota
+C 0x4B3E +0x0F cuenta del tiempo
+C 0x4B41 la cuenta se pasa de 255: avanza la nota
+C 0x4B44 voz_volumen: Con envolvente o el volumen tal cual
+C 0x4B46 +0x0D cuadros que lleva la nota
+C 0x4B49 al otro juego de registros: los avisos
+C 0x4B4A ya cortada
+C 0x4B4D voz_tiempo: Al acabar la nota, la orden siguiente
+C 0x4B4F el corte: positivo, tiempos antes del final
+C 0x4B53 voz_tiempo: Al acabar la nota, la orden siguiente
+C 0x4B55 voz_corte: Negativo: tiempos desde el principio
+C 0x4B59 voz_suelta: Suelta la nota
+C 0x4B5B +0x0E cuadros de la nota
+C 0x4B5E voz_tiempo: Al acabar la nota, la orden siguiente
+C 0x4B60 voz_suelta: Suelta la nota
+C 0x4B66 voz_suelta: Suelta la nota
+C 0x4B68 voz_tiempo: Al acabar la nota, la orden siguiente
+C 0x4B6A cambia de registros
+C 0x4B6B ya no: nota soltada
+C 0x4B6D +0x0B avisos de la voz
+C 0x4B70 cambia de registros
+C 0x4B72 +0x0D cuadros que lleva la nota
+C 0x4B76 +0x0E cuadros de la nota
+C 0x4B79 lee: La orden siguiente
+C 0x4B7C +0x02 envolvente
+C 0x4B7F x2
+C 0x4B80 voz_envolvente: Con envolvente
+C 0x4B83 +0x01 volumen
+C 0x4B86 0x7D5A volumen de esta voz
+C 0x4B8C envolvente: El volumen de este cuadro
+C 0x4B8F al otro juego de registros: los avisos
+C 0x4B93 portamento: el periodo se acerca al de la nota
+C 0x4B96 +0x03 temblor
+C 0x4B99 el numero de temblor, sin los dos bits altos
+C 0x4B9B x2
+C 0x4B9C vibrato: Lo que se suma al periodo este cuadro
+C 0x4B9F al otro juego de registros: los avisos
+C 0x4BA0 ¿suena ruido?
+C 0x4BA3 ruido_cambia: El ruido cambia por cuadro
+C 0x4BA6 al otro juego de registros: los avisos
+C 0x4BA7 ¿desliza?
+C 0x4BAA desliza: Pasa de una nota a otra: de semitono en semitono, o por fracciones
+C 0x4BAD voz_chip: El tono y el volumen de la voz, al canal que le toca
+C 0x4BB0 cambia de registros
+C 0x4BB1 ¿va bajando el volumen?
+C 0x4BB3 ¿va bajando el volumen?
+C 0x4BB6 +0x18 lo deprisa que cambia el volumen
+C 0x4BB9 +0x19 cuenta del volumen
+C 0x4BBC cuando se pasa de 255, un punto menos
+C 0x4BBF voz_guarda: Guarda sus marcas
+C 0x4BC1 +0x01 volumen
+C 0x4BC4 +0x1A hasta que volumen
+C 0x4BC7 voz_baja: Un punto menos
+C 0x4BCA ha llegado al volumen
+C 0x4BCC voz_guarda: Guarda sus marcas
+C 0x4BCF ya no: ha llegado al volumen
+C 0x4BD1 +0x01 volumen
+C 0x4BDB +0x01 volumen
+C 0x4BDE +0x0B avisos de la voz
+C 0x4BE1 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x4BE4 ya no hay notas nuevas
+C 0x4BE6 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x4BE9 0x26 bytes por ficha
+C 0x4BEF voz: Una voz, si esta en marcha
+C 0x4BF2 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x4BF5 ¿hay un fundido de todas las voces?
+C 0x4BF9 7D0F cuenta y 7D10 volumen al que va; 7D0E, la rapidez
+C 0x4BFD 0x7D0E cada cuantos cuadros baja el volumen general
+C 0x4C01 0x7D0F cuenta del volumen general
+C 0x4C06 0x7D11 volumen general
+C 0x4C0C bit 4: hacia arriba
+C 0x4C11 0x7D11 volumen general
+C 0x4C17 ha llegado: deja de fundir
+C 0x4C1C hacia abajo
+C 0x4C1D 0x7D11 volumen general
+C 0x4C20 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x4C23 ya se puede volver a entrar
+C 0x4C25 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x4C28 sin FM, solo el PSG
+C 0x4C29 psg: Los once registros del PSG, siempre
+C 0x4C2F ¿MSX-AUDIO o MSX-MUSIC?
+C 0x4C31 music: El instrumento propio, si ha cambiado
+C 0x4C34 MSX-AUDIO, por los puertos 0xC0 y 0xC1
+C 0x4C39 0x7D12 tonos de FM, byte bajo
+C 0x4C3D cambia de registros
+C 0x4C44 seis canales y tambores, o nueve
+C 0x4C46 sin tambores
+C 0x4C4C cambia de registros
+C 0x4C4D +0x1B cuanto se acerca el tono
+C 0x4C53 x2
+C 0x4C54 x4
+C 0x4C55 8 bytes por instrumento
+C 0x4C5C ¿es el que ya tiene?
+C 0x4C5F audio_volumen: El volumen, en el nivel de la portadora
+C 0x4C62 +0x24 instrumento ya puesto
+C 0x4C66 registros 0x20: multiplicador
+C 0x4C68 registro del MSX-AUDIO
+C 0x4C6A +0x00 que suena
+C 0x4C6D su valor
+C 0x4C6F una espera
+C 0x4C77 registro del MSX-AUDIO
+C 0x4C79 +0x01 volumen
+C 0x4C7C su valor
+C 0x4C7E espera_corta: Solo la llamada y el `ret`
+C 0x4C88 registros 0x40: nivel
+C 0x4C8B registro del MSX-AUDIO
+C 0x4C8D +0x02 envolvente
+C 0x4C90 su valor
+C 0x4C92 espera_chip: Una espera entre escrituras al chip
+C 0x4C98 registros 0x60: ataque y caida
+C 0x4C9A registro del MSX-AUDIO
+C 0x4C9C +0x04 cuanto se transporta
+C 0x4C9F su valor
+C 0x4CA1 espera_chip: Una espera entre escrituras al chip
+C 0x4CA9 registro del MSX-AUDIO
+C 0x4CAB +0x05 lo deprisa que va
+C 0x4CAE su valor
+C 0x4CB0 espera_chip: Una espera entre escrituras al chip
+C 0x4CB4 registros 0x80: sostenido
+C 0x4CB8 registro del MSX-AUDIO
+C 0x4CBA +0x06 su voz
+C 0x4CBD su valor
+C 0x4CBF si la nota se sostiene, caida lenta
+C 0x4CC3 +0x07 la partitura, byte bajo
+C 0x4CC6 audio_rel: La caida de la portadora
+C 0x4CD3 registro del MSX-AUDIO
+C 0x4CD6 su valor
+C 0x4CD8 +0x03 temblor
+C 0x4CDB x2
+C 0x4CE6 registro 0xC0: realimentacion
+C 0x4CE8 registro del MSX-AUDIO
+C 0x4CEB su valor
+C 0x4CED tiempo
+C 0x4CF0 +0x09 instrumento de FM
+C 0x4CF4 audio_nivel: De 4 bits a los 6 del chip
+C 0x4CF6 cambia de registros
+C 0x4CF8 audio_otro: El canal siguiente
+C 0x4CFB cambia de registros
+C 0x4CFC +0x12 la duracion de antes
+C 0x4D05 registro del MSX-AUDIO
+C 0x4D07 +0x12 la duracion de antes
+C 0x4D0A x2
+C 0x4D0B x4
+C 0x4D0E audio_suma: Con la escala del instrumento
+C 0x4D13 +0x03 temblor
+C 0x4D19 su valor
+C 0x4D1B en paralelo, tambien el otro operador
+C 0x4D1F audio_tono: El tono
+C 0x4D22 +0x02 envolvente
+C 0x4D2C registro del MSX-AUDIO
+C 0x4D2F su valor
+C 0x4D33 tiempo
+C 0x4D35 +0x00 que suena
+C 0x4D38 +0x09 instrumento de FM
+C 0x4D3B x2
+C 0x4D3E audio_tecla: Registros 0xB0: tono alto y tecla
+C 0x4D42 cambia de registros
+C 0x4D47 cambia de registros
+C 0x4D48 audio_tecla: Registros 0xB0: tono alto y tecla
+C 0x4D4C registros 0xA0: tono, bajo
+C 0x4D4E registro del MSX-AUDIO
+C 0x4D51 su valor
+C 0x4D53 tiempo
+C 0x4D55 tiempo
+C 0x4D5A cambia de registros
+C 0x4D5C audio_otro: El canal siguiente
+C 0x4D5F cambia de registros
+C 0x4D63 registro del MSX-AUDIO
+C 0x4D68 audio_sigue: Sin volver a pulsar
+C 0x4D6B primero suelta la tecla
+C 0x4D6D su valor
+C 0x4D71 +0x07 la partitura, byte bajo
+C 0x4D74 audio_pulsa: Y la vuelve a pulsar
+C 0x4D7E cambia de registros
+C 0x4D80 su valor
+C 0x4D82 cambia de registros
+C 0x4D88 espera_corta: Solo la llamada y el `ret`
+C 0x4D8B tiempo
+C 0x4D8D no hace nada: pierde tiempo
+C 0x4D8F registro del MSX-AUDIO
+C 0x4D92 su valor
+C 0x4D94 tiempo
+C 0x4D95 cambia de registros
+C 0x4D96 audio_otro: El canal siguiente
+C 0x4D99 su valor
+C 0x4D9D cambia de registros
+C 0x4DA4 audio_tambores: Suelta los tambores que vuelven a sonar y los pulsa
+C 0x4DA7 cambia de registros
+C 0x4DAB los operadores van de tres en tres, con huecos
+C 0x4DAD audio_hueco: El hueco
+C 0x4DB2 audio_canal: Un canal del MSX-AUDIO
+C 0x4DB5 audio_canal: Un canal del MSX-AUDIO
+C 0x4DBA audio_canal: Un canal del MSX-AUDIO
+C 0x4DBF audio_canal: Un canal del MSX-AUDIO
+C 0x4DC2 registro 0xBD: los tambores
+C 0x4DC5 registro del MSX-AUDIO
+C 0x4DCD su valor
+C 0x4DD3 audio_vol_tambores: Sus volumenes
+C 0x4DD8 espera_corta: Solo la llamada y el `ret`
+C 0x4DDB tiempo
+C 0x4DDC su valor
+C 0x4DE1 psg: Los once registros del PSG, siempre
+C 0x4DEF audio_tambor2: El siguiente
+C 0x4DF4 registro del MSX-AUDIO
+C 0x4DF7 x2
+C 0x4DF8 x4
+C 0x4DFD audio_nivel1: El del bajo
+C 0x4E01 su valor
+C 0x4E07 audio_nivel2: Los otros, en la mitad alta
+C 0x4E0A x2
+C 0x4E0B x4
+C 0x4E0C audio_nivel3: A 6 bits
+C 0x4E15 audio_manda: Al chip
+C 0x4E1B registro del MSX-AUDIO
+C 0x4E1D su valor
+C 0x4E1E su valor
+C 0x4E20 se apunta
+C 0x4E25 audio_tambor: Un nivel
+C 0x4E27 psg: Los once registros del PSG, siempre
+C 0x4E2A 0x7D56 instrumento propio
+C 0x4E2F music_canales: Seis canales o nueve
+C 0x4E37 x2
+C 0x4E38 x4
+C 0x4E39 x8
+C 0x4E3B registros 0 a 7
+C 0x4E3F registro del MSX-MUSIC
+C 0x4E41 el valor
+C 0x4E42 su valor
+C 0x4E45 el siguiente
+C 0x4E48 tiempo
+C 0x4E4A tiempo
+C 0x4E4C music_byte: Un byte
+C 0x4E4E 0x7D12 tonos de FM, byte bajo
+C 0x4E51 0x7D1B tonos de FM, byte alto
+C 0x4E54 0x7D24 volumen e instrumento de FM
+C 0x4E57 cambia de registros
+C 0x4E64 music_canal: Un canal: registro 0x30, instrumento y volumen
+C 0x4E6B cambia de registros
+C 0x4E6C registro del MSX-MUSIC
+C 0x4E70 music_nota: Con nota: instrumento, volumen y tono
+C 0x4E72 sin nota: volumen a cero
+C 0x4E74 su valor
+C 0x4E7A cambia de registros
+C 0x4E7C music_otro: El canal siguiente
+C 0x4E80 registros 0x20: suelta la tecla
+C 0x4E82 registro del MSX-MUSIC
+C 0x4E85 su valor
+C 0x4E87 tiempo
+C 0x4E88 tiempo
+C 0x4E89 music_otro: El canal siguiente
+C 0x4E8E cambia de registros
+C 0x4E92 music_canal: Un canal: registro 0x30, instrumento y volumen
+C 0x4E94 music_tambores: Registro 0x0E: los tambores
+C 0x4E98 su valor
+C 0x4E9C cambia de registros
+C 0x4E9E music_tono: Registro 0x10: tono, bajo
+C 0x4EA1 bit 6: hay que volver a pulsar
+C 0x4EA7 cambia de registros
+C 0x4EA8 registro del MSX-MUSIC
+C 0x4EAB music_pulsa: Registro 0x20
+C 0x4EAF su valor
+C 0x4EB3 espera_chip: Una espera entre escrituras al chip
+C 0x4EB6 no hace nada: pierde tiempo
+C 0x4EB8 tiempo
+C 0x4EB9 su valor
+C 0x4EBD cambia de registros
+C 0x4EC0 cambia de registros
+C 0x4EC2 music_salta: No ha cambiado el tono alto
+C 0x4EC5 cambia de registros
+C 0x4EC9 cambia de registros
+C 0x4ECA registro del MSX-MUSIC
+C 0x4ECD su valor
+C 0x4ED1 cambia de registros
+C 0x4ED7 music_canal: Un canal: registro 0x30, instrumento y volumen
+C 0x4EDC registro del MSX-MUSIC
+C 0x4EE1 su valor
+C 0x4EE8 music_vol_tambores: Sus volumenes
+C 0x4EED no hace nada: pierde tiempo
+C 0x4EEF no hace nada: pierde tiempo
+C 0x4EF1 su valor
+C 0x4EF4 psg: Los once registros del PSG, siempre
+C 0x4F01 music_tambor2: El siguiente
+C 0x4F05 registro del MSX-MUSIC
+C 0x4F08 su valor
+C 0x4F0E music_tambor: Registros 0x36 a 0x38
+C 0x4F10 0x7D03 registros del PSG
+C 0x4F15 WRTPSG
+C 0x4F1C psg_registro: Uno, con la BIOS
+C 0x4F20 no hace nada: pierde tiempo
+C 0x4F25 +0x20 paso del deslizamiento
+C 0x4F2A desliza_fraccion: Suma o resta una parte del periodo
+C 0x4F2D 0x40 en adelante: semitonos por cuadro
+C 0x4F30 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x4F33 nota nueva: de ella parte
+C 0x4F35 desliza_semitonos: La siguiente nota
+C 0x4F37 +0x13 la nota
+C 0x4F3B desliza_parte: La nota de partida
+C 0x4F3D +0x04 cuanto se transporta
+C 0x4F40 +0x1B cuanto se acerca el tono
+C 0x4F44 +0x1B cuanto se acerca el tono
+C 0x4F49 al otro juego de registros: los avisos
+C 0x4F4A ¿desliza hacia arriba?
+C 0x4F4D hacia arriba o hacia abajo
+C 0x4F50 desliza_mira: ¿Se sale de la tabla?
+C 0x4F53 desliza_calla: Callada
+C 0x4F55 +0x09 instrumento de FM
+C 0x4F5A desliza_psg: PSG: 120
+C 0x4F5C FM: 96 notas
+C 0x4F61 desliza_tono: Su periodo
+C 0x4F68 desliza_fin: Fuera de la tabla
+C 0x4F6A +0x1B cuanto se acerca el tono
+C 0x4F6D x2
+C 0x4F75 +0x16 periodo, byte bajo
+C 0x4F78 +0x17 periodo, byte alto
+C 0x4F7D +0x1B cuanto se acerca el tono
+C 0x4F80 +0x16 periodo, byte bajo
+C 0x4F83 +0x17 periodo, byte alto
+C 0x4F87 +0x16 periodo, byte bajo
+C 0x4F8A +0x17 periodo, byte alto
+C 0x4F94 desliza_divide: Dividido por dos tantas veces
+C 0x4F97 al otro juego de registros: los avisos
+C 0x4F98 ¿desliza hacia arriba?
+C 0x4F9B desliza_resta: Mas agudo en el PSG
+C 0x4FA1 desliza_guarda: Lo apunta
+C 0x4FA3 desliza_tope: Sin pasar de cero
+C 0x4FA9 desliza_guarda: Lo apunta
+C 0x4FAE +0x16 periodo, byte bajo
+C 0x4FB1 +0x17 periodo, byte alto
+C 0x4FB5 +0x07 la partitura, byte bajo
+C 0x4FB8 +0x08 la partitura, byte alto
+C 0x4FBB lee_byte: Menos de 0x80, nota; de 0x80 a 0xBF, orden; de 0xC0 a 0xDF, tambor; de 0xE0 en adelante, sigue la misma nota
+C 0x4FC1 nota: Una nota: su periodo y lo que dura
+C 0x4FC6 nota_tambor: 0xC0 a 0xDF: un tambor
+C 0x4FCA la orden vuelve a 4FBE
+C 0x4FD3 x2
+C 0x4FDA el parametro
+C 0x5033 al parametro
+C 0x503C o_repite2: La cuenta de fuera
+C 0x503E +0x10 repeticion de dentro
+C 0x5042 o_salta: 0x80: sigue en otra direccion
+C 0x5047 +0x11 repeticion de fuera
+C 0x504B o_salta: 0x80: sigue en otra direccion
+C 0x5050 +0x14 que sonido es
+C 0x5053 0x7D00 aviso del sonido, para el BASIC
+C 0x5056 +0x00 que suena
+C 0x505C cambia de registros
+C 0x505D voz_siguiente: La ficha siguiente, 0x26 bytes mas alla
+C 0x5060 +0x03 temblor
+C 0x5064 +0x02 envolvente
+C 0x5069 o_portamento_no: Con 0, ya no
+C 0x506B el paso
+C 0x5072 +0x13 la nota
+C 0x507E o_sin_transporte: 0x80: ninguno
+C 0x5080 +0x04 cuanto se transporta
+C 0x5083 +0x04 cuanto se transporta
+C 0x5087 +0x04 cuanto se transporta
+C 0x5091 al parametro
+C 0x5095 +0x1C tono de llegada, byte bajo
+C 0x509A o_ruido_pon: De 0 a 31
+C 0x509C +0x1D tono de llegada, byte alto, o el ruido
+C 0x50A1 +0x1D tono de llegada, byte alto, o el ruido
+C 0x50A5 +0x00 que suena
+C 0x50A9 +0x01 volumen
+C 0x50AD o_volumen_mas: Hasta 15
+C 0x50B1 o_volumen_pon: 0x87: el volumen tal cual
+C 0x50B3 +0x01 volumen
+C 0x50BB o_volumen_pon: 0x87: el volumen tal cual
+C 0x50BF +0x01 volumen
+C 0x50C3 +0x14 que sonido es
+C 0x50C7 pide: Toca el sonido A sin tocar los registros de quien llama
+C 0x50CC +0x14 que sonido es
+C 0x50D0 o_deja: Sale sin tocar mas esta voz
+C 0x50D3 0x7D00 aviso del sonido, para el BASIC
+C 0x50D9 +0x10 repeticion de dentro
+C 0x50DD al parametro
+C 0x50E0 al parametro
+C 0x50E5 +0x04 cuanto se transporta
+C 0x50E8 +0x04 cuanto se transporta
+C 0x50EC +0x0B avisos de la voz
+C 0x50EF ya no: repetida, no suena
+C 0x50F1 bit 7 del dato: en vez de bajar, sube
+C 0x50FB +0x1A hasta que volumen
+C 0x50FE al parametro
+C 0x5100 +0x18 lo deprisa que cambia el volumen
+C 0x5103 +0x19 cuenta del volumen
+C 0x5109 o_baja_marca: Con paso 0, ya no
+C 0x510D +0x0B avisos de la voz
+C 0x5111 +0x0B avisos de la voz
+C 0x5117 o_desliza_paso: El paso; con 0, no desliza
+C 0x5120 o_desliza_no: Ya no
+C 0x5122 +0x20 paso del deslizamiento
+C 0x5125 +0x0B avisos de la voz
+C 0x512B o_desliza_guarda: Lo apunta
+C 0x5131 o_salta: 0x80: sigue en otra direccion
+C 0x513A o_salta: 0x80: sigue en otra direccion
+C 0x513F 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x5144 o_salta: 0x80: sigue en otra direccion
+C 0x5149 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x514E o_salta: 0x80: sigue en otra direccion
+C 0x5153 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x5156 MSX-AUDIO
+C 0x5158 o_salta: 0x80: sigue en otra direccion
+C 0x515D +0x05 lo deprisa que va
+C 0x5161 +0x00 que suena
+C 0x5166 +0x00 que suena
+C 0x516B +0x06 su voz
+C 0x516F +0x15 cuando se corta
+C 0x5173 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x5176 0xFF lo quita
+C 0x5178 o_funde_pon: Volumen de llegada, sentido y rapidez
+C 0x517A ya no: hay fundido
+C 0x517E 0x7D11 volumen general
+C 0x5184 0x7D66 los avisos de la primera voz
+C 0x5187 nueve octavos
+C 0x5191 al parametro
+C 0x5196 0x7D10 volumen general al que va
+C 0x51A4 0x7D0F cuenta del volumen general
+C 0x51A7 al parametro
+C 0x51A9 0x7D0E cada cuantos cuadros baja el volumen general
+C 0x51AC al parametro
+C 0x51B2 y desde que volumen, si no es negativo
+C 0x51B7 cuantas voces (mitad baja) y desde cual (mitad alta)
+C 0x51CE 0x26 bytes por ficha
+C 0x51D1 cada una, marcada
+C 0x51DA +0x21 desafina
+C 0x51DD +0x21 desafina
+C 0x51E2 o_doble_pon: Donde estan sus cuatro bytes
+C 0x51E9 la otra voz, la que dobla a esta
+C 0x51F7 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x51FA hay FM
+C 0x51FC sin FM no hay nada que hacer
+C 0x51FF o_modo_seis: De vuelta a seis canales y tambores
+C 0x5201 sin tambores
+C 0x5204 sin tambores
+C 0x520A los tres instrumentos de esos canales, por mandar
+C 0x520D 0x7D34 tambores de antes
+C 0x5210 0x7D35 lo ultimo mandado a los chips
+C 0x5213 MSX-AUDIO
+C 0x5222 sus tres teclas sueltas
+C 0x5231 otra vez los tonos de los tambores
+C 0x523B 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x523E hay FM
+C 0x5240 o_instrumento_fin: Sin FM no se toca
+C 0x5242 +0x09 instrumento de FM
+C 0x5246 +0x0A octava o tambor
+C 0x524A 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x524E o_no_salta: Ninguno
+C 0x5255 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x5259 o_salta_una: Un byte mas
+C 0x525C o_no_salta: Ninguno
+C 0x525E +0x06 su voz
+C 0x5261 si es su voz
+C 0x5266 si no, mira otra
+C 0x5267 +0x06 su voz
+C 0x526B o_salta: 0x80: sigue en otra direccion
+C 0x5270 +0x13 la nota
+C 0x5273 nota_pon: La apunta
+C 0x5278 nota_misma: 0xE0 en adelante: la misma nota, otra vez
+C 0x527B cuatro bytes cada uno
+C 0x527D nota_misma: 0xE0 en adelante: la misma nota, otra vez
+C 0x527F x2
+C 0x5280 x4
+C 0x5284 +0x09 instrumento de FM
+C 0x5288 tambor_psg: En el PSG: envolvente, deslizado y ruido
+C 0x528A con FM
+C 0x5295 +0x02 envolvente
+C 0x52A0 +0x1D tono de llegada, byte alto, o el ruido
+C 0x52A3 +0x0A octava o tambor
+C 0x52AD +0x00 que suena
+C 0x52B3 +0x00 que suena
+C 0x52B6 ¿desliza?
+C 0x52BE tambor_vibra: Su vibrato
+C 0x52C2 o_desliza: 0x94: desliza el tono
+C 0x52C7 +0x03 temblor
+C 0x52CE +0x13 la nota
+C 0x52D3 +0x13 la nota
+C 0x52D6 periodo: El periodo de la nota A, con su transporte y su desafinado
+C 0x52D9 +0x13 la nota
+C 0x52E5 +0x1D tono de llegada, byte alto, o el ruido
+C 0x52E8 +0x1C tono de llegada, byte bajo
+C 0x52F4 +0x17 periodo, byte alto
+C 0x52F7 +0x16 periodo, byte bajo
+C 0x52FB 0xE0: la duracion va en el byte siguiente
+C 0x52FD nota_larga: Otra duracion
+C 0x5300 si no la trae, la de costumbre
+C 0x5303 nota_empieza: La cuenta a cero, y la envolvente y el vibrato tambien si no esta ligada
+C 0x5308 nota_tabla: 0xE1 en adelante: una de las de la tabla
+C 0x530B al parametro
+C 0x530D nota_dura: La lee
+C 0x5319 +0x0E cuadros de la nota
+C 0x531C +0x12 la duracion de antes
+C 0x531F 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x5323 +0x0D cuadros que lleva la nota
+C 0x5326 +0x1F por donde va el temblor
+C 0x532A nota_nueva: Desde el principio
+C 0x5330 nota_guarda: Por donde sigue la partitura
+C 0x5332 +0x1E por donde va la envolvente
+C 0x5342 +0x08 la partitura, byte alto
+C 0x5345 +0x07 la partitura, byte bajo
+C 0x5348 cambia de registros
+C 0x5349 +0x00 que suena
+C 0x534C +0x0B avisos de la voz
+C 0x534F +0x0C mas avisos
+C 0x5352 cambia de registros
+C 0x5359 bit 3: la nota es el periodo del ruido
+C 0x535D periodo_ruido: La nota, al ruido
+C 0x535F +0x04 cuanto se transporta
+C 0x5362 x2
+C 0x5364 +0x09 instrumento de FM
+C 0x5368 periodo_psg: PSG
+C 0x536A FM: numero F y octava
+C 0x536D periodo_lee: De la tabla
+C 0x5377 +0x21 desafina
+C 0x537E periodo_desafina: El desafinado, con signo
+C 0x5388 +0x04 cuanto se transporta
+C 0x538C +0x1D tono de llegada, byte alto, o el ruido
+C 0x539B +0x1E por donde va la envolvente
+C 0x53A1 env_paso: Un paso mas
+C 0x53A4 0x80: se queda en el ultimo
+C 0x53A6 env_orden: 0x81 a 0x84: ordenes
+C 0x53AA env_suma: Mas el volumen de la voz, sin pasar de cero
+C 0x53AD orden_curva: Ordenes de las envolventes y los vibratos
+C 0x53B1 +0x1E por donde va la envolvente
+C 0x53B4 +0x01 volumen
+C 0x53B9 env_guarda: El volumen de la voz
+C 0x53BD 0x7D5A volumen de esta voz
+C 0x53C3 curva_vuelve: 0x82: al principio
+C 0x53C6 a donde
+C 0x53CB el paso nuevo
+C 0x53D2 curva_espera: 0x83: se queda hasta que se suelte la nota
+C 0x53DD curva_repite: 0x84: salta mientras no se suelte
+C 0x53E0 al otro juego de registros: los avisos
+C 0x53E1 ¿nota soltada?
+C 0x53E4 curva_suelta: Ya soltada: sigue
+C 0x53EE al otro juego de registros: los avisos
+C 0x53EF ¿nota soltada?
+C 0x53F2 curva_salta: 0x81: al punto que diga el byte siguiente
+C 0x5405 +0x1F por donde va el temblor
+C 0x540B vib_paso: Un paso mas
+C 0x5410 vib_paso: Un paso mas
+C 0x5413 orden_curva: Ordenes de las envolventes y los vibratos
+C 0x5417 +0x1F por donde va el temblor
+C 0x541A +0x03 temblor
+C 0x541D ¿desliza?
+C 0x541F bit 7: al reves
+C 0x5429 vib_pon: Lo apunta
+C 0x542D +0x16 periodo, byte bajo
+C 0x5430 +0x17 periodo, byte alto
+C 0x5436 temblor: el tono que pide
+C 0x5445 el que sale, al tope
+C 0x544A +0x16 periodo, byte bajo
+C 0x544F +0x16 periodo, byte bajo
+C 0x5452 +0x17 periodo, byte alto
+C 0x5456 +0x17 periodo, byte alto
+C 0x5459 +0x16 periodo, byte bajo
+C 0x545C ¿HL = 0?
+C 0x545E callada: no hay desde donde
+C 0x545F +0x1D tono de llegada, byte alto, o el ruido
+C 0x5462 +0x1C tono de llegada, byte bajo
+C 0x5465 +0x09 instrumento de FM
+C 0x5469 en FM se compara la octava aparte
+C 0x5470 ya esta
+C 0x5471 portamento_mas: PSG, hacia arriba
+C 0x5474 +0x20 paso del deslizamiento
+C 0x5478 portamento_menos: Sin pasarse
+C 0x547B portamento_menos: Sin pasarse
+C 0x547F +0x20 paso del deslizamiento
+C 0x548B portamento_guarda: Lo apunta
+C 0x548D portamento_guarda: Lo apunta
+C 0x548F +0x17 periodo, byte alto
+C 0x5492 +0x16 periodo, byte bajo
+C 0x549B portamento_llega: Ya: justo en la nota
+C 0x549D +0x17 periodo, byte alto
+C 0x54A0 +0x16 periodo, byte bajo
+C 0x54A6 portamento_octava: De otra octava: suma o resta y, al pasar de 256, cambia de octava
+C 0x54AE +0x20 paso del deslizamiento
+C 0x54B6 +0x16 periodo, byte bajo
+C 0x54BA +0x20 paso del deslizamiento
+C 0x54C2 +0x16 periodo, byte bajo
+C 0x54C9 +0x20 paso del deslizamiento
+C 0x54D5 +0x17 periodo, byte alto
+C 0x54E0 +0x20 paso del deslizamiento
+C 0x54E9 +0x17 periodo, byte alto
+C 0x54F1 +0x16 periodo, byte bajo
+C 0x54F5 +0x1C tono de llegada, byte bajo
+C 0x54FA ruido_tono: Negativo: sale del propio tono
+C 0x54FD +0x1D tono de llegada, byte alto, o el ruido
+C 0x5500 +0x1D tono de llegada, byte alto, o el ruido
+C 0x5504 +0x16 periodo, byte bajo
+C 0x550B +0x1D tono de llegada, byte alto, o el ruido
+C 0x5511 0x7D0A PSG, R7: mezclador
+C 0x5515 0x7D0B PSG, volumen de A
+C 0x551E 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x5522 sin FM, ya esta
+C 0x552F los nueve canales de FM
+C 0x5530 0x7D1B tonos de FM, byte alto
+C 0x5556 al otro juego de registros: los avisos
+C 0x555A bit 5: calla los demas
+C 0x555C calla_chips: Mezclador cerrado y volumenes a cero
+C 0x555F cambia de registros
+C 0x5561 ¿repetida, no suena?
+C 0x5563 cambia de registros
+C 0x5564 repetida: no suena, pero sigue
+C 0x5565 ¿esta en el fundido?
+C 0x5569 0x7D11 volumen general
+C 0x556D 0x7D5A volumen de esta voz
+C 0x5570 su volumen, menos lo que haya bajado el fundido
+C 0x5576 0x7D5A volumen de esta voz
+C 0x5579 +0x16 periodo, byte bajo
+C 0x557C +0x17 periodo, byte alto
+C 0x557F +0x06 su voz
+C 0x5582 al otro juego de registros: los avisos
+C 0x5583 ¿suena tambien en otro canal?
+C 0x5586 canal: Un canal: FM si tiene instrumento, PSG si no
+C 0x5589 +0x13 la nota
+C 0x558D callada
+C 0x558F +0x09 instrumento de FM
+C 0x5592 0x7D5A volumen de esta voz
+C 0x559F volumen propio o el de la voz
+C 0x55A0 doble_primera: La primera
+C 0x55A3 al otro juego de registros: los avisos
+C 0x55A4 y la segunda voz, igual
+C 0x55A7 +0x01 volumen
+C 0x55AD 0x7D11 volumen general
+C 0x55B7 0x7D5A volumen de esta voz
+C 0x55BB canal: Un canal: FM si tiene instrumento, PSG si no
+C 0x55C7 su volumen
+C 0x55CA 0x7D5A volumen de esta voz
+C 0x55CF +0x09 instrumento de FM
+C 0x55D7 en el PSG, la octava divide
+C 0x55DC doble_desafina: El desafinado, con signo
+C 0x55DE doble_aguda: Una octava mas grave
+C 0x55E7 doble_grave: Una octava mas aguda
+C 0x55E9 doble_desafina: El desafinado, con signo
+C 0x55F2 doble_aguda: Una octava mas grave
+C 0x55F4 doble_desafina: El desafinado, con signo
+C 0x55F9 de 16 en 16
+C 0x55FD la octava
+C 0x5605 doble_toca: La segunda
+C 0x5611 canal: Un canal: FM si tiene instrumento, PSG si no
+C 0x5615 +0x09 instrumento de FM
+C 0x5619 +0x09 instrumento de FM
+C 0x561D canal_psg: Un canal del PSG
+C 0x5622 tambores: El tambor de la voz, si suena ruido
+C 0x5625 0x7D12 tonos de FM, byte bajo
+C 0x562D sin periodo: apagado
+C 0x562F canal_fm: Tono, tecla, instrumento y volumen
+C 0x5637 tambores: El tambor de la voz, si suena ruido
+C 0x563C +0x0A octava o tambor
+C 0x563F sostenida
+C 0x5644 al otro juego de registros: los avisos
+C 0x5645 ¿nota soltada?
+C 0x5648 canal_tecla: La tecla
+C 0x564D 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x5650 nota nueva
+C 0x5652 canal_instrumento: El instrumento
+C 0x5654 nota nueva: hay que volver a pulsar
+C 0x5656 canal_instrumento: El instrumento
+C 0x565B 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x565E MSX-AUDIO
+C 0x5660 en MSX-AUDIO, su numero
+C 0x5665 +0x09 instrumento de FM
+C 0x566B canal_volumen: El volumen va al reves
+C 0x566E +0x09 instrumento de FM
+C 0x5674 canal_propio: De 16 en adelante, el propio
+C 0x567C canal_volumen: El volumen va al reves
+C 0x567E 0x7D56 instrumento propio
+C 0x5681 ¿es otro?
+C 0x5682 canal_volumen: El volumen va al reves
+C 0x5687 0x7D56 instrumento propio
+C 0x568A 0x7D5A volumen de esta voz
+C 0x5691 al otro juego de registros: los avisos
+C 0x5692 ¿suena ruido?
+C 0x5696 +0x0A octava o tambor
+C 0x569B cinco tambores; de 5 en adelante, el ruido del PSG
+C 0x569F tambor_fm: Uno de los cinco
+C 0x56A4 ¿DE = 0?
+C 0x56A6 tambor_ruido_psg: Al ruido del PSG
+C 0x56A8 0x7D5A volumen de esta voz
+C 0x56AB psg_sin_ruido: Cierra el ruido de su canal
+C 0x56B1 psg_con_ruido: Abre el ruido
+C 0x56B9 ¿DE = 0?
+C 0x56BB tambor_pulsa: Suena
+C 0x56BD tambor_quita: Lo suelta
+C 0x56C2 tambor_donde: El registro y la mitad que le toca
+C 0x56C5 el bit de ese tambor, a cero
+C 0x56D4 al otro juego de registros: los avisos
+C 0x56D5 ¿nota soltada?
+C 0x56D8 tambor_nuevo: Y si es nota nueva, se vuelve a pulsar
+C 0x56DA tambor_quita: Lo suelta
+C 0x56DD tambor_volumen: Su volumen, al reves
+C 0x56E7 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x56EA nota nueva
+C 0x56EC tambor_volumen: Su volumen, al reves
+C 0x56F5 0x7D5A volumen de esta voz
+C 0x5701 tambor_donde2: Los otros
+C 0x5706 tambor_mitad: Mitad alta o baja
+C 0x570C tambor_alta: La mitad alta
+C 0x5715 la mitad baja se queda
+C 0x5717 a la mitad alta
+C 0x5720 las dos mitades
+C 0x5727 ¿DE = 0?
+C 0x572B al otro juego de registros: los avisos
+C 0x572C ¿sin tocar el volumen?
+C 0x5730 0x7D5A volumen de esta voz
+C 0x5733 psg_tono: Con tono
+C 0x5736 0x7D5A volumen de esta voz
+C 0x573A psg_tono: Con tono
+C 0x573C al otro juego de registros: los avisos
+C 0x573D ¿sin tocar el volumen?
+C 0x5743 psg_ruido: Con ruido
+C 0x574C psg_con_ruido: Abre el ruido
+C 0x5752 0x7D0A PSG, R7: mezclador
+C 0x5756 psg_pon: Mezclador, volumen y periodo del canal
+C 0x5759 +0x1D tono de llegada, byte alto, o el ruido
+C 0x575C 0x7D09 PSG, R6: ruido
+C 0x5763 0x7D0A PSG, R7: mezclador
+C 0x5768 0x7D0B PSG, volumen de A
+C 0x576E 0x7D5A volumen de esta voz
+C 0x5771 psg_periodo: El periodo
+C 0x5773 ¿se guarda el volumen que tuviera?
+C 0x5774 ¿la nota es el ruido?
+C 0x5777 psg_periodo: El periodo
+C 0x5779 al otro juego de registros: los avisos
+C 0x577A ¿sin tocar el volumen?
+C 0x577D psg_periodo: El periodo
+C 0x5781 0x7D0A PSG, R7: mezclador
+C 0x5786 0x7D03 registros del PSG
+C 0x5789 x2
+C 0x5790 0x7D0A PSG, R7: mezclador
+C 0x579A 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x579E prepara_fin: Sin instrumento propio ni nota nueva
+C 0x57A3 sin tambores no hace falta su tono
+C 0x57AA los tonos de los tambores
+C 0x57B2 prepara_tono: Registro y valor
+C 0x57B4 los del MSX-AUDIO, 12 bytes mas alla
+C 0x57C4 espera_chip: Una espera entre escrituras al chip
+C 0x57C7 prepara_tono: Registro y valor
+C 0x57CC prepara_music: Los volumenes de los tambores del MSX-MUSIC, a cero
+C 0x57D2 registro del MSX-AUDIO
+C 0x57D5 su valor
+C 0x57E2 prepara_reg: Un registro
+C 0x57E8 prepara_op: Los operadores de los tambores del MSX-AUDIO
+C 0x57FB registro del MSX-MUSIC
+C 0x57FF su valor
+C 0x5804 espera_chip: Una espera entre escrituras al chip
+C 0x5807 prepara_vol: Uno
+C 0x5811 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x5814 MSX-AUDIO
+C 0x5828 registro del MSX-AUDIO
+C 0x582B su valor
+C 0x582D prepara_copia: Y su copia
+C 0x582F registro del MSX-MUSIC
+C 0x5832 su valor
+C 0x583A espera_corta: Solo la llamada y el `ret`
+C 0x5840 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x5843 MSX-AUDIO
+C 0x5845 prepara_fin: Sin instrumento propio ni nota nueva
+C 0x5854 registro 1 del MSX-AUDIO
+C 0x5856 registro del MSX-AUDIO
+C 0x5859 su valor
+C 0x585C 0x7D56 instrumento propio
+C 0x5860 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x5869 la primera voz
+C 0x5870 las diez
+C 0x5873 +0x00 que suena
+C 0x5878 calla_voz: Una voz
+C 0x587C 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x587F ya no: hay fundido
+C 0x5881 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x5886 0x7D11 volumen general
+C 0x588A calla_chips: Mezclador cerrado y volumenes a cero
+C 0x5891 a_los_chips: Manda solo lo que ha cambiado
+C 0x5898 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x589E lo guarda todo
+C 0x58A1 sin interrupciones mientras reparte
+C 0x58A2 pon_sonido: Reparte las voces del sonido A
+C 0x58B1 0x7D0E cada cuantos cuadros baja el volumen general
+C 0x58B5 0x7D0F cuenta del volumen general
+C 0x58B8 la primera voz
+C 0x58BD +0x00 que suena
+C 0x58C4 las que suenan
+C 0x58CB 0x26 bytes por ficha
+C 0x58D5 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x58DC funde_arriba: Hacia arriba
+C 0x58DE ya no: fundido hacia arriba
+C 0x58E1 0x7D10 volumen general al que va
+C 0x58E6 funde_pon: En marcha; si ya habia otro, desde donde iba
+C 0x58E8 fundido hacia arriba
+C 0x58EB 0x7D10 volumen general al que va
+C 0x58F1 hay fundido
+C 0x58F3 hay fundido
+C 0x58FC 0x7D11 volumen general
+C 0x5908 0x7D02 avisos del motor: 0 pedir pausa, 1 en pausa, 2 dentro, 4 y 5 fundido, 6 y 7 nota nueva
+C 0x590E pausa_pon: La apunta
+C 0x5912 sigue_sonido3: Quita la pausa
+C 0x5919 0x7D00 aviso del sonido, para el BASIC
+C 0x591D 0x7D00 aviso del sonido, para el BASIC
+C 0x5922 x2
+C 0x5926 la tabla de los sonidos
+C 0x5931 si empieza por 0, lo que sigue es codigo
+C 0x5936 x2
+C 0x5946 +0x11 repeticion de fuera
+C 0x594D +0x14 que sonido es
+C 0x5953 +0x00 que suena
+C 0x5959 las llama desde la partitura: la direccion sale de la pila
+C 0x5961 pon_voz: En que ficha va
+C 0x5964 sin FM...
+C 0x5968 pon_psg: La direccion de la version del PSG
+C 0x596C pon_cuantas: Con el bit 7 sigue siendo FM: 11 bytes por voz
+C 0x596F ...se va a la del PSG
+C 0x5978 pon_voz: En que ficha va
+C 0x597B cero voces: codigo
+C 0x597F x2
+C 0x598D un 0: esa voz se para
+C 0x5990 bit 6: esta voz no se deja quitar
+C 0x5996 +0x0C mas avisos
+C 0x599B pon_nueva: De quien es
+C 0x599D ¿ya era de este sonido?
+C 0x599E +0x14 que sonido es
+C 0x59A1 pon_nueva: De quien es
+C 0x59A3 se apunta que se repite
+C 0x59A7 pon_formato: 9 u 11 bytes
+C 0x59AA +0x14 que sonido es
+C 0x59AD 0x7D58 que chip hay: bit 7 FM, 5 MSX-AUDIO, 6 sin tambores
+C 0x59B1 pon_larga: Con instrumento y tambor
+C 0x59B4 +0x09 instrumento de FM
+C 0x59B8 +0x0A octava o tambor
+C 0x59BE pon_copia: Copia su cabecera
+C 0x59C3 pon_corta: Sin instrumento: para el PSG
+C 0x59CD +0x14 que sonido es
+C 0x59D0 para que la primera nota salga en el primer cuadro
+C 0x59D5 +0x0F cuenta del tiempo
+C 0x59D9 +0x0B avisos de la voz
+C 0x59DC +0x0D cuadros que lleva la nota
+C 0x59DF +0x15 cuando se corta
+C 0x59E2 +0x21 desafina
+C 0x59E5 +0x13 la nota
+C 0x59E8 +0x1C tono de llegada, byte bajo
+C 0x59EB +0x1D tono de llegada, byte alto, o el ruido
+C 0x59EF +0x0E cuadros de la nota
+C 0x59F2 pon_otra: La voz siguiente
+C 0x59FA pon_voz: En que ficha va
+C 0x5BCA cuantos puntos
+C 0x5BCC cada cuantos cuadros
+C 0x5BD0 funde: Fundido de B voces desde la 0, con rapidez A, hasta C; con el bit 7, hacia arriba
+C 0x5BD7 hasta donde
+C 0x5BD9 funde: Fundido de B voces desde la 0, con rapidez A, hasta C; con el bit 7, hacia arriba

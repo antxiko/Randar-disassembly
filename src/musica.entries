@@ -1,0 +1,49 @@
+0x401A   # las ordenes CALL: tabla de 0x4048 y cabecera
+0x4069   # las ordenes CALL: tabla de 0x4048 y cabecera
+0x4117   # las ordenes CALL: tabla de 0x4048 y cabecera
+0x40AD   # las ordenes CALL: tabla de 0x4048 y cabecera
+0x40A6   # las ordenes CALL: tabla de 0x4048 y cabecera
+0x49DD   # el gancho de la interrupcion (0x4010)
+0x4F20   # nadie salta aqui, pero es codigo
+0x5934   # nadie salta aqui, pero es codigo
+0x5BCA   # nadie salta aqui, pero es codigo
+0x5BD3   # nadie salta aqui, pero es codigo
+0x5032   # orden 0x80 de las partituras (tabla de 0x4FDC)
+0x5039   # orden 0x81 de las partituras (tabla de 0x4FDC)
+0x5056   # orden 0x82 de las partituras (tabla de 0x4FDC)
+0x5060   # orden 0x83 de las partituras (tabla de 0x4FDC)
+0x5068   # orden 0x84 de las partituras (tabla de 0x4FDC)
+0x5153   # orden 0x85 de las partituras (tabla de 0x4FDC)
+0x5050   # orden 0x86 de las partituras (tabla de 0x4FDC)
+0x50BF   # orden 0x87 de las partituras (tabla de 0x4FDC)
+0x5064   # orden 0x88 de las partituras (tabla de 0x4FDC)
+0x507C   # orden 0x89 de las partituras (tabla de 0x4FDC)
+0x50A9   # orden 0x8A de las partituras (tabla de 0x4FDC)
+0x50C3   # orden 0x8B de las partituras (tabla de 0x4FDC)
+0x5037   # orden 0x8C de las partituras (tabla de 0x4FDC)
+0x508C   # orden 0x8D de las partituras (tabla de 0x4FDC)
+0x5095   # orden 0x8E de las partituras (tabla de 0x4FDC)
+0x5099   # orden 0x8F de las partituras (tabla de 0x4FDC)
+0x50A5   # orden 0x90 de las partituras (tabla de 0x4FDC)
+0x50D3   # orden 0x91 de las partituras (tabla de 0x4FDC)
+0x51F7   # orden 0x92 de las partituras (tabla de 0x4FDC)
+0x50EC   # orden 0x93 de las partituras (tabla de 0x4FDC)
+0x5111   # orden 0x94 de las partituras (tabla de 0x4FDC)
+0x512D   # orden 0x95 de las partituras (tabla de 0x4FDC)
+0x515D   # orden 0x96 de las partituras (tabla de 0x4FDC)
+0x51DA   # orden 0x97 de las partituras (tabla de 0x4FDC)
+0x516B   # orden 0x98 de las partituras (tabla de 0x4FDC)
+0x5161   # orden 0x99 de las partituras (tabla de 0x4FDC)
+0x50D9   # orden 0x9C de las partituras (tabla de 0x4FDC)
+0x516F   # orden 0x9D de las partituras (tabla de 0x4FDC)
+0x5136   # orden 0x9E de las partituras (tabla de 0x4FDC)
+0x5173   # orden 0x9F de las partituras (tabla de 0x4FDC)
+0x51E1   # orden 0xA0 de las partituras (tabla de 0x4FDC)
+0x513F   # orden 0xA1 de las partituras (tabla de 0x4FDC)
+0x5149   # orden 0xA2 de las partituras (tabla de 0x4FDC)
+0x523B   # orden 0xA3 de las partituras (tabla de 0x4FDC)
+0x5246   # orden 0xA4 de las partituras (tabla de 0x4FDC)
+0x524A   # orden 0xA5 de las partituras (tabla de 0x4FDC)
+0x5255   # orden 0xA6 de las partituras (tabla de 0x4FDC)
+0x525E   # orden 0xA7 de las partituras (tabla de 0x4FDC)
+0x5266   # orden 0xA8 de las partituras (tabla de 0x4FDC)

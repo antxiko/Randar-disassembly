@@ -1,0 +1,510 @@
+# SPEM1.OBJ: el codigo del editor de sprites de MSX1
+B 0xD000 ===== EL CODIGO DEL EDITOR DE SPRITES =====
+B 0xD000 No es del juego: es el que carga el SPEM de su mismo numero. El BASIC lee la direccion de cada rutina de la tabla del principio con
+B 0xD000 USR(&HD002), &HD004..., porque la que hay en 0xD05C devuelve la palabra que haya donde se le diga.
+B 0xD000 Las variables estan en 0xD800: el BASIC las llama RQ.
+B 0xD052 Diez bytes que hacen de rutina: es lo que se pone en H.TIMI
+L 0xD016 pon_gancho  Se mete en H.TIMI, si no esta ya, y pinta la pantalla
+L 0xD029 pon_gancho_D029
+L 0xD03F pon_gancho_D03F
+L 0xD044 quita_gancho  Repone lo que habia en H.TIMI
+L 0xD052 interrupcion  Lo que se ejecuta 60 veces por segundo
+L 0xD05C lee_palabra  USR: devuelve la palabra que hay en la direccion que se le pasa
+L 0xD06B lee_mandos  Junta los dos mandos y los cursores en 0xD808
+L 0xD086 lee_mandos_D086
+L 0xD091 lee_mandos_D091
+L 0xD09E lee_mandos_D09E
+L 0xD0A9 lee_mandos_D0A9
+L 0xD0AF lee_mandos_D0AF
+L 0xD0B5 lee_mandos_D0B5
+L 0xD0BB lee_un_mando  E elige cual
+L 0xD0C5 apaga_aviso  El VDP deja de avisar al acabar el cuadro
+L 0xD0D0 enciende_aviso  Y vuelve a avisar
+L 0xD0D9 pon_vdp1  Escribe el registro 1
+L 0xD0DE vram_escribe_di  Un byte a la VRAM, sin interrupciones
+L 0xD0E4 vram_escribe  Un byte a la VRAM
+L 0xD0EF vram_texto  Escribe hasta el cero
+L 0xD0F0 vram_texto_letra  Una letra
+L 0xD0F8 vram_texto_pon  La escribe y sigue
+L 0xD0FE vram_texto_aqui  El texto va detras de la llamada
+L 0xD104 vram_texto_en  Lo mismo, en la direccion HL
+L 0xD10D vram_lee_di  Un byte de la VRAM, sin interrupciones
+L 0xD113 vram_lee  Un byte de la VRAM
+L 0xD11C copia_a_memoria  De la VRAM a la memoria
+L 0xD125 copia_a_vram  De la memoria a la VRAM
+L 0xD12E copia_en_vram  De la VRAM a la VRAM
+L 0xD137 llena_vram  El mismo byte en un trozo de VRAM
+L 0xD143 compara_vram  Compara la VRAM con la memoria
+L 0xD14A compara_vram_D14A
+L 0xD157 compara_fin  Lo apunta donde lo lee el BASIC
+L 0xD15D compara_no  1: distintos
+L 0xD161 lee_datos  Lo que pidio el BASIC: BC cuanto, DE a donde y HL de donde
+L 0xD16F copia_fin  Vuelve el aviso del VDP
+L 0xD172 copia_vram  Copia BC bytes de HL a DE, de 16 en 16
+L 0xD175 copia_vram_D175
+L 0xD17F copia_lee  Dieciseis a la memoria
+L 0xD194 copia_pon  Uno
+L 0xD1A7 copia_acaba  Deja la pila como estaba
+L 0xD1AC casilla  De fila y columna a direccion en la pantalla de texto
+L 0xD1BE pinta_todo  Los marcos y las tablas, desde cero
+L 0xD1E3 marco_filas  Ocho filas
+L 0xD1E5 marco_filas_D1E5
+L 0xD1FD marco_medio  La linea del medio
+L 0xD20A marco_baja  A la fila de abajo
+L 0xD216 marco_baja_D216
+L 0xD218 tabla_fila  Una fila
+L 0xD21E tabla_sprite  Ocho dibujos, de cuatro en cuatro
+L 0xD23E lista_sprite  Escribe sus numeros
+L 0xD252 puntos_bloque  Cuatro veces los 32 bytes, cada vez con otro borde
+L 0xD257 puntos_linea  Tres lineas iguales
+L 0xD260 puntos_pon  La linea
+L 0xD271 puntos_pon_D271
+L 0xD272 puntos_ultima  La cuarta
+L 0xD2A7 puntos_ultima_D2A7
+L 0xD2E8 pon_cursor  El cursor de la lupa, ocho puntos por casilla
+L 0xD329 pinta_sprite  Escribe los cuatro numeros del sprite que se edita
+L 0xD379 pinta_byte  A en hexadecimal
+L 0xD382 pinta_cifra  Una cifra
+L 0xD38C pinta_cifra_D38C
+L 0xD38F mira_mandos  Decide si toca moverse, con repeticion
+L 0xD3AE mira_mandos_D3AE
+L 0xD3B6 mira_igual  Lo mismo que antes: cuenta
+L 0xD3C8 mira_repite  Ya toca
+L 0xD3D8 mira_pronto  Un cuadro
+L 0xD3DB mira_tecla  Calla el teclado de la BIOS un momento
+L 0xD3DD mira_tecla_D3DD
+L 0xD3E1 cada_cuadro  Lo que pide el BASIC en 0xD800: 1 editar, 2 animar, 4 mover un sprite
+L 0xD3F4 cada_cuadro_D3F4
+L 0xD3F7 cada_cuadro_D3F7
+L 0xD413 pinta_lupa  Los 16 x 16 puntos del dibujo
+L 0xD415 lupa_fila  Una fila
+L 0xD417 lupa_punto  Un punto
+L 0xD42D lupa_vacio  Vacio
+L 0xD42E lupa_pon  Lo dibuja
+L 0xD458 pinta_tabla  Los 48 dibujos de la tabla
+L 0xD480 tabla_numero  Uno
+L 0xD492 tabla_copia  Dieciseis dibujos
+L 0xD4A5 edita  Un cuadro de la lupa
+L 0xD4C0 edita_color  Lo pone
+L 0xD4CB edita_botones  Que se pulsa
+L 0xD4F7 edita_pon  En la VRAM: en el dibujo, en su sprite y en la tabla
+L 0xD50B edita_tabla  Y si sale en la tabla
+L 0xD52B lee_punto  El byte de la VRAM
+L 0xD535 escribe_c  Con C = A
+L 0xD536 escribe_punto  C a la VRAM
+L 0xD53D edita_borra  Con el segundo boton quita el punto
+L 0xD555 edita_invierte  Con los dos, cambia el punto
+L 0xD575 edita_mueve  Mueve el cursor
+L 0xD59F edita_tecla  La tecla que cambia el color de las casillas
+L 0xD5B2 edita_cambia  Una vez por pulsacion
+L 0xD5C3 edita_cambia_D5C3
+L 0xD5D2 edita_cambia_D5D2
+L 0xD5E3 edita_marco  Y la columna del marco
+L 0xD5F6 edita_fin  Vuelve el aviso del VDP
+L 0xD5FA mueve  HL segun los cursores de A
+L 0xD605 mueve_abajo  Abajo
+L 0xD60C mueve_lados  Izquierda y derecha
+L 0xD615 mueve_derecha  Derecha
+L 0xD61A tope  De 0 a 15
+L 0xD621 tope_cero  No baja de 0
+L 0xD626 anima  Los ocho sprites, cada uno a su ritmo
+L 0xD62C anima_uno  Uno
+L 0xD63F anima_uno_D63F
+L 0xD663 anima_pon  Pone el dibujo en la ficha
+L 0xD687 anima_otro  El siguiente
+L 0xD691 mueve_sprite  Mueve por la pantalla el sprite que se edita
+L 0xD6C6 pon_punto  Un punto de la lupa: A = 0 lo pone, 1 lo quita y 2 lo cambia
+L 0xD6D2 pon_punto_x  Columna par o impar
+L 0xD6D8 pon_punto_dir  Su letra
+L 0xD6FE pon_punto_quita  Lo quita
+L 0xD707 pon_punto_cambia  Lo cambia
+L 0xD709 pon_punto_fin  La letra nueva
+L 0xD710 mascara  De fila y columna a direccion en el dibujo (HL) y su bit (A)
+L 0xD72D mascara_bit  El bit de esa columna
+L 0xD745 da_la_vuelta  USR: devuelve el byte del reves
+L 0xD74B vuelta_bit  Uno
+D 0xD000 0xD016 rutinas  Once direcciones: la de leer una palabra, poner y quitar el gancho, las variables, repintar la lupa y la tabla, y cinco de copiar
+F 0xD000 w1
+D 0xD1D8 0xD1E1 marco_1  El borde de arriba de la lupa
+D 0xD1F1 0xD1FB marco_2  Los lados
+D 0xD200 0xD20A marco_3  La linea del medio
+D 0xD2FB 0xD31B puntos  Los dieciseis dibujos de cuatro puntos de la lupa: que cuartos estan llenos
+F 0xD2FB 8
+D 0xD31B 0xD322 cursor_grande  El cursor con los sprites normales
+D 0xD322 0xD329 cursor_chico  El cursor con los sprites al doble
+D 0xD73D 0xD745 bits  Los ocho bits, de izquierda a derecha
+C 0xD017 lo que hay en H.TIMI
+C 0xD01A la direccion a la que salta
+C 0xD029 guarda los cinco bytes que habia
+C 0xD02F 0xD80B el gancho que habia
+C 0xD034 C3: un salto
+C 0xD03F repinta todo
+C 0xD048 0xD80B el gancho que habia
+C 0xD052 el gancho viejo, donde se guardo
+C 0xD055 lo que haya pedido el BASIC
+C 0xD058 sitio para otra llamada que no se puso
+C 0xD05C el numero va dos bytes mas alla
+C 0xD062 el byte alto
+C 0xD06B 0xD808 mandos y cursores
+C 0xD06E el mando 1: por el registro 15 del PSG
+C 0xD070 lee_un_mando: E elige cual
+C 0xD074 el mando 2
+C 0xD076 lee_un_mando: E elige cual
+C 0xD079 a cero lo que pulse cualquiera de los dos
+C 0xD07B la fila 8 del teclado
+C 0xD07D SNSMAT
+C 0xD080 la barra: primer boton
+C 0xD086 la fila 6
+C 0xD088 SNSMAT
+C 0xD08B GRAPH: segundo boton
+C 0xD091 la fila 7
+C 0xD093 SNSMAT
+C 0xD096 TAB: los dos
+C 0xD0A0 SNSMAT
+C 0xD0A3 arriba
+C 0xD0A9 abajo
+C 0xD0AF izquierda
+C 0xD0B5 derecha
+C 0xD0BD WRTPSG
+C 0xD0C0 el registro 14
+C 0xD0C2 RDPSG
+C 0xD0C6 como esta el registro 1
+C 0xD0CC bit 5: avisar
+C 0xD0CE pon_vdp1: Escribe el registro 1
+C 0xD0D7 bit 5: avisar
+C 0xD0D9 WRTVDP
+C 0xD0DF vram_escribe: Un byte a la VRAM
+C 0xD0E5 el puerto, de la BIOS
+C 0xD0EC estas dos son para esperar
+C 0xD0F3 vram_texto_pon: La escribe y sigue
+C 0xD0F8 vram_escribe: Un byte a la VRAM
+C 0xD0FB vram_texto_letra: Una letra
+C 0xD0FE la direccion del texto
+C 0xD0FF vram_texto: Escribe hasta el cero
+C 0xD102 y se sigue detras de el
+C 0xD104 apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD107 SETWRT
+C 0xD10A vram_texto_aqui: El texto va detras de la llamada
+C 0xD10E vram_lee: Un byte de la VRAM
+C 0xD114 el puerto, de la BIOS
+C 0xD11C lee_datos: Lo que pidio el BASIC: BC cuanto, DE a donde y HL de donde
+C 0xD11F LDIRMV
+C 0xD122 copia_fin: Vuelve el aviso del VDP
+C 0xD125 lee_datos: Lo que pidio el BASIC: BC cuanto, DE a donde y HL de donde
+C 0xD128 LDIRVM
+C 0xD12B copia_fin: Vuelve el aviso del VDP
+C 0xD12E lee_datos: Lo que pidio el BASIC: BC cuanto, DE a donde y HL de donde
+C 0xD131 copia_vram: Copia BC bytes de HL a DE, de 16 en 16
+C 0xD134 copia_fin: Vuelve el aviso del VDP
+C 0xD137 lee_datos: Lo que pidio el BASIC: BC cuanto, DE a donde y HL de donde
+C 0xD13A 0xD8CE con que llenar
+C 0xD13D FILVRM
+C 0xD140 copia_fin: Vuelve el aviso del VDP
+C 0xD143 lee_datos: Lo que pidio el BASIC: BC cuanto, DE a donde y HL de donde
+C 0xD146 SETRD
+C 0xD14A vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD14D distinto
+C 0xD14E compara_no: 1: distintos
+C 0xD156 0: iguales
+C 0xD157 0xD8CF 0 si son iguales
+C 0xD15A copia_fin: Vuelve el aviso del VDP
+C 0xD15F compara_fin: Lo apunta donde lo lee el BASIC
+C 0xD161 0xD8C8 cuanto copiar
+C 0xD165 0xD8CA a donde
+C 0xD169 0xD8CC de donde
+C 0xD16C apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD16F enciende_aviso: Y vuelve a avisar
+C 0xD175 SETRD
+C 0xD17C la libreta de paso
+C 0xD17F vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD185 copia_lee: Dieciseis a la memoria
+C 0xD18A SETWRT
+C 0xD18F y dieciseis a la VRAM
+C 0xD191 0xD8B8 libreta de paso
+C 0xD197 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD19E ya estan todos
+C 0xD1A2 copia_pon: Uno
+C 0xD1A5 otros dieciseis
+C 0xD1B0 32 por fila
+C 0xD1B8 la tabla de nombres
+C 0xD1BF nada pedido
+C 0xD1C2 0xD807 toca moverse, repite, tecla
+C 0xD1C6 0xD806 cuenta del parpadeo
+C 0xD1CC ningun punto dibujado aun
+C 0xD1CF fila 3, columna 2
+C 0xD1D5 vram_texto_en: Lo mismo, en la direccion HL
+C 0xD1E6 la del medio es otra
+C 0xD1E8 marco_medio: La linea del medio
+C 0xD1EC marco_medio: La linea del medio
+C 0xD1EE vram_texto_en: Lo mismo, en la direccion HL
+C 0xD1FB marco_baja: A la fila de abajo
+C 0xD1FD vram_texto_en: Lo mismo, en la direccion HL
+C 0xD210 la tabla de dibujos: fila 1, columna 13
+C 0xD218 SETWRT
+C 0xD21E vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD223 tabla_sprite: Ocho dibujos, de cuatro en cuatro
+C 0xD225 el siguiente medio renglon
+C 0xD22F tabla_fila: Una fila
+C 0xD237 los ocho sprites
+C 0xD23E pinta_sprite: Escribe los cuatro numeros del sprite que se edita
+C 0xD242 lista_sprite: Escribe sus numeros
+C 0xD247 los dibujos que hacen de puntos en la lupa
+C 0xD24A apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD24D SETWRT: a escribir ahi
+C 0xD25C con raya a la derecha
+C 0xD260 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD263 puntos_pon: La linea
+C 0xD268 cada dos, la raya de abajo
+C 0xD272 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD277 puntos_linea: Tres lineas iguales
+C 0xD27A puntos_bloque: Cuatro veces los 32 bytes, cada vez con otro borde
+C 0xD27C copia el juego de letras a los dibujos de sprites
+C 0xD285 copia_vram: Copia BC bytes de HL a DE, de 16 en 16
+C 0xD288 el dibujo que se edita
+C 0xD29D sprites al doble o normales
+C 0xD2A7 LDIRVM
+C 0xD2B3 FILVRM
+C 0xD2B6 las fichas de los sprites 8 y 9
+C 0xD2B9 SETWRT: a escribir ahi
+C 0xD2BC abajo del todo
+C 0xD2BE vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD2C3 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD2C6 0xD801 el dibujo que se edita
+C 0xD2C9 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD2CE vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD2D1 pon_cursor: El cursor de la lupa, ocho puntos por casilla
+C 0xD2D4 0xD80A el dibujo del cursor
+C 0xD2D7 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD2DC vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD2E1 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD2E4 enciende_aviso: Y vuelve a avisar
+C 0xD2E8 0xD804 el cursor de la lupa: columna y fila
+C 0xD2EE la lupa empieza aqui
+C 0xD2F0 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD2F8 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD32C apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD32F 0xD803 el sprite que se edita
+C 0xD332 cuatro bytes por ficha
+C 0xD33B SETRD
+C 0xD33E vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD342 vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD346 vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD34A vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD34F 0xD803 el sprite que se edita
+C 0xD352 32 letras por fila
+C 0xD35E SETWRT: a escribir ahi
+C 0xD361 X, Y, dibujo y color
+C 0xD363 pinta_byte: A en hexadecimal
+C 0xD367 pinta_byte: A en hexadecimal
+C 0xD36B pinta_byte: A en hexadecimal
+C 0xD36F pinta_cifra: Una cifra
+C 0xD372 enciende_aviso: Y vuelve a avisar
+C 0xD37A la cifra alta
+C 0xD37E pinta_cifra: Una cifra
+C 0xD384 de 0 a 9
+C 0xD38A de A a F
+C 0xD38C vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD38F 0xD807 toca moverse, repite, tecla
+C 0xD394 lo de antes
+C 0xD39B lee_mandos: Junta los dos mandos y los cursores en 0xD808
+C 0xD3A0 0xD807 toca moverse, repite, tecla
+C 0xD3A5 nada apretado
+C 0xD3AA mira_igual: Lo mismo que antes: cuenta
+C 0xD3AC ha cambiado: se mueve ya
+C 0xD3B0 y espera dieciseis cuadros antes de repetir
+C 0xD3B2 0xD809 cuenta de la repeticion
+C 0xD3B6 0xD809 cuenta de la repeticion
+C 0xD3BA 0xD809 cuenta de la repeticion
+C 0xD3BD mira_repite: Ya toca
+C 0xD3BF deprisa o despacio
+C 0xD3CC a este ritmo
+C 0xD3CF 0xD809 cuenta de la repeticion
+C 0xD3D4 mira_tecla: Calla el teclado de la BIOS un momento
+C 0xD3D8 0xD809 cuenta de la repeticion
+C 0xD3DD REPCNT
+C 0xD3E1 0xD800 lo que pide el BASIC
+C 0xD3E9 a cero mientras se hace: si vuelve a entrar, no repite
+C 0xD3F4 mira_mandos: Decide si toca moverse, con repeticion
+C 0xD3FB la lupa
+C 0xD402 la animacion
+C 0xD409 mover el sprite
+C 0xD40D y vuelve lo pedido
+C 0xD410 enciende_aviso: Y vuelve a avisar
+C 0xD418 apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD41B mascara: De fila y columna a direccion en el dibujo (HL) y su bit (A)
+C 0xD41F SETRD
+C 0xD423 vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD427 lupa_vacio: Vacio
+C 0xD429 lleno
+C 0xD42B lupa_pon: Lo dibuja
+C 0xD42E pon_punto: Un punto de la lupa: A = 0 lo pone, 1 lo quita y 2 lo cambia
+C 0xD432 lupa_punto: Un punto
+C 0xD436 lupa_fila: Una fila
+C 0xD439 apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD43F SETWRT: a escribir ahi
+C 0xD442 el numero del dibujo
+C 0xD445 pinta_byte: A en hexadecimal
+C 0xD44B SETWRT: a escribir ahi
+C 0xD44E y se pone como sprite
+C 0xD451 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD454 enciende_aviso: Y vuelve a avisar
+C 0xD458 0xD802 el primero de la tabla
+C 0xD45E tabla_copia: Dieciseis dibujos
+C 0xD466 tabla_copia: Dieciseis dibujos
+C 0xD46E tabla_copia: Dieciseis dibujos
+C 0xD471 los tres numeros de las filas
+C 0xD479 0xD802 el primero de la tabla
+C 0xD480 SETWRT: a escribir ahi
+C 0xD484 pinta_byte: A en hexadecimal
+C 0xD48C tabla_numero: Uno
+C 0xD48E enciende_aviso: Y vuelve a avisar
+C 0xD49D 128 bytes
+C 0xD4A0 copia_vram: Copia BC bytes de HL a DE, de 16 en 16
+C 0xD4A5 0xD806 cuenta del parpadeo
+C 0xD4A8 el cursor cambia de color cada cinco cuadros
+C 0xD4A9 edita_botones: Que se pulsa
+C 0xD4AD apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD4B3 SETRD: a leer de ahi
+C 0xD4B6 vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD4BC edita_color: Lo pone
+C 0xD4BE salta el 0, que es transparente
+C 0xD4C1 SETWRT: a escribir ahi
+C 0xD4C5 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD4C8 enciende_aviso: Y vuelve a avisar
+C 0xD4CB 0xD807 toca moverse, repite, tecla
+C 0xD4CE 0xD808 mandos y cursores
+C 0xD4D3 los dos botones
+C 0xD4DB 0xD811 el ultimo punto cambiado
+C 0xD4DE edita_tecla: La tecla que cambia el color de las casillas
+C 0xD4E1 0xD808 mandos y cursores
+C 0xD4E4 solo el segundo
+C 0xD4E6 edita_borra: Con el segundo boton quita el punto
+C 0xD4E9 donde esta el cursor
+C 0xD4EC pone un punto
+C 0xD4ED pon_punto: Un punto de la lupa: A = 0 lo pone, 1 lo quita y 2 lo cambia
+C 0xD4F0 mascara: De fila y columna a direccion en el dibujo (HL) y su bit (A)
+C 0xD4F3 lee_punto: El byte de la VRAM
+C 0xD4F7 escribe_c: Con C = A
+C 0xD4FA el mismo dibujo, en las letras
+C 0xD4FE 0xD801 el dibujo que se edita
+C 0xD502 0xD80A el dibujo del cursor
+C 0xD505 si es el que se ve de sprite
+C 0xD506 edita_tabla: Y si sale en la tabla
+C 0xD508 escribe_punto: C a la VRAM
+C 0xD50B 0xD802 el primero de la tabla
+C 0xD511 no sale
+C 0xD513 edita_mueve: Mueve el cursor
+C 0xD526 escribe_punto: C a la VRAM
+C 0xD529 edita_mueve: Mueve el cursor
+C 0xD52C apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD52F SETRD: a leer de ahi
+C 0xD532 vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD536 SETWRT: a escribir ahi
+C 0xD53A vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD53F ninguno de los dos
+C 0xD541 0xD804 el cursor de la lupa: columna y fila
+C 0xD546 pon_punto: Un punto de la lupa: A = 0 lo pone, 1 lo quita y 2 lo cambia
+C 0xD549 mascara: De fila y columna a direccion en el dibujo (HL) y su bit (A)
+C 0xD54C lee_punto: El byte de la VRAM
+C 0xD553 edita_pon: En la VRAM: en el dibujo, en su sprite y en la tabla
+C 0xD555 0xD811 el ultimo punto cambiado
+C 0xD559 0xD804 el cursor de la lupa: columna y fila
+C 0xD55E el mismo de antes: no se cambia dos veces
+C 0xD561 edita_mueve: Mueve el cursor
+C 0xD563 0xD811 el ultimo punto cambiado
+C 0xD568 pon_punto: Un punto de la lupa: A = 0 lo pone, 1 lo quita y 2 lo cambia
+C 0xD56B mascara: De fila y columna a direccion en el dibujo (HL) y su bit (A)
+C 0xD56E lee_punto: El byte de la VRAM
+C 0xD572 edita_pon: En la VRAM: en el dibujo, en su sprite y en la tabla
+C 0xD575 0xD807 toca moverse, repite, tecla
+C 0xD57A no toca
+C 0xD57D 0xD808 mandos y cursores
+C 0xD580 0xD804 el cursor de la lupa: columna y fila
+C 0xD583 mueve: HL segun los cursores de A
+C 0xD586 la columna, sin salirse
+C 0xD587 tope: De 0 a 15
+C 0xD58B la fila
+C 0xD58C tope: De 0 a 15
+C 0xD590 0xD804 el cursor de la lupa: columna y fila
+C 0xD596 apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD599 SETWRT: a escribir ahi
+C 0xD59C pon_cursor: El cursor de la lupa, ocho puntos por casilla
+C 0xD59F apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD5A2 0xD807 toca moverse, repite, tecla
+C 0xD5A5 la fila 7
+C 0xD5A7 SNSMAT
+C 0xD5AA ESC
+C 0xD5AC edita_cambia: Una vez por pulsacion
+C 0xD5B0 edita_fin: Vuelve el aviso del VDP
+C 0xD5B4 edita_fin: Vuelve el aviso del VDP
+C 0xD5BB SETRD: a leer de ahi
+C 0xD5C0 0xD8B8 libreta de paso
+C 0xD5C3 vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD5CC 0xD8B8 libreta de paso
+C 0xD5CF SETWRT: a escribir ahi
+C 0xD5D3 cambia unas letras por otras
+C 0xD5D5 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD5E3 SETRD: a leer de ahi
+C 0xD5E6 vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD5EC SETWRT: a escribir ahi
+C 0xD5F0 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD5F4 edita_marco: Y la columna del marco
+C 0xD5F6 enciende_aviso: Y vuelve a avisar
+C 0xD5FC mueve_abajo: Abajo
+C 0xD600 mueve_lados: Izquierda y derecha
+C 0xD603 mueve_lados: Izquierda y derecha
+C 0xD607 mueve_lados: Izquierda y derecha
+C 0xD60A mueve_lados: Izquierda y derecha
+C 0xD60E mueve_derecha: Derecha
+C 0xD61C tope_cero: No baja de 0
+C 0xD61E no pasa de 15
+C 0xD628 0xD8A0 velocidades
+C 0xD62F FF: parado
+C 0xD636 la velocidad: cuando se pasa de 255, al dibujo siguiente
+C 0xD63C anima_otro: El siguiente
+C 0xD643 dieciseis dibujos como mucho
+C 0xD64B dieciseis por sprite
+C 0xD650 0xD820 las listas de la animacion
+C 0xD65A FF: vuelve al primero
+C 0xD65C anima_pon: Pone el dibujo en la ficha
+C 0xD66E apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD671 SETWRT: a escribir ahi
+C 0xD675 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD67C y su numero en la pantalla
+C 0xD680 SETWRT: a escribir ahi
+C 0xD684 pinta_byte: A en hexadecimal
+C 0xD68D anima_uno: Uno
+C 0xD691 0xD807 toca moverse, repite, tecla
+C 0xD694 no toca
+C 0xD697 0xD803 el sprite que se edita
+C 0xD6A3 apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD6A6 SETRD
+C 0xD6A9 vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD6AD vram_lee_di: Un byte de la VRAM, sin interrupciones
+C 0xD6B1 SETWRT: a escribir ahi
+C 0xD6B5 0xD808 mandos y cursores
+C 0xD6B8 con los cursores
+C 0xD6BC vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD6C0 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD6C3 y sus numeros
+C 0xD6CA cada letra de la pantalla son cuatro puntos: cual es el suyo
+C 0xD6CE pon_punto_x: Columna par o impar
+C 0xD6D4 pon_punto_dir: Su letra
+C 0xD6E2 donde empieza la lupa
+C 0xD6E9 apaga_aviso: El VDP deja de avisar al acabar el cuadro
+C 0xD6EC SETRD: a leer de ahi
+C 0xD6EF la que hay
+C 0xD6F3 SETWRT: a escribir ahi
+C 0xD6F8 pon_punto_quita: Lo quita
+C 0xD6FC pon_punto_fin: La letra nueva
+C 0xD700 pon_punto_cambia: Lo cambia
+C 0xD705 pon_punto_fin: La letra nueva
+C 0xD709 vram_escribe_di: Un byte a la VRAM, sin interrupciones
+C 0xD713 0xD801 el dibujo que se edita
+C 0xD719 ocho bytes por dibujo
+C 0xD722 la mitad derecha va 16 bytes mas alla
+C 0xD724 mascara_bit: El bit de esa columna
+C 0xD72D la columna, de 0 a 7
+C 0xD734 los ocho bits
+C 0xD749 los ocho bits
+C 0xD74E vuelta_bit: Uno

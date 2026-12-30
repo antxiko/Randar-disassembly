@@ -1,0 +1,7 @@
+# CAVE1.BIN: la cueva del suroeste
+B 0xD000 ===== CAVE1.BIN: LA CUEVA DEL SUROESTE =====
+B 0xD000 plantas de 25 x 25: 0 negro, 1 suelo, 2 y 3 pared, 4 cofre, 5 arco que sube, 6 arco que baja
+D 0xD000 0xD271 planta_1  Una fila por renglon, de arriba abajo
+F 0xD000 25
+D 0xD271 0xD4E2 planta_2  Una fila por renglon, de arriba abajo
+F 0xD271 25

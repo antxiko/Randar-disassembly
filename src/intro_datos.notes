@@ -1,0 +1,9 @@
+# SIN.DAT: el camino de los sprites y sus dibujos
+B 0xD100 ===== EL CAMINO DEL LOGOTIPO =====
+D 0xD100 0xD22C camino  150 pasos: X e Y
+F 0xD100 16
+D 0xD22C 0xD230 camino_fin  Cuatro ceros
+D 0xD230 0xD2D0 letras_kemsx  K, E, M, S y X: cinco dibujos de 16 x 16
+F 0xD230 16
+D 0xD2D0 0xD2E4 fichas_sprites  Las cinco fichas: Y, X, dibujo y color. En SCREEN 5 el color va en otra tabla
+F 0xD2D0 4

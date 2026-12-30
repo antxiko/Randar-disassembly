@@ -1,0 +1,16 @@
+0xD05C   # la tabla del principio: USR del BASIC
+0xD016   # la tabla del principio: USR del BASIC
+0xD044   # la tabla del principio: USR del BASIC
+0xD413   # la tabla del principio: USR del BASIC
+0xD458   # la tabla del principio: USR del BASIC
+0xD125   # la tabla del principio: USR del BASIC
+0xD11C   # la tabla del principio: USR del BASIC
+0xD12E   # la tabla del principio: USR del BASIC
+0xD137   # la tabla del principio: USR del BASIC
+0xD143   # la tabla del principio: USR del BASIC
+0xD052   # el gancho de la interrupcion
+0xD745   # USR del BASIC (linea 1320)
+0xD3E1   # desde el gancho (0xD055)
+0xD1E1   # detras de un texto que va despues de su call
+0xD1FB   # detras de un texto que va despues de su call
+0xD20A   # detras de un texto que va despues de su call

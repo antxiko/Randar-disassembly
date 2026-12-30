@@ -1,0 +1,11 @@
+# CASTLE.BIN: el castillo
+B 0xD000 ===== CASTLE.BIN: EL CASTILLO =====
+B 0xD000 plantas de 25 x 25: 0 agujero, 1 suelo, 2 cofre, 3 escalinata, 4 escalera que baja, 5 escalera que sube, 6 y 7 pared, 8 pebetero apagado, 9 a 12 encendido (azul, verde, rojo y amarillo), 13 puerta, 14 el vacio
+D 0xD000 0xD271 planta_1  Una fila por renglon, de arriba abajo
+F 0xD000 25
+D 0xD271 0xD4E2 planta_2  Una fila por renglon, de arriba abajo
+F 0xD271 25
+D 0xD4E2 0xD753 planta_3  Una fila por renglon, de arriba abajo
+F 0xD4E2 25
+D 0xD753 0xD9C4 planta_4  Una fila por renglon, de arriba abajo
+F 0xD753 25

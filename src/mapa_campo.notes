@@ -1,0 +1,5 @@
+# LAND.BIN: el mapa del campo
+B 0xD000 ===== LAND.BIN: EL MAPA DEL CAMPO =====
+B 0xD000 50 x 50 casillas: 0 y 1 llano y arena, 2 montania, 3 bosque, 4 agua, 5 puente, 6 arena, 7 cueva, 8 pueblo, 9 castillo
+D 0xD000 0xD9C4 mapa  Una fila por renglon, de arriba abajo
+F 0xD000 50
